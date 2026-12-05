@@ -34,6 +34,8 @@ test('matches real store titles, and rejects look-alikes', () => {
     ['p650', 'CORSAIR RME SERIES RM650E FULLY MODULAR LOW-NOISE ATX POWER SUPPLY'],
     ['p750', 'MSI MAG A750GL PCIE5 750W 80 PLUS GOLD ATX 3.1 FULLY MODULAR SMPS'],
     ['d5-32', 'GSKILL 32 GB DDR5 (16*2) FLARE X5 6000MHZ (CL30) RAM'],
+    ['d5-16', 'Corsair Vengeance 16GB (2x8GB) DDR5 6000MHz'],
+    ['d5-64', 'CORSAIR VENGEANCE DDR5 64GB (2x32GB) DDR5 5200MHz CL40'],
     ['ssd-2t', 'WESTERN DIGITAL BLACK SN7100 2TB M.2 Nvme Gen4 Solid State Drive'],
     ['aio360', 'ARCTIC LIQUID FREEZER III PRO 360 - AIO CPU COOLER'],
     ['r9-9900x', 'AMD RYZEN 9 9900X 12 CORES UPTO 5.6 GHZ AM5 PROCESSOR'],
@@ -44,6 +46,8 @@ test('matches real store titles, and rejects look-alikes', () => {
     ['rtx-5060ti', 'Gigabyte RTX 5060 Ti 8GB'],
     ['r5-8600g', 'AMD Ryzen 5 8600G OEM Processor'], // boxed version comes with a cooler
     ['ssd-500', 'KINGSTON NV3 2230 500GB M.2 NVME Gen4 Solid State Drive'],
+    ['d5-16', 'CORSAIR Vengeance 16GB ( 16GB x 1 ) 6000Mhz DDR5 RAM ( Black ) ( CL36 )'],
+    ['d5-16', 'Corsair Vengeance 16GB 6000MHz CL38 DDR5 RAM'], // does not say it is a pair
     ['rtx-5090', 'Zotac GeForce RTX 5090 Arcticstorm AIO 32Gb GDDR7 Graphics Card'],
     ['x870e', 'Gigabyte X870E EAGLE WIFI7 Motherboard'],
     ['b650m', 'MSI PRO B650M-E DDR5 M-ATX MOTHERBOARD'],

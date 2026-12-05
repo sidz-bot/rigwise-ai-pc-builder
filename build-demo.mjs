@@ -34,6 +34,7 @@ const script = [
   inline('./lib/details.js'),
   inline('./lib/swap.js'),
   'const catalog = { cpus, gpus, motherboards, rams, storage, coolers, psus, cases, wifiCard: [wifiCard], monitors, keyboards, mice, headsets };',
+  inline('./lib/match.js'),
   inline('./lib/prices.js'),
   inline('./lib/peripherals.js'),
   inline('./lib/respond.js'),
