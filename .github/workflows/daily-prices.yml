@@ -26,7 +26,8 @@ jobs:
       STORE_PRICE_FILE: prices/store-prices.json
       # MD Computers refuses automated reading, so it is left out.
       STORES: vishal,elitehubs,viperpc,computerhut
-      STORE_PRICE_HOURS: '20'
+      # Scheduled runs skip stores read in the last 20 hours; "Run workflow" always reads them now.
+      STORE_PRICE_HOURS: ${{ github.event_name == 'workflow_dispatch' && '0' || '20' }}
     steps:
       - uses: actions/checkout@v4
 

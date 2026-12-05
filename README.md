@@ -42,7 +42,7 @@ A budget the user enters covers them too.
 
 ## Daily price update and website
 
-`.github/workflows/daily-prices.yml` runs every day at 06:00 India time, and from the Actions tab with **Run workflow**. It:
+`.github/workflows/daily-prices.yml` runs every day at 06:00 India time. To update prices right away, open the Actions tab, choose **Daily store prices and website** and press **Run workflow**. It:
 
 1. reads current prices from Vishal Peripherals, EliteHubs, Viper PC and Computer Hut,
 2. stops without changing the site if no store could be read,
