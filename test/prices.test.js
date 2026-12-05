@@ -15,13 +15,13 @@ import { parseWithKeywords } from '../lib/keywords.js';
 const part = (id) => Object.values(c).flat().find((p) => p.id === id);
 
 test('only accepts listings for the exact part', () => {
-  assert.ok(matchesPart(part('r5-7600'), 'AMD Ryzen 5 7600 Desktop Processor'));
-  assert.ok(!matchesPart(part('r5-7600'), 'AMD Ryzen 5 7600X Desktop Processor'));
-  assert.ok(!matchesPart(part('r5-7600'), 'Used AMD Ryzen 5 7600'));
-  assert.ok(!matchesPart(part('r5-7600'), 'AMD Ryzen 5 7600 + B650 motherboard combo'));
+  assert.ok(matchesPart(part('r5-7600'), 'AMD RYZEN 5 7600X 6 CORE UPTO 5.3GHZ AM5 PROCESSOR'));
+  assert.ok(!matchesPart(part('r5-7600'), 'AMD Ryzen 5 7600 Desktop Processor'));
+  assert.ok(!matchesPart(part('r5-7600'), 'Used AMD Ryzen 5 7600X'));
+  assert.ok(!matchesPart(part('r5-7600'), 'AMD Ryzen 5 7600X + B650 motherboard combo'));
   assert.ok(matchesPart(part('rtx-5070'), 'MSI GeForce RTX 5070 12 GB Ventus'));
   assert.ok(!matchesPart(part('rtx-5070'), 'MSI GeForce RTX 5070 Ti 12GB'));
-  assert.ok(matchesPart(part('d4-16'), 'Corsair Vengeance LPX 16 GB (2 x 8GB) DDR4 3200MHz'));
+  assert.ok(matchesPart(part('d4-16'), 'GSKILL MEMORY F4-3200C16S-16GVK 16GB 3200 MHZ RIPJAWS V RAM DDR4'));
   assert.ok(!matchesPart(part('b760m'), 'MSI PRO B760M-P WIFI DDR4'));
   for (const p of searchableParts()) assert.ok(matchesPart(p, p.name), p.name);
 });
@@ -31,18 +31,24 @@ test('matches real store titles, and rejects look-alikes', () => {
     ['rtx-5070', 'MSI RTX 5070 SHADOW 2X OC 12GB GDDR7 GRAPHICS CARD (G5070-12S2C)'],
     ['rtx-5060ti', 'Gigabyte RTX 5060Ti 16G'],
     ['rx-9070xt', 'Sapphire Pulse RX9070XT 16GB'],
-    ['p750', 'CORSAIR RME SERIES RM750E FULLY MODULAR LOW-NOISE ATX POWER SUPPLY'],
+    ['p650', 'CORSAIR RME SERIES RM650E FULLY MODULAR LOW-NOISE ATX POWER SUPPLY'],
+    ['p750', 'MSI MAG A750GL PCIE5 750W 80 PLUS GOLD ATX 3.1 FULLY MODULAR SMPS'],
     ['d5-32', 'GSKILL 32 GB DDR5 (16*2) FLARE X5 6000MHZ (CL30) RAM'],
     ['ssd-2t', 'WESTERN DIGITAL BLACK SN7100 2TB M.2 Nvme Gen4 Solid State Drive'],
     ['aio360', 'ARCTIC LIQUID FREEZER III PRO 360 - AIO CPU COOLER'],
+    ['r9-9900x', 'AMD RYZEN 9 9900X 12 CORES UPTO 5.6 GHZ AM5 PROCESSOR'],
+    ['p1600', 'COOLER MASTER V PLATINUM 1600 WATT V2 ATX 3.1 FULLY MODULAR SMPS'],
+    ['airflow', 'LIAN LI LANCOOL 216 RX MID-TOWER E-ATX CABINET BLACK'],
   ];
   const no = [
     ['rtx-5060ti', 'Gigabyte RTX 5060 Ti 8GB'],
-    ['r7-7700', 'AMD Ryzen 7 7700 | OEM Processor'],
+    ['r5-8600g', 'AMD Ryzen 5 8600G OEM Processor'], // boxed version comes with a cooler
+    ['ssd-500', 'KINGSTON NV3 2230 500GB M.2 NVME Gen4 Solid State Drive'],
+    ['rtx-5090', 'Zotac GeForce RTX 5090 Arcticstorm AIO 32Gb GDDR7 Graphics Card'],
     ['x870e', 'Gigabyte X870E EAGLE WIFI7 Motherboard'],
     ['b650m', 'MSI PRO B650M-E DDR5 M-ATX MOTHERBOARD'],
     ['airflow', 'COCONUT RAMPAGE 4000D GAMING CABINET BLACK'],
-    ['silent', 'Fractal Design Define 7 XL Dark E-ATX Full Tower Cabinet'],
+    ['silent', 'Fractal Design Define 7 Compact Dark Mid Tower Cabinet'],
     ['d4-16', 'Acer DDR4 Memory UD100 16GB 3200MHZ UDIMM CL22'],
     ['ssd-1t', 'CyberPowerPC Vista 730, Custom PC build 1TB WD Black SN7100'],
   ];

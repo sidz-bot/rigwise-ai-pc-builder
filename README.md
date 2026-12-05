@@ -46,7 +46,8 @@ when the server starts and again once a store's prices are a day old. `npm run s
 - Only addresses allowed by each store's `robots.txt` are read, one request every 3 seconds per store, with the name `RigWise-price-check`.
 - A store that refuses (403 or 429) is left alone until the next day. Nothing tries to get around a refusal.
 - Prices are saved in `data/store-prices.json`; visitors never cause requests to the stores.
-- Each part uses the cheapest in-stock listing that names that exact model. Parts no store lists keep a sample estimate.
+- Each part uses the cheapest in-stock listing that names that exact model.
+- A part no store has in stock shows an estimate: its sample price scaled by how far real store prices sit from the sample prices for that kind of part.
 
 Settings in `.env`: `STORE_PRICES=off` turns this off, `STORES=vishal,mdcomputers` limits it to some stores,
 `STORE_PRICE_HOURS` sets how often each store is read again, `STORE_GAP_MS` sets the pause between requests.

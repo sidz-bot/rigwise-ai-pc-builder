@@ -47,7 +47,7 @@ const priceLabel = (part) => (part.price ? money(part.price) : 'Included');
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const source = (part) => {
   if (!part.price) return '';
-  if (!part.live) return 'Sample price';
+  if (!part.live) return part.estimate ? 'Estimate' : 'Sample price';
   const count = data.offers?.[part.id]?.filter((o) => o.inStock).length ?? 0;
   return `${part.live.store} · ${day(part.live.checkedAt)}${count > 1 ? ` · ${count} stores` : ''}`;
 };
@@ -334,7 +334,7 @@ function render(tier, edits) {
   const rate = data.currency === 'INR' ? ` Estimated rupee prices are converted at ₹${data.rate} per dollar and exclude local taxes.` : '';
   const other = data.priceCurrency && data.priceCurrency !== data.currency ? ` Switch to ${data.priceCurrency} to see store prices.` : '';
   const prices = data.liveCount
-    ? `Prices with a store name were read from that store’s website on the date shown, using the lowest in-stock price; the rest are sample estimates.${rate}`
+    ? `Prices with a store name were read from that store’s website on the date shown, using the lowest in-stock price. Parts marked “Estimate” aren’t in stock at these stores, so their price is scaled from current store prices for that kind of part.${rate}`
     : `Prices are sample estimates, not live quotes.${rate}${other}`;
   $('note').textContent = `${reader} ${prices} Check current prices and compatibility before buying.`;
 
@@ -405,7 +405,7 @@ function swapPart(option, category, id) {
   const fresh = findPart(category, id);
   option.parts[at] = before?.id === id ? { ...before } : {
     category, id, name: fresh.name, price: priceOf(fresh), why: 'You picked this part, and it still fits the rest of the build.',
-    info: details[id], live: data.livePrices?.[id] ?? null, extra: option.parts[at].extra,
+    info: details[id], live: data.livePrices?.[id] ?? null, estimate: Boolean(data.estimated?.includes(id)), extra: option.parts[at].extra,
   };
   option.edits = { ...option.edits, [category]: id };
   if (before?.id === id) delete option.edits[category];
@@ -619,6 +619,7 @@ function openDetails(part, fromKeyboard) {
   $('d-name').textContent = part.name;
   $('d-price').textContent = !part.price ? 'Included'
     : part.live ? `${money(part.price)} at ${part.live.store}, checked ${day(part.live.checkedAt)}`
+    : part.estimate ? `${money(part.price)} (estimate based on current store prices)`
     : `${money(part.price)} (sample price)`;
   const offer = $('d-offer');
   // The store list below already links to every store listing.
