@@ -1,0 +1,72 @@
+# Every morning: read current prices from the stores, rebuild the site, save the prices
+# in the repository, and publish the site on GitHub Pages.
+name: Daily store prices and website
+
+on:
+  schedule:
+    - cron: '30 0 * * *' # 06:00 in India
+  workflow_dispatch: # also runs from the Actions tab with "Run workflow"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      STORE_PRICE_FILE: prices/store-prices.json
+      # MD Computers refuses automated reading, so it is left out.
+      STORES: vishal,elitehubs,viperpc,computerhut
+      STORE_PRICE_HOURS: '20'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Read store prices
+        run: node refresh-store-prices.mjs
+
+      - name: Stop if no store could be read
+        run: node scripts/check-store-prices.mjs
+
+      - name: Build the site
+        run: npm run demo
+
+      - name: Save prices and site in the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add prices/store-prices.json demo/RigWise-demo.html
+          if git diff --cached --quiet; then
+            echo "No price changes today."
+          else
+            git commit -m "Update store prices"
+            git push
+          fi
+
+      - name: Prepare the website
+        run: |
+          mkdir -p _site
+          cp demo/RigWise-demo.html _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

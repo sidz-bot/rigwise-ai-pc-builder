@@ -1,6 +1,8 @@
 // Packs the site into one HTML file that opens with a double-click (no server, no AI).
 // Run again after any change: npm run demo
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const inline = (path) => read(path).replace(/^import .*\n/gm, '').replace(/^export /gm, '');
@@ -18,7 +20,9 @@ for (const name of existsSync(photoDir) ? readdirSync(photoDir) : []) {
 // The demo carries a snapshot of the saved prices; it cannot fetch new ones.
 const feedFile = new URL('./data/prices.json', import.meta.url);
 const feed = existsSync(feedFile) ? JSON.parse(readFileSync(feedFile, 'utf8')) : null;
-const storeFile = new URL('./data/store-prices.json', import.meta.url);
+const storeFile = process.env.STORE_PRICE_FILE
+  ? pathToFileURL(resolve(process.env.STORE_PRICE_FILE))
+  : new URL('./data/store-prices.json', import.meta.url);
 const storeFeed = existsSync(storeFile) ? JSON.parse(readFileSync(storeFile, 'utf8')) : null;
 
 const script = [

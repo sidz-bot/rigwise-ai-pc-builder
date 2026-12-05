@@ -2,6 +2,8 @@
 
 Describe what you need a PC for and get a compatible parts list, from office machines to AI workstations.
 
+**Live site:** https://sidz-bot.github.io/rigwise-ai-pc-builder/ (prices updated every morning)
+
 ## Features
 
 - **Describe it in plain words.** Claude reads the description; plain code then picks the parts, so nothing is guessed.
@@ -37,6 +39,17 @@ Part information is in `lib/details.js`.
 
 Monitor, keyboard, mouse and headset models are in `lib/catalog.js`; the rules that pick them are in `lib/peripherals.js`.
 A budget the user enters covers them too.
+
+## Daily price update and website
+
+`.github/workflows/daily-prices.yml` runs every day at 06:00 India time, and from the Actions tab with **Run workflow**. It:
+
+1. reads current prices from Vishal Peripherals, EliteHubs, Viper PC and Computer Hut,
+2. stops without changing the site if no store could be read,
+3. rebuilds the one-file site and saves it with the prices (`prices/store-prices.json`) in the repository,
+4. publishes it on GitHub Pages.
+
+The published site uses keyword matching, not AI, since it has no server.
 
 ## Store prices
 
