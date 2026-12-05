@@ -1,0 +1,2381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Describe what you do and get a compatible PC parts list that fits your budget.">
+  <title>RigWise — AI PC Builder</title>
+  <style>
+/* RigWise stylesheet: clean modern look in slate and blue. */
+
+/* 1. Colours and timing */
+:root {
+  color-scheme: dark;
+  --bg: #0e1116; --card: #161b23; --field: #10141b; --line: #29313e; --text: #e8ecf2; --muted: #9ea8b8;
+  --accent: #8fb6e0; --accent-solid: #8fb6e0; --on-accent: #0c1521; --accent-2: #a3b8cd; --warn: #e0b56c; --bad: #ee988b;
+  --hover: #1d2430; --art: #151920; --glass: rgb(14 17 22 / .78); --tint: rgb(143 182 224 / .13); --shadow: 0 18px 40px -22px rgb(0 0 0 / .8);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-move: cubic-bezier(0.77, 0, 0.175, 1); --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f8; --card: #fff; --field: #f7f9fb; --line: #dae0e8; --text: #151c27; --muted: #53606f;
+  --accent: #2b5784; --accent-solid: #2f5d8c; --on-accent: #fff; --accent-2: #4a6580; --warn: #85520a; --bad: #a83226;
+  --hover: #eef2f7; --art: #1c212a; --glass: rgb(243 245 248 / .8); --tint: rgb(47 93 140 / .09); --shadow: 0 18px 40px -26px rgb(30 50 80 / .4);
+}
+
+/* 2. Basics */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+.wrap { width: min(1040px, 100%); margin: 0 auto; padding-inline: max(18px, env(safe-area-inset-left)); }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", sans-serif; }
+h2 { font-size: clamp(1.4rem, 3.5vw, 1.8rem); letter-spacing: -0.015em; line-height: 1.2; margin: 0 0 16px; }
+h3 { font-size: 1.02rem; margin: 14px 0 4px; }
+p { margin: 0 0 12px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+small, .note, .hint, .empty { color: var(--muted); }
+section { margin-bottom: 72px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 30; background: var(--card); padding: 10px 14px; border-radius: 10px; }
+.skip:focus { top: 8px; }
+
+/* 3. Header */
+.bar { position: sticky; top: 0; z-index: 10; background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); border-bottom: 1px solid var(--line); }
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding-block: 8px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; min-height: 44px; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+.logo b { color: var(--accent); margin-left: -10px; }
+.mark { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), #4d6f97); box-shadow: inset 0 0 0 6px var(--bg), inset 0 0 0 9px var(--accent); }
+nav { display: flex; gap: 2px; }
+nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px; color: var(--muted); text-decoration: none; white-space: nowrap; font-size: .93rem; transition: color 150ms ease, background-color 150ms ease; }
+.badge { min-width: 20px; padding: 0 6px; text-align: center; border-radius: 999px; background: var(--accent-solid); color: var(--on-accent); font-size: .72rem; font-weight: 700; }
+#theme { width: 44px; padding: 0; border-radius: 999px; font-size: 1.1rem; }
+
+/* 4. Buttons and fields */
+button, input, select, textarea { font: inherit; color: inherit; }
+button, .cta { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  transition: transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease; }
+button:active, .cta:active { transform: scale(0.97); }
+button:disabled { opacity: .75; cursor: progress; }
+.primary { background: var(--accent-solid); border-color: transparent; color: var(--on-accent); font-weight: 650; }
+.cta { color: var(--text); text-decoration: none; }
+.cta.primary { color: var(--on-accent); }
+textarea, input[type="number"], select { background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; min-height: 46px; transition: border-color 160ms ease, box-shadow 160ms ease; }
+textarea { width: 100%; resize: vertical; }
+textarea:focus, input[type="number"]:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--tint); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* A soft light that follows the mouse across a card */
+.glowable { position: relative; isolation: isolate; }
+.glowable::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 250ms ease;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--tint), transparent 70%); }
+
+/* 5. Introduction */
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 32px; min-height: min(520px, 72vh); padding-block: 40px; margin-bottom: 40px; }
+.eyebrow { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); font-size: .78rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+h1 { font-size: clamp(2.5rem, 7.2vw, 4.6rem); line-height: 1.02; letter-spacing: -0.035em; margin: 6px 0 18px; }
+h1 .line { display: block; }
+h1 .accent { color: var(--accent); }
+.lead { max-width: 30em; color: var(--muted); font-size: 1.1rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.hero-actions .cta { min-height: 50px; padding-inline: 24px; }
+.hero-copy > * { animation: rise 700ms var(--ease-out) both; }
+.hero-copy .lead { animation-delay: 260ms; }
+.hero-copy .hero-actions { animation-delay: 340ms; }
+.hero-copy h1 { animation: none; }
+h1 .line { animation: rise 700ms var(--ease-out) both; animation-delay: 60ms; }
+h1 .line:nth-child(2) { animation-delay: 140ms; }
+h1 .line:nth-child(3) { animation-delay: 220ms; }
+
+.rig { width: 100%; max-width: 380px; justify-self: center; overflow: visible; }
+.halo { fill: var(--tint); animation: appear 1200ms ease both; }
+.case { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.board { fill: var(--field); stroke: var(--line); stroke-width: 2; }
+.trace { fill: none; stroke: var(--accent); stroke-width: 2; opacity: .5; stroke-dasharray: 8 6; animation: flow 3s linear infinite; }
+.chip, .psu { fill: var(--hover); stroke: var(--accent-2); stroke-width: 2; }
+.gpu { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+.stick { fill: var(--accent-2); }
+.ring { fill: none; stroke: var(--line); stroke-width: 3; }
+.hub { fill: var(--field); }
+.blade { fill: var(--accent); opacity: .85; }
+.glow { fill: var(--accent); }
+.led { fill: var(--accent); animation: blink 2.4s ease-in-out infinite; }
+.fly { animation: assemble 900ms var(--ease-out) both; animation-delay: var(--d); }
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 3.5s linear infinite; }
+
+/* 6. Panels and form */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 3.5vw, 32px); margin-bottom: 18px; box-shadow: var(--shadow); }
+fieldset { border: 0; padding: 0; margin: 0 0 28px; min-width: 0; }
+legend { padding: 0; margin-bottom: 12px; font-weight: 650; font-size: 1.05rem; }
+legend small { font-weight: 400; margin-left: 6px; }
+.step { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; border-radius: 9px; background: var(--tint); color: var(--accent); font-size: .85rem; font-weight: 700; }
+.uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.uses button { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; justify-content: start; align-content: center; text-align: left; padding: 14px 16px; border-radius: 16px; background: var(--field); line-height: 1.35; }
+.uses svg { grid-row: span 2; align-self: center; width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 250ms var(--ease-out); }
+button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.uses button[aria-pressed="true"] { background: var(--hover); }
+.toggles, .chips, .tags, .store-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.toggles { margin-top: 12px; }
+.toggles label { position: relative; }
+.toggles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.toggles span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease; }
+.toggles span::before { content: "+"; margin-right: 8px; color: var(--muted); }
+.toggles input:checked + span { border-color: var(--accent); background: var(--tint); }
+.toggles input:checked + span::before { content: "✓"; color: var(--accent); }
+.toggles input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.money { display: flex; gap: 8px; }
+.money input { flex: 1; min-width: 0; max-width: 280px; }
+.chips { margin-top: 12px; }
+.chips button { border-radius: 999px; font-size: .9rem; }
+.submit-row { display: flex; gap: 10px; }
+.submit-row .primary { flex: 1; min-height: 54px; font-size: 1.08rem; border-radius: 14px; }
+.submit-row .primary:disabled::before { content: ""; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 700ms linear infinite; }
+.error { color: var(--bad); margin: 14px 0 0; }
+
+/* 7. Results */
+.head-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.head-row h2 { margin: 0; }
+.tags span { background: var(--tint); border-radius: 999px; padding: 3px 12px; font-size: .85rem; }
+.warnings { color: var(--warn); padding-left: 18px; margin: 12px 0 0; }
+.warnings:empty { display: none; }
+.tabs { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 5px; margin-bottom: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.tabs::before { content: ""; position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / var(--n, 3)); border-radius: 13px; background: var(--tint); box-shadow: inset 0 0 0 1px var(--accent);
+  transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 320ms var(--ease-move); }
+.tabs button, .tabs button[aria-pressed="true"] { position: relative; flex-direction: column; gap: 0; padding: 8px; line-height: 1.35; overflow-wrap: normal; background: transparent; border-color: transparent; box-shadow: none; border-radius: 13px; }
+.tabs button[aria-pressed="true"] { font-weight: 650; }
+.tabs small { font-variant-numeric: tabular-nums; }
+.total { display: flex; flex-wrap: wrap; gap: 14px 48px; }
+.total small { display: block; }
+.total strong { display: block; font-size: clamp(1.9rem, 6vw, 2.7rem); line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.meter { height: 10px; margin: 14px 0 6px; background: var(--hover); border-radius: 99px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: linear-gradient(90deg, #4d7099, var(--accent)); transform-origin: left; transition: transform 700ms var(--ease-out); }
+.meter span.over { background: var(--warn); }
+.actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0; }
+details summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; list-style: none; }
+details summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; font-weight: 400; transition: transform 220ms var(--ease-out); }
+details[open] summary::after { transform: rotate(45deg); }
+details[open] > :not(summary) { animation: rise 250ms var(--ease-out); }
+summary::-webkit-details-marker { display: none; }
+.scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-top: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+#compare-table { min-width: 560px; overflow-wrap: normal; }
+#compare-table .differs { color: var(--accent); font-weight: 600; }
+.hint { font-size: .85rem; margin: 8px 0 10px; }
+.parts, .saved, .steps { list-style: none; margin: 0; padding: 0; }
+.parts { display: grid; gap: 10px; }
+.part { display: grid; grid-template-columns: 120px 1fr auto; gap: 18px; justify-content: stretch; width: 100%; text-align: left; padding: 10px 16px 10px 10px; border-radius: 16px; background: var(--field); }
+.part:active { transform: scale(0.99); }
+.thumb { width: 120px; height: 90px; object-fit: contain; background: var(--art); border-radius: 11px; transition: transform 300ms var(--ease-out); }
+.info, .end { display: block; min-width: 0; }
+.info strong { display: block; font-size: 1.05rem; line-height: 1.35; }
+.cat { display: block; color: var(--accent); font-size: .76rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.why { display: block; color: var(--muted); font-size: .85rem; }
+.end { text-align: right; max-width: 190px; }
+.price { display: block; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.source { display: block; color: var(--muted); font-size: .75rem; }
+.more { display: block; color: var(--accent); font-size: .8rem; }
+.group { margin: 22px 0 10px; }
+#split { display: block; }
+.parts.enter li { animation: rise 420ms var(--ease-out) both; animation-delay: var(--delay); }
+.note { font-size: .85rem; text-align: center; }
+
+/* 8. Lower sections */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.steps li { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+.steps p { color: var(--muted); margin: 0; }
+.num { display: block; color: var(--accent); font-size: 2rem; font-weight: 750; letter-spacing: -0.03em; }
+.saved { display: grid; gap: 10px; }
+.saved li { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.saved div { flex: 1 1 220px; min-width: 0; }
+.saved strong, .saved small { display: block; }
+.store-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.store-grid a { display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 62px; padding: 12px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--text); font-weight: 600; text-decoration: none; transition: transform 200ms var(--ease-out), border-color 160ms ease; }
+.store-grid a::before { content: none; }
+#faq details { padding: 4px 20px; margin-bottom: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+#faq p { color: var(--muted); }
+footer { color: var(--muted); font-size: .85rem; text-align: center; padding-bottom: 36px; }
+
+/* Sections fade up the first time they are scrolled into view (class added by app.js) */
+.reveal.waiting { opacity: 0; transform: translateY(26px); }
+.reveal { transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+
+/* 9. Phone action bar and messages */
+.dock { display: none; }
+.toast { position: fixed; z-index: 20; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100% - 24px); display: flex; gap: 12px; align-items: center;
+  background: var(--text); color: var(--bg); border-radius: 14px; padding: 10px 18px; opacity: 0; visibility: hidden; transform: translate(-50%, 14px);
+  transition: opacity 200ms ease, transform 200ms var(--ease-out), visibility 0s 200ms; }
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 280ms ease, transform 280ms var(--ease-out); }
+.toast button { background: transparent; border-color: currentColor; min-height: 36px; padding: 4px 12px; }
+
+/* 10. Part details: a centred window on large screens, a bottom sheet on phones */
+dialog { width: min(620px, calc(100% - 24px)); max-height: 88vh; max-height: 88dvh; padding: 0; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+  flex-direction: column; overflow: hidden; opacity: 0; transform: scale(0.96);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), overlay 180ms allow-discrete, display 180ms allow-discrete; }
+dialog[open] { display: flex; opacity: 1; transform: scale(1); transition-duration: 280ms;
+  @starting-style { opacity: 0; transform: scale(0.96); } }
+dialog::backdrop { background: rgb(5 8 12 / .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+dialog.instant { transition: none; }
+.d-body { overflow-y: auto; overscroll-behavior: contain; padding: 22px 22px calc(26px + env(safe-area-inset-bottom)); }
+.d-body h2 { margin-bottom: 4px; }
+.d-close { position: absolute; top: 14px; right: 18px; z-index: 2; width: 44px; padding: 0; border-radius: 999px; }
+.grab { display: none; }
+figure { margin: 0 0 16px; background: var(--art); border-radius: 16px; padding: 18px; text-align: center; }
+#d-picture { display: flex; gap: 12px; justify-content: center; align-items: center; }
+#d-picture .d-img { min-width: 0; flex: 0 1 300px; }
+.d-img { width: 100%; height: auto; max-height: 230px; object-fit: contain; animation: zoom 500ms var(--ease-out) both; }
+figcaption { color: #9ea8b8; font-size: .76rem; }
+.d-price { font-size: 1.2rem; font-weight: 700; }
+.store-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .9rem; }
+body:has(dialog[open]) { overflow: hidden; }
+
+/* 11. Mouse only */
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover { color: var(--text); background: var(--hover); }
+  button:hover, .cta:hover, .store-links a:hover { border-color: var(--accent); }
+  .glowable:hover::after { opacity: 1; }
+  .uses button:hover svg { transform: translateY(-2px) scale(1.08); }
+  .part:hover { background: var(--hover); }
+  .part:hover .thumb { transform: scale(1.05); }
+  .store-grid a:hover { transform: translateY(-3px); border-color: var(--accent); }
+}
+
+/* 12. Animations */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes zoom { from { opacity: 0; transform: scale(0.94); } }
+@keyframes assemble { from { opacity: 0; transform: translate(var(--x), var(--y)); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes flow { to { stroke-dashoffset: -56; } }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* 13. Tablet and phone */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; text-align: center; min-height: 0; gap: 8px; padding-block: 30px 0; }
+  .lead { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .rig { max-width: 270px; margin-top: 16px; }
+  .uses { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  html { scroll-padding-top: 118px; }
+  section { margin-bottom: 52px; }
+  nav { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; }
+  nav a { padding: 0 7px; font-size: .86rem; }
+  .uses button { grid-template-columns: 1fr; row-gap: 4px; padding: 12px; }
+  .uses svg { grid-row: auto; }
+  .money input { max-width: none; }
+  .actions { grid-template-columns: 1fr 1fr; }
+  .part { grid-template-columns: 76px 1fr; gap: 12px; padding-right: 10px; }
+  .thumb { width: 76px; height: 60px; }
+  .end { grid-column: 2; max-width: none; text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .dock { display: flex; position: fixed; z-index: 15; inset: auto 0 0 0; gap: 8px; align-items: center; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--line); animation: dock-in 280ms var(--ease-out); }
+  .dock div { flex: 1; min-width: 0; line-height: 1.25; }
+  .dock small, .dock strong { display: block; }
+  .dock button { padding-inline: 14px; white-space: nowrap; }
+  body:has(.dock:not([hidden])) footer { padding-bottom: 112px; }
+  body:has(.dock:not([hidden])) .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+  dialog { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 90vh; max-height: 90dvh; border-radius: 24px 24px 0 0; border-bottom: 0; opacity: 1; transform: translateY(100%);
+    transition: transform 300ms var(--ease-drawer), overlay 300ms allow-discrete, display 300ms allow-discrete; }
+  dialog[open] { transform: translateY(0); transition-duration: 450ms;
+    @starting-style { opacity: 1; transform: translateY(100%); } }
+  dialog.dragging { transition: none; }
+  .grab { display: grid; place-items: center; height: 44px; flex: none; touch-action: none; cursor: grab; }
+  .grab span { width: 44px; height: 5px; border-radius: 9px; background: var(--line); }
+  .d-close { top: 4px; right: 10px; border: 0; background: transparent; }
+  .d-body { padding-top: 6px; }
+}
+@keyframes dock-in { from { transform: translateY(100%); } }
+@media (max-width: 360px) {
+  .uses { grid-template-columns: 1fr; }
+  .tabs { grid-auto-flow: row; }
+  .tabs::before { display: none; }
+  .tabs button[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); }
+  #dock-copy { display: none; }
+}
+
+/* 14. Calmer versions */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-copy > *, h1 .line, .fly, .parts.enter li, details[open] > :not(summary), .d-img, .dock { animation: appear 200ms ease both; }
+  .spin, .trace, .led { animation: none; }
+  .tabs::before, .meter span, .thumb, .uses svg, .store-grid a { transition: none; }
+  button:active, .cta:active, .part:active, .part:hover .thumb, .store-grid a:hover, .uses button:hover svg { transform: none; }
+  .reveal.waiting { transform: none; }
+  .toast, .toast.show { transform: translate(-50%, 0); }
+  dialog, dialog[open] { transform: none; transition: opacity 180ms ease, overlay 180ms allow-discrete, display 180ms allow-discrete;
+    @starting-style { transform: none; opacity: 0; } }
+  dialog { opacity: 0; }
+  dialog[open] { opacity: 1; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .bar, .dock { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* 15. Printing */
+@media print {
+  :root, :root[data-theme] { --bg: #fff; --card: #fff; --field: #fff; --text: #000; --muted: #444; --line: #ccc; --accent: #000; --art: #1c212a; --tint: #eee; --shadow: none; }
+  .bar, .hero, #build-form, #how, #saved, #stores, #faq, footer, .dock, .toast, .tabs, .actions, #compare, .hint, .more, #edit, #meter-box { display: none !important; }
+  .panel { border: 0; padding: 0; }
+  .part { break-inside: avoid; }
+  .parts.enter li { animation: none; }
+}
+
+/* 16. Showpiece effects */
+:root { --accent-3: #7fe0ff; --accent-4: #b79cff; }
+:root[data-theme="light"] { --accent-3: #0a7ea6; --accent-4: #6b50c8; }
+body { overflow-x: clip; }
+.primary { background: linear-gradient(120deg, var(--accent), var(--accent-3)); }
+.magnetic { transition: translate 350ms var(--ease-out), transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease, box-shadow 200ms ease; }
+
+.scrollbar { position: fixed; z-index: 30; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-4)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+@supports (animation-timeline: scroll()) {
+  .scrollbar { animation: grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes grow { to { transform: scaleX(1); } }
+
+.hero { position: relative; isolation: isolate; }
+.sky { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 78%); mask-image: radial-gradient(ellipse at center, #000 40%, transparent 78%); }
+.hero::before, .hero::after { content: ""; position: absolute; z-index: -2; width: 44%; aspect-ratio: 1; border-radius: 50%; filter: blur(80px); opacity: .3; pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
+.hero::before { top: 4%; left: 0; background: var(--accent); }
+.hero::after { right: 4%; bottom: 0; background: var(--accent-4); animation-delay: -9s; }
+:root[data-theme="light"] .hero::before, :root[data-theme="light"] .hero::after { opacity: .16; }
+@keyframes drift { to { transform: translate(14%, 10%) scale(1.15); } }
+
+h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-4), var(--accent)); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: rise 700ms var(--ease-out) both, shimmer 9s linear infinite; }
+@keyframes shimmer { to { background-position: 300% 0; } }
+
+.rig-wrap { justify-self: center; width: 100%; max-width: 380px; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 500ms var(--ease-out); }
+.rig { max-width: none; animation: float 7s ease-in-out infinite; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .3)); }
+.glow { animation: pulse 2.8s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes pulse { 50% { opacity: .4; } }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 28px; }
+.stats div { padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.stats strong { display: block; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(120deg, var(--accent), var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stats span { color: var(--muted); font-size: .88rem; }
+
+.marquee { overflow: hidden; margin-bottom: 60px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.track { display: flex; width: max-content; animation: slide 45s linear infinite; }
+.track > div { display: flex; }
+.track span { padding: 0 24px; color: var(--muted); font-size: 1.05rem; font-weight: 700; letter-spacing: .05em; white-space: nowrap; opacity: .75; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+.progress { display: grid; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.progress li { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .92rem; opacity: .5; transition: opacity 200ms ease, color 200ms ease; }
+.progress li::before { content: ""; flex: none; display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid var(--line); border-radius: 50%; font-size: 11px; font-weight: 700; }
+.progress li.active { opacity: 1; color: var(--text); }
+.progress li.active::before { border-color: var(--accent); border-right-color: transparent; animation: spin 600ms linear infinite; }
+.progress li.done { opacity: 1; }
+.progress li.done::before { content: "✓"; color: var(--on-accent); background: var(--accent); border-color: var(--accent); animation: zoom 250ms var(--ease-out); }
+
+.edited { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 16px; padding: 8px 8px 8px 16px; background: var(--tint); border: 1px solid var(--accent); border-radius: 14px; }
+.edited button { min-height: 38px; }
+
+.perf { margin: 6px 0 18px; padding: 16px 18px; background: var(--field); border: 1px solid var(--line); border-radius: 16px; }
+.perf h3 { margin: 0 0 12px; }
+.perf-bar { display: grid; grid-template-columns: 150px 1fr 36px; align-items: center; gap: 12px; margin-bottom: 8px; font-size: .9rem; }
+.bar-track { height: 8px; overflow: hidden; background: var(--hover); border-radius: 99px; }
+.bar-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-3)); transform: scaleX(var(--v)); transform-origin: left; transition: transform 900ms var(--ease-out);
+  @starting-style { transform: scaleX(0); } }
+.perf-bar .value { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.facts span { padding: 3px 12px; background: var(--tint); border-radius: 999px; font-size: .85rem; }
+.perf ul { margin: 10px 0 0; padding-left: 18px; color: var(--warn); font-size: .88rem; }
+.perf .hint { margin: 8px 0 0; font-size: .78rem; }
+
+.swap-list { display: grid; gap: 8px; margin-bottom: 12px; }
+.swap { display: grid; grid-template-columns: 1fr auto; justify-content: stretch; gap: 2px 12px; padding: 10px 14px; text-align: left; background: var(--field); border-radius: 14px; }
+.swap-name { font-weight: 600; }
+.swap .why { grid-column: 1; }
+.delta { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.delta.up { color: var(--warn); }
+.delta.down { color: var(--accent); }
+
+.spark { position: fixed; z-index: 40; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-3); pointer-events: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover { box-shadow: 0 12px 32px -12px var(--accent-3); }
+  .marquee:hover .track { animation-play-state: paused; }
+  .stats div:hover { border-color: var(--accent); }
+  .swap:hover { background: var(--hover); }
+}
+@media (max-width: 860px) {
+  .rig-wrap { max-width: 270px; margin-top: 16px; }
+  .rig { margin-top: 0; }
+}
+@media (max-width: 700px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .perf-bar { grid-template-columns: 104px 1fr 30px; gap: 10px; }
+  .marquee { margin-bottom: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero::after, .rig, .glow, .track, .progress li.active::before, .progress li.done::before { animation: none; }
+  h1 .accent { animation: appear 200ms ease both; }
+  .track { flex-wrap: wrap; width: auto; justify-content: center; }
+  .track > div { flex-wrap: wrap; justify-content: center; }
+  .track > div[aria-hidden] { display: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .rig-wrap, .magnetic, .bar-fill { transition: none; }
+  .scrollbar { display: none; }
+}
+@media print {
+  .scrollbar, .sky, .stats, .marquee, .progress, .edited button, #d-swap { display: none !important; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#build-form">Skip to the builder</a>
+  <div class="scrollbar" aria-hidden="true"></div>
+
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="logo" href="#top"><span class="mark" aria-hidden="true"></span>Rig<b>Wise</b></a>
+      <nav aria-label="Main">
+        <a href="#build-form">Build</a>
+        <a href="#how">How it works</a>
+        <a href="#saved">Saved <span id="saved-count" class="badge" hidden></span></a>
+        <a href="#stores">Stores</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button type="button" id="theme" aria-label="Switch between light and dark"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="eyebrow">AI PC builder</p>
+        <h1 aria-label="Your work. Your budget. Your PC."><span class="line">Your work.</span> <span class="line">Your budget.</span> <span class="line accent" id="scramble">Your PC.</span></h1>
+        <p class="lead">Say what the computer is for. Get a parts list that is checked for fit, with the reason behind every choice.</p>
+        <div class="hero-actions">
+          <a class="cta primary magnetic" href="#build-form">Start building</a>
+          <a class="cta magnetic" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <!-- Decorative drawing of a PC that assembles itself -->
+      <div class="rig-wrap"><svg class="rig" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+        <circle class="halo" cx="160" cy="160" r="150"/>
+        <rect class="case" x="55" y="30" width="210" height="262" rx="18"/>
+        <g class="fly" style="--x:-60px;--y:0px;--d:150ms"><rect class="board" x="75" y="52" width="140" height="165" rx="8"/><path class="trace" d="M88 195h60l14-14h40M88 182h38l10-10M200 66v40l-12 12"/></g>
+        <g class="fly" style="--x:0px;--y:-70px;--d:350ms"><rect class="chip" x="105" y="85" width="56" height="56" rx="8"/><circle class="ring" cx="133" cy="113" r="22"/><g class="spin"><circle class="hub" cx="133" cy="113" r="19"/><path class="blade" d="M133 113V96a17 17 0 0 1 12 5zM133 113h17a17 17 0 0 1-5 12zM133 113v17a17 17 0 0 1-12-5zM133 113h-17a17 17 0 0 1 5-12z"/></g></g>
+        <g class="fly" style="--x:70px;--y:-20px;--d:550ms"><rect class="stick" x="174" y="70" width="9" height="90" rx="3"/><rect class="stick" x="190" y="70" width="9" height="90" rx="3"/></g>
+        <g class="fly" style="--x:-80px;--y:30px;--d:750ms"><rect class="gpu" x="68" y="160" width="178" height="44" rx="9"/><g class="spin"><circle class="hub" cx="104" cy="182" r="16"/><path class="blade" d="M104 182v-14a14 14 0 0 1 10 4zM104 182h14a14 14 0 0 1-4 10zM104 182v14a14 14 0 0 1-10-4zM104 182h-14a14 14 0 0 1 4-10z"/></g><g class="spin"><circle class="hub" cx="150" cy="182" r="16"/><path class="blade" d="M150 182v-14a14 14 0 0 1 10 4zM150 182h14a14 14 0 0 1-4 10zM150 182v14a14 14 0 0 1-10-4zM150 182h-14a14 14 0 0 1 4-10z"/></g><rect class="glow" x="176" y="172" width="56" height="5" rx="2"/></g>
+        <g class="fly" style="--x:0px;--y:70px;--d:950ms"><rect class="psu" x="72" y="232" width="176" height="44" rx="8"/><rect class="glow" x="88" y="251" width="54" height="5" rx="2"/><circle class="led" cx="228" cy="254" r="5"/></g>
+      </svg></div>
+    </section>
+
+    <section class="stats" aria-label="RigWise in numbers">
+      <div><strong data-count="parts">0</strong><span>parts in the list</span></div>
+      <div><strong data-count="3">0</strong><span>price options per build</span></div>
+      <div><strong data-count="4">0</strong><span>peripheral types</span></div>
+      <div><strong data-count="0">0</strong><span>sign-ups needed</span></div>
+    </section>
+
+    <div class="marquee" role="img" aria-label="Brands in the parts list: AMD, NVIDIA, Intel, ASUS, MSI, Gigabyte, Corsair, G.Skill, Samsung, WD, Noctua, Logitech, LG, Dell and HyperX">
+      <div class="track">
+        <div><span>AMD</span><span>NVIDIA</span><span>Intel</span><span>ASUS</span><span>MSI</span><span>Gigabyte</span><span>Corsair</span><span>G.Skill</span><span>Samsung</span><span>WD</span><span>Noctua</span><span>Logitech</span><span>LG</span><span>Dell</span><span>HyperX</span></div>
+        <div aria-hidden="true"><span>AMD</span><span>NVIDIA</span><span>Intel</span><span>ASUS</span><span>MSI</span><span>Gigabyte</span><span>Corsair</span><span>G.Skill</span><span>Samsung</span><span>WD</span><span>Noctua</span><span>Logitech</span><span>LG</span><span>Dell</span><span>HyperX</span></div>
+      </div>
+    </div>
+
+    <section id="build-form" aria-label="PC builder">
+      <form id="form" class="panel">
+        <fieldset>
+          <legend><span class="step">1</span> Pick a starting point <small>or write your own below</small></legend>
+          <div class="uses">
+            <button type="button" class="glowable" data-example="Office work: Excel, email, browsing and video calls."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg><b>Office</b><small>Documents, calls</small></button>
+            <button type="button" class="glowable" data-example="Gaming at 1440p: Cyberpunk, GTA and Valorant."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4 8c-1 2-3 1-5-2H8c-2 3-4 4-5 2a5 5 0 0 1 4-8zM8 10v3M6.500 11.500h3M16 11h.01"/></svg><b>Gaming</b><small>Smooth 1440p</small></button>
+            <button type="button" class="glowable" data-example="Video editing in DaVinci Resolve for 4K YouTube videos."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"/></svg><b>Video editing</b><small>4K timelines</small></button>
+            <button type="button" class="glowable" data-example="AI workstation to run 70B LLMs locally and fine-tune models."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><b>AI workstation</b><small>Local models</small></button>
+            <button type="button" class="glowable" data-example="Programming with Docker and virtual machines."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><b>Programming</b><small>Docker, VMs</small></button>
+            <button type="button" class="glowable" data-example="3D modelling and rendering in Blender."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><b>3D &amp; rendering</b><small>Blender, CAD</small></button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">2</span> Describe your use</legend>
+          <label for="description" class="sr">What will you use this PC for?</label>
+          <textarea id="description" rows="3" maxlength="1900" required minlength="3"
+            placeholder="e.g. I edit wedding videos in Premiere and play GTA on weekends."></textarea>
+          <div class="toggles">
+            <label><input type="checkbox" name="pref" value="quiet"><span>Quiet</span></label>
+            <label><input type="checkbox" name="pref" value="compact"><span>Small size</span></label>
+            <label><input type="checkbox" name="pref" value="wifi"><span>WiFi</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">3</span> Add peripherals <small>optional, paid from your budget</small></legend>
+          <div class="toggles">
+            <label><input type="checkbox" name="extra" value="monitor"><span>Monitor</span></label>
+            <label><input type="checkbox" name="extra" value="keyboard"><span>Keyboard</span></label>
+            <label><input type="checkbox" name="extra" value="mouse"><span>Mouse</span></label>
+            <label><input type="checkbox" name="extra" value="headset"><span>Headset</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">4</span> Budget <small>optional</small></legend>
+          <div class="money">
+            <select id="currency" aria-label="Currency">
+              <option value="INR">INR ₹</option>
+              <option value="USD">USD $</option>
+            </select>
+            <input id="budget" type="number" min="1" step="any" inputmode="numeric" placeholder="Any amount" aria-label="Budget amount">
+          </div>
+          <div id="budget-chips" class="chips"></div>
+        </fieldset>
+
+        <div class="submit-row">
+          <button id="submit" class="primary magnetic" type="submit">Build my PC</button>
+          <button id="reset" type="reset">Clear</button>
+        </div>
+        <ol id="progress" class="progress" hidden>
+          <li>Reading what you need</li>
+          <li>Matching processor and graphics</li>
+          <li>Checking socket, memory and power</li>
+          <li>Fitting it all in a case</li>
+        </ol>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="result" aria-live="polite" hidden>
+      <div class="panel">
+        <div class="head-row">
+          <h2>Your PC</h2>
+          <button type="button" id="edit">Change answers</button>
+        </div>
+        <p id="summary"></p>
+        <div id="tags" class="tags"></div>
+        <ul id="warnings" class="warnings"></ul>
+      </div>
+
+      <div id="tabs" class="tabs" role="group" aria-label="Build options"></div>
+
+      <div id="build" class="panel">
+        <p id="edited" class="edited" hidden><span id="edited-text"></span><button type="button" id="undo-edits">Restore original</button></p>
+        <div class="total">
+          <div><small>Estimated total</small><strong id="total"></strong><small id="split"></small><small id="live"></small></div>
+          <div><small>Peak power</small><strong id="watts"></strong></div>
+        </div>
+        <div id="meter-box">
+          <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+          <small id="meter-label"></small>
+        </div>
+        <div id="perf" class="perf"></div>
+        <div class="actions">
+          <button type="button" id="save">Save</button>
+          <button type="button" id="copy">Copy list</button>
+          <button type="button" id="share">Share</button>
+          <button type="button" id="print">Print / PDF</button>
+        </div>
+        <details id="compare">
+          <summary>Compare the options side by side</summary>
+          <div class="scroll"><table id="compare-table"></table></div>
+        </details>
+        <p class="hint">Select any part for details, store links and swaps.</p>
+        <ul id="parts" class="parts"></ul>
+        <h3 id="extras-title" class="group" hidden>Peripherals</h3>
+        <ul id="extras" class="parts"></ul>
+      </div>
+      <p id="note" class="note"></p>
+    </section>
+
+    <section id="how" class="reveal">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li class="glowable"><span class="num">01</span><h3>You describe it</h3><p>Say what you’ll run, in everyday words. Add a budget if you have one.</p></li>
+        <li class="glowable"><span class="num">02</span><h3>Parts are matched</h3><p>Socket, memory, power, cooling and case size are checked against each other. Peripherals follow your use and budget.</p></li>
+        <li class="glowable"><span class="num">03</span><h3>You decide</h3><p>Compare the options, check each part, swap any part, then save, share or print your list.</p></li>
+      </ol>
+    </section>
+
+    <section id="saved" class="reveal">
+      <h2>Saved builds</h2>
+      <p id="saved-empty" class="empty">Nothing saved yet. Build a PC and choose Save to keep it here.</p>
+      <ul id="saved-list" class="saved"></ul>
+    </section>
+
+    <section id="stores" class="reveal">
+      <h2>Where to compare prices</h2>
+      <p class="empty">Indian PC stores you can visit. RigWise is not connected with any of them.</p>
+      <div class="store-grid">
+        <a class="glowable" href="https://vishalperipherals.com/" target="_blank" rel="noopener noreferrer">Vishal Peripherals</a>
+        <a class="glowable" href="https://viperpc.in/" target="_blank" rel="noopener noreferrer">Viper PC</a>
+        <a class="glowable" href="https://elitehubs.com/" target="_blank" rel="noopener noreferrer">EliteHubs</a>
+        <a class="glowable" href="https://mdcomputers.in/" target="_blank" rel="noopener noreferrer">MD Computers</a>
+        <a class="glowable" href="https://computerhut.in/" target="_blank" rel="noopener noreferrer">Computer Hut</a>
+      </div>
+    </section>
+
+    <section id="faq" class="reveal">
+      <h2>Questions</h2>
+      <details><summary>Are these prices final?</summary><p>No. Each part says whether its price is a sample estimate or came from a store on a given date. Always check the price before buying.</p></details>
+      <details><summary>Will the parts work together?</summary><p>The builder checks the main fit rules. Before ordering, confirm on the makers’ pages too, including motherboard firmware support.</p></details>
+      <details><summary>Are the pictures real?</summary><p>Parts without a photo show a drawn illustration, and say so.</p></details>
+      <details><summary>Can I change a part?</summary><p>Yes. Open any part and pick another from its swap list. Only parts that keep the build compatible are offered, and the total updates at once.</p></details>
+      <details><summary>Where are my saved builds?</summary><p>Only in this browser, on this device. Accounts that sync across devices are not available yet.</p></details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>RigWise is a demo. Product and store names belong to their owners. <a href="#top">Back to top</a></p>
+  </footer>
+
+  <div id="dock" class="dock" hidden>
+    <div><small id="dock-tier"></small><strong id="dock-total"></strong></div>
+    <button type="button" id="dock-save">Save</button>
+    <button type="button" id="dock-copy" class="primary">Copy list</button>
+  </div>
+
+  <div id="toast" class="toast" role="status"><span id="toast-text"></span><button type="button" id="toast-undo" hidden>Undo</button></div>
+
+  <dialog id="detail" aria-labelledby="d-name">
+    <div id="grab" class="grab"><span></span></div>
+    <button type="button" id="d-close" class="d-close" aria-label="Close">✕</button>
+    <div id="d-scroll" class="d-body">
+      <figure>
+        <div id="d-picture"></div>
+        <figcaption id="d-caption"></figcaption>
+      </figure>
+      <p id="d-category" class="cat"></p>
+      <h2 id="d-name"></h2>
+      <p id="d-price" class="d-price"></p>
+      <p id="d-about"></p>
+      <table><tbody id="d-specs"></tbody></table>
+      <h3>Why it’s in your build</h3>
+      <p id="d-why"></p>
+      <div id="d-swap">
+        <h3>Swap for another part</h3>
+        <p id="d-swap-hint" class="hint"></p>
+        <div id="d-swap-list" class="swap-list"></div>
+      </div>
+      <div id="d-stores">
+        <h3>Check this part at stores</h3>
+        <div id="d-store-list" class="store-links"></div>
+        <p class="hint">Viper PC opens its own search. The others open a Google search of that store.</p>
+      </div>
+      <p><a id="d-offer" target="_blank" rel="noopener noreferrer">View this offer ↗</a></p>
+      <a id="d-search" target="_blank" rel="noopener noreferrer">Search for this part online ↗</a>
+    </div>
+  </dialog>
+
+  <script type="module">
+// SAMPLE DATA. Prices are rough USD estimates for building and testing the site,
+// not live quotes. Performance numbers are relative scores (higher is faster).
+
+const cpus = [
+  { id: 'r5-5600g', name: 'AMD Ryzen 5 5600G', price: 120, socket: 'AM4', game: 45, multi: 35, igpu: true, peakW: 88, stockCooler: true },
+  { id: 'i5-12400', name: 'Intel Core i5-12400', price: 140, socket: 'LGA1700', game: 55, multi: 38, igpu: true, peakW: 117, stockCooler: true },
+  { id: 'r5-8600g', name: 'AMD Ryzen 5 8600G', price: 180, socket: 'AM5', game: 58, multi: 45, igpu: true, peakW: 88, stockCooler: true },
+  { id: 'r5-7600', name: 'AMD Ryzen 5 7600', price: 190, socket: 'AM5', game: 68, multi: 46, igpu: true, peakW: 88, stockCooler: true },
+  { id: 'r7-7700', name: 'AMD Ryzen 7 7700', price: 270, socket: 'AM5', game: 72, multi: 60, igpu: true, peakW: 88, stockCooler: true },
+  { id: 'u7-265k', name: 'Intel Core Ultra 7 265K', price: 300, socket: 'LGA1851', game: 70, multi: 85, igpu: true, peakW: 250, stockCooler: false },
+  { id: 'r7-7800x3d', name: 'AMD Ryzen 7 7800X3D', price: 360, socket: 'AM5', game: 92, multi: 58, igpu: true, peakW: 120, stockCooler: false },
+  { id: 'r9-9900x', name: 'AMD Ryzen 9 9900X', price: 380, socket: 'AM5', game: 78, multi: 82, igpu: true, peakW: 162, stockCooler: false },
+  { id: 'r7-9800x3d', name: 'AMD Ryzen 7 9800X3D', price: 460, socket: 'AM5', game: 100, multi: 68, igpu: true, peakW: 162, stockCooler: false },
+  { id: 'r9-9950x', name: 'AMD Ryzen 9 9950X', price: 540, socket: 'AM5', game: 82, multi: 100, igpu: true, peakW: 230, stockCooler: false },
+];
+
+const gpus = [
+  { id: 'none', name: 'Integrated graphics (no separate card)', price: 0, game: 6, ai: 0, vram: 0, watts: 0, length: 0, cuda: false },
+  { id: 'rtx-5050', name: 'NVIDIA GeForce RTX 5050 8GB', price: 260, game: 24, ai: 8, vram: 8, watts: 130, length: 240, cuda: true },
+  { id: 'arc-b580', name: 'Intel Arc B580 12GB', price: 270, game: 28, ai: 8, vram: 12, watts: 190, length: 272, cuda: false },
+  { id: 'rtx-5060', name: 'NVIDIA GeForce RTX 5060 8GB', price: 320, game: 32, ai: 11, vram: 8, watts: 145, length: 250, cuda: true },
+  { id: 'rx-9060xt', name: 'AMD Radeon RX 9060 XT 16GB', price: 400, game: 38, ai: 12, vram: 16, watts: 160, length: 280, cuda: false },
+  { id: 'rtx-5060ti', name: 'NVIDIA GeForce RTX 5060 Ti 16GB', price: 480, game: 40, ai: 15, vram: 16, watts: 180, length: 280, cuda: true },
+  { id: 'rtx-5070', name: 'NVIDIA GeForce RTX 5070 12GB', price: 580, game: 52, ai: 22, vram: 12, watts: 250, length: 300, cuda: true },
+  { id: 'rx-9070xt', name: 'AMD Radeon RX 9070 XT 16GB', price: 640, game: 64, ai: 22, vram: 16, watts: 304, length: 320, cuda: false },
+  { id: 'rtx-5070ti', name: 'NVIDIA GeForce RTX 5070 Ti 16GB', price: 850, game: 66, ai: 30, vram: 16, watts: 300, length: 320, cuda: true },
+  { id: 'rtx-5080', name: 'NVIDIA GeForce RTX 5080 16GB', price: 1200, game: 76, ai: 38, vram: 16, watts: 360, length: 340, cuda: true },
+  { id: 'rtx-5090', name: 'NVIDIA GeForce RTX 5090 32GB', price: 2800, game: 100, ai: 75, vram: 32, watts: 575, length: 340, cuda: true },
+  { id: 'pro-5000', name: 'NVIDIA RTX PRO 5000 Blackwell 48GB', price: 4800, game: 72, ai: 65, vram: 48, watts: 300, length: 270, cuda: true },
+  { id: 'pro-6000', name: 'NVIDIA RTX PRO 6000 Blackwell 96GB', price: 9000, game: 100, ai: 100, vram: 96, watts: 600, length: 304, cuda: true },
+];
+
+const motherboards = [
+  { id: 'b550m', name: 'ASUS PRIME B550M-A', price: 90, socket: 'AM4', ramType: 'DDR4', form: 'mATX', maxRam: 128, maxCpuW: 150, wifi: false },
+  { id: 'b760m', name: 'MSI PRO B760M-P DDR4', price: 105, socket: 'LGA1700', ramType: 'DDR4', form: 'mATX', maxRam: 128, maxCpuW: 150, wifi: false },
+  { id: 'a620m', name: 'Gigabyte A620M GAMING X', price: 90, socket: 'AM5', ramType: 'DDR5', form: 'mATX', maxRam: 96, maxCpuW: 90, wifi: false },
+  { id: 'b650m', name: 'MSI PRO B650M-A WIFI', price: 135, socket: 'AM5', ramType: 'DDR5', form: 'mATX', maxRam: 192, maxCpuW: 170, wifi: true },
+  { id: 'b650i', name: 'ASUS ROG STRIX B650E-I GAMING WIFI', price: 200, socket: 'AM5', ramType: 'DDR5', form: 'ITX', maxRam: 96, maxCpuW: 170, wifi: true },
+  { id: 'b850', name: 'Gigabyte B850 AORUS ELITE WIFI7', price: 195, socket: 'AM5', ramType: 'DDR5', form: 'ATX', maxRam: 256, maxCpuW: 230, wifi: true },
+  { id: 'x870e', name: 'MSI MAG X870E TOMAHAWK WIFI', price: 330, socket: 'AM5', ramType: 'DDR5', form: 'ATX', maxRam: 256, maxCpuW: 250, wifi: true },
+  { id: 'b860', name: 'MSI PRO B860-P WIFI', price: 185, socket: 'LGA1851', ramType: 'DDR5', form: 'ATX', maxRam: 256, maxCpuW: 250, wifi: true },
+];
+
+const rams = [
+  { id: 'd4-16', name: 'Corsair Vengeance LPX 16GB (2x8GB) DDR4-3200', price: 70, type: 'DDR4', gb: 16 },
+  { id: 'd4-32', name: 'Corsair Vengeance LPX 32GB (2x16GB) DDR4-3200', price: 135, type: 'DDR4', gb: 32 },
+  { id: 'd5-16', name: 'Corsair Vengeance 16GB (2x8GB) DDR5-6000', price: 130, type: 'DDR5', gb: 16 },
+  { id: 'd5-32', name: 'G.Skill Flare X5 32GB (2x16GB) DDR5-6000', price: 260, type: 'DDR5', gb: 32 },
+  { id: 'd5-64', name: 'G.Skill Flare X5 64GB (2x32GB) DDR5-6000', price: 520, type: 'DDR5', gb: 64 },
+  { id: 'd5-96', name: 'Corsair Vengeance 96GB (2x48GB) DDR5-6000', price: 800, type: 'DDR5', gb: 96 },
+  { id: 'd5-128', name: 'Corsair Vengeance 128GB (2x64GB) DDR5-5600', price: 1100, type: 'DDR5', gb: 128 },
+  { id: 'd5-192', name: 'Corsair Vengeance 192GB (4x48GB) DDR5-5200', price: 1700, type: 'DDR5', gb: 192 },
+];
+
+const storage = [
+  { id: 'ssd-500', name: 'Crucial P3 Plus 500GB NVMe SSD', price: 60, gb: 500 },
+  { id: 'ssd-1t', name: 'WD_BLACK SN7100 1TB NVMe SSD', price: 100, gb: 1000 },
+  { id: 'ssd-2t', name: 'WD_BLACK SN7100 2TB NVMe SSD', price: 185, gb: 2000 },
+  { id: 'ssd-4t', name: 'Samsung 990 PRO 4TB NVMe SSD', price: 360, gb: 4000 },
+  { id: 'ssd-8t', name: '2x Samsung 990 PRO 4TB (8TB total)', price: 720, gb: 8000 },
+];
+
+const coolers = [
+  { id: 'stock', name: 'Stock cooler (included with CPU)', price: 0, maxW: 90, height: 70, radiator: 0, quiet: false },
+  { id: 'pa120', name: 'Thermalright Peerless Assassin 120 SE', price: 40, maxW: 200, height: 155, radiator: 0, quiet: true },
+  { id: 'nhd15', name: 'Noctua NH-D15 G2', price: 150, maxW: 250, height: 168, radiator: 0, quiet: true },
+  { id: 'aio360', name: 'ARCTIC Liquid Freezer III Pro 360', price: 130, maxW: 300, height: 55, radiator: 360, quiet: false },
+];
+
+const psus = [
+  { id: 'p550', name: 'MSI MAG A550BN 550W', price: 65, watts: 550 },
+  { id: 'p650', name: 'Corsair RM650e 650W', price: 85, watts: 650 },
+  { id: 'p750', name: 'Corsair RM750e 750W', price: 105, watts: 750 },
+  { id: 'p850', name: 'Corsair RM850x 850W', price: 130, watts: 850 },
+  { id: 'p1000', name: 'Corsair RM1000x 1000W', price: 180, watts: 1000 },
+  { id: 'p1200', name: 'Corsair HX1200i 1200W', price: 260, watts: 1200 },
+  { id: 'p1600', name: 'be quiet! Dark Power Pro 13 1600W', price: 480, watts: 1600 },
+];
+
+const cases = [
+  { id: 'budget-m', name: 'Cooler Master MasterBox Q300L', price: 60, forms: ['mATX', 'ITX'], maxGpu: 360, maxCooler: 159, maxRadiator: 240, quiet: false, compact: false },
+  { id: 'airflow', name: 'Corsair 4000D Airflow', price: 100, forms: ['ATX', 'mATX', 'ITX'], maxGpu: 360, maxCooler: 170, maxRadiator: 360, quiet: false, compact: false },
+  { id: 'silent', name: 'Fractal Design Define 7', price: 160, forms: ['ATX', 'mATX', 'ITX'], maxGpu: 440, maxCooler: 185, maxRadiator: 360, quiet: true, compact: false },
+  { id: 'sff', name: 'Cooler Master NR200P', price: 150, forms: ['ITX'], maxGpu: 330, maxCooler: 155, maxRadiator: 280, quiet: false, compact: true },
+];
+
+const wifiCard = { id: 'wifi', name: 'TP-Link Archer TXE72E WiFi 6E card', price: 35 };
+
+// Peripherals. "exact" makes price search require every word of the name.
+const monitors = [
+  { id: 'mon-fhd', name: 'LG 24MR400', price: 90, exact: true },
+  { id: 'mon-qhd', name: 'LG UltraGear 27GS75Q', price: 220, exact: true },
+  { id: 'mon-4k', name: 'Dell UltraSharp U2723QE', price: 480, exact: true },
+];
+
+const keyboards = [
+  { id: 'kb-k120', name: 'Logitech K120', price: 13, exact: true },
+  { id: 'kb-k552', name: 'Redragon K552 Kumara', price: 35, exact: true },
+  { id: 'kb-k8', name: 'Keychron K8 Pro', price: 100, exact: true },
+  { id: 'kb-mxs', name: 'Logitech MX Keys S', price: 110, exact: true },
+];
+
+const mice = [
+  { id: 'ms-b100', name: 'Logitech B100', price: 7, exact: true },
+  { id: 'ms-g304', name: 'Logitech G304 Lightspeed', price: 35, exact: true },
+  { id: 'ms-mx3s', name: 'Logitech MX Master 3S', price: 95, exact: true },
+  { id: 'ms-gpx2', name: 'Logitech G Pro X Superlight 2', price: 140, exact: true, not: ['dex', 'se', '2c'] },
+];
+
+const headsets = [
+  { id: 'hs-stinger2', name: 'HyperX Cloud Stinger 2', price: 40, exact: true, not: ['wireless', 'core'] },
+  { id: 'hs-cloud3', name: 'HyperX Cloud III', price: 90, exact: true, not: ['wireless'] },
+  { id: 'hs-m50x', name: 'Audio-Technica ATH-M50x', price: 150, exact: true, not: ['wireless'] },
+];
+
+const c = { cpus, gpus, motherboards, rams, storage, coolers, psus, cases, wifiCard, monitors, keyboards, mice, headsets };
+// What each kind of use needs.
+// min    = hard requirements
+// target = the point past which more hardware stops helping this use
+// weight = how much each area matters
+const profiles = {
+  office: {
+    label: 'Office & everyday work', budget: 600,
+    min: { ramGb: 16, vramGb: 0, storageGb: 500 },
+    target: { cpuMulti: 46, ramGb: 16, storageGb: 1000 },
+    weight: { cpuMulti: 3, ramGb: 2, storageGb: 1 },
+  },
+  programming: {
+    label: 'Programming & development', budget: 1100,
+    min: { ramGb: 32, vramGb: 0, storageGb: 1000 },
+    target: { cpuMulti: 82, ramGb: 64, storageGb: 2000 },
+    weight: { cpuMulti: 4, ramGb: 3, storageGb: 1 },
+  },
+  gaming: {
+    label: 'Gaming', budget: 1500,
+    min: { ramGb: 16, vramGb: 8, storageGb: 1000 },
+    target: { cpuGame: 100, gpuGame: 100, ramGb: 32, storageGb: 2000 },
+    weight: { gpuGame: 6, cpuGame: 3, ramGb: 1.5, storageGb: 0.5 },
+  },
+  streaming: {
+    label: 'Streaming & content creation', budget: 1700,
+    min: { ramGb: 32, vramGb: 8, storageGb: 1000 },
+    target: { cpuGame: 90, cpuMulti: 82, gpuGame: 76, ramGb: 32, storageGb: 2000 },
+    weight: { gpuGame: 4, cpuGame: 2, cpuMulti: 2, ramGb: 1.5, storageGb: 1 },
+  },
+  video: {
+    label: 'Video editing', budget: 1900,
+    min: { ramGb: 32, vramGb: 8, storageGb: 2000 },
+    target: { cpuMulti: 100, gpuGame: 76, vramGb: 16, ramGb: 64, storageGb: 4000 },
+    weight: { cpuMulti: 4, gpuGame: 3, vramGb: 1.5, ramGb: 2, storageGb: 1.5 },
+  },
+  render: {
+    label: '3D modelling & rendering', budget: 2400,
+    min: { ramGb: 32, vramGb: 12, storageGb: 1000 },
+    target: { cpuMulti: 100, gpuAi: 75, vramGb: 32, ramGb: 64, storageGb: 2000 },
+    weight: { gpuAi: 5, cpuMulti: 3, vramGb: 2, ramGb: 2, storageGb: 0.5 },
+  },
+  ai: {
+    label: 'AI / machine learning workstation', budget: 3000, cuda: true,
+    min: { ramGb: 32, vramGb: 12, storageGb: 2000 },
+    target: { cpuMulti: 82, gpuAi: 100, vramGb: 96, ramGb: 128, storageGb: 4000 },
+    weight: { vramGb: 5, gpuAi: 4, ramGb: 2, cpuMulti: 1.5, storageGb: 1 },
+  },
+};
+
+const useCaseIds = Object.keys(profiles);
+
+// Offline fallback: reads the description with simple keyword rules.
+
+const patterns = {
+  office: /\b(office|excel|word|spreadsheets?|email|browsing|accounting|billing|everyday|home use|student|school|online class(es)?|zoom)\b/,
+  programming: /\b(programming|coding|developer|development|software|docker|virtual machines?|vms?|compil\w*|android studio)\b/,
+  gaming: /\b(gam(e|es|ing)|valorant|fortnite|gta|cyberpunk|minecraft|fps|1440p|esports?)\b/,
+  streaming: /\b(stream(ing|er)?|obs|twitch|content creat\w*)\b/,
+  video: /\b(video edit\w*|editing videos?|premiere|davinci|resolve|after effects|youtube)\b/,
+  render: /\b(3d|blender|render\w*|maya|cinema 4d|cad|autocad|solidworks|revit|unreal)\b/,
+  ai: /\b(ai|a\.i\.|machine learning|deep learning|ml|llms?|llama|stable diffusion|comfyui|pytorch|tensorflow|train(ing)? (a )?models?|fine[- ]?tun\w*|data science)\b/,
+};
+
+function parseBudget(text) {
+  const t = text.toLowerCase().replace(/(\d),(?=\d)/g, '$1');
+  const unit = '(k|lakhs?|lacs?)?\\b';
+  const money = [
+    [new RegExp(`(?:\\$|usd\\s*)\\s*(\\d+(?:\\.\\d+)?)\\s*${unit}`), 'USD'],
+    [new RegExp(`(?:₹|\\brs\\.?|\\binr)\\s*(\\d+(?:\\.\\d+)?)\\s*${unit}`), 'INR'],
+    [new RegExp(`(\\d+(?:\\.\\d+)?)\\s*${unit}\\s*(?:dollars?|usd)\\b`), 'USD'],
+    [new RegExp(`(\\d+(?:\\.\\d+)?)\\s*${unit}\\s*(?:rupees?|inr)\\b`), 'INR'],
+    [/(\d+(?:\.\d+)?)\s*(lakhs?|lacs?)\b/, 'INR'],
+    [new RegExp(`(?:budget|under|around|upto|up to)(?:\\s+(?:of|is|:))?\\s*(\\d+(?:\\.\\d+)?)\\s*${unit}`), null],
+  ];
+  for (const [re, currency] of money) {
+    const m = t.match(re);
+    if (!m) continue;
+    let amount = Number(m[1]);
+    if (m[2] === 'k') amount *= 1000;
+    else if (m[2]) amount *= 100000;
+    if (amount < 100) continue;
+    return { amount, currency };
+  }
+  return null;
+}
+
+function vramFor(t) {
+  if (/\b(65|70)\s?b\b/.test(t)) return 48;
+  if (/\b(1[0-9]{2}|[4-9]05)\s?b\b/.test(t)) return 96;
+  if (/\b(2[4-9]|3[0-4])\s?b\b|fine[- ]?tun|train/.test(t)) return 24;
+  if (/\b(12|13|14|20)\s?b\b|stable diffusion|comfyui|image generation/.test(t)) return 16;
+  return 0;
+}
+
+function parseWithKeywords(description) {
+  const t = description.toLowerCase();
+  const useCases = Object.keys(patterns).filter((id) => patterns[id].test(t));
+  const guessed = useCases.length === 0;
+  if (guessed) useCases.push('office');
+  const ram = t.match(/(\d{2,3})\s?gb\s+(of\s+)?(ram|memory)/);
+  const disk = t.match(/(\d{1,2})\s?tb/);
+  return {
+    useCases,
+    budget: parseBudget(description),
+    minRamGb: ram ? Number(ram[1]) : 0,
+    minVramGb: useCases.includes('ai') ? vramFor(t) : 0,
+    storageGb: disk ? Number(disk[1]) * 1000 : 0,
+    needsCuda: useCases.includes('ai'),
+    quiet: /\b(quiet|silent|noise|noiseless)\b/.test(t),
+    compact: /\b(compact|small (pc|case|form)|mini[- ]?itx|sff|portable)\b/.test(t),
+    wifi: /\b(wi-?fi|wireless|bluetooth)\b/.test(t),
+    summary: guessed
+      ? 'I couldn’t tell the main use from your description, so this is a general-purpose build. Mention what you will run on it for a better match.'
+      : '',
+  };
+}
+
+// Picks parts. No AI here on purpose: compatibility and prices must never be guessed.
+
+const cheapest = (list) => list.reduce((best, x) => (!best || x.price < best.price ? x : best), null);
+
+function peakWatts(cpu, gpu) {
+  return cpu.peakW + gpu.watts + 80; // 80W for board, drives and fans
+}
+
+// Combine several uses: strictest minimum, highest target, averaged weights.
+function mergeNeeds(req) {
+  const list = req.useCases.map((id) => profiles[id]);
+  const min = { ramGb: 0, vramGb: 0, storageGb: 0 };
+  const target = {};
+  const weight = {};
+  for (const p of list) {
+    for (const k in min) min[k] = Math.max(min[k], p.min[k]);
+    for (const k in p.target) target[k] = Math.max(target[k] ?? 0, p.target[k]);
+    for (const k in p.weight) weight[k] = (weight[k] ?? 0) + p.weight[k] / list.length;
+  }
+  min.ramGb = Math.max(min.ramGb, req.minRamGb ?? 0);
+  min.vramGb = Math.max(min.vramGb, req.minVramGb ?? 0);
+  min.storageGb = Math.max(min.storageGb, req.storageGb ?? 0);
+  if (min.vramGb >= 48) min.ramGb = Math.max(min.ramGb, 64); // system memory should keep up with a large model
+  return {
+    min, target, weight,
+    cuda: Boolean(req.needsCuda) || list.some((p) => p.cuda),
+    defaultBudget: Math.max(...list.map((p) => p.budget)),
+  };
+}
+
+function score(needs, cpu, gpu, ram, disk) {
+  const have = {
+    cpuGame: cpu.game, cpuMulti: cpu.multi, gpuGame: gpu.game, gpuAi: gpu.ai,
+    vramGb: gpu.vram, ramGb: ram.gb, storageGb: disk.gb,
+  };
+  // Weighted geometric mean, so one weak part (a bottleneck) drags the score down.
+  let sum = 0;
+  let total = 0;
+  for (const k in needs.weight) {
+    const ratio = Math.min(1, have[k] / needs.target[k]);
+    sum += needs.weight[k] * Math.log(Math.max(ratio, 0.03));
+    total += needs.weight[k];
+  }
+  return Math.exp(sum / total);
+}
+
+// Cheapest compatible board, cooler, case and PSU for a CPU + GPU + RAM choice.
+function supportingParts(c, req, cpu, gpu, ram) {
+  const watts = peakWatts(cpu, gpu);
+  const psu = cheapest(c.psus.filter((p) => p.watts >= watts * 1.3));
+  if (!psu) return null;
+  const boards = c.motherboards.filter((b) =>
+    b.socket === cpu.socket && b.ramType === ram.type && b.maxRam >= ram.gb && b.maxCpuW >= cpu.peakW);
+  const coolers = c.coolers.filter((k) =>
+    k.maxW >= cpu.peakW &&
+    (k.id !== 'stock' || (cpu.stockCooler && !req.quiet)) &&
+    (!req.quiet || k.quiet));
+
+  let best = null;
+  for (const board of boards) {
+    const wifi = req.wifi && !board.wifi ? c.wifiCard : null;
+    for (const cooler of coolers) {
+      for (const box of c.cases) {
+        if (!box.forms.includes(board.form)) continue;
+        if (gpu.length > box.maxGpu || cooler.height > box.maxCooler || cooler.radiator > box.maxRadiator) continue;
+        if (req.compact && !box.compact) continue;
+        if (req.quiet && !req.compact && !box.quiet) continue;
+        const price = board.price + cooler.price + box.price + psu.price + (wifi?.price ?? 0);
+        if (!best || price < best.price) best = { board, cooler, box, psu, wifi, price };
+      }
+    }
+  }
+  return best;
+}
+
+function allBuilds(c, req, needs) {
+  const builds = [];
+  for (const cpu of c.cpus) {
+    for (const gpu of c.gpus) {
+      if (gpu.id === 'none' && !cpu.igpu) continue;
+      if (gpu.vram < needs.min.vramGb) continue;
+      if (needs.cuda && !gpu.cuda) continue;
+      for (const ram of c.rams) {
+        if (ram.gb < needs.min.ramGb) continue;
+        const rest = supportingParts(c, req, cpu, gpu, ram);
+        if (!rest) continue;
+        for (const disk of c.storage) {
+          if (disk.gb < needs.min.storageGb) continue;
+          const price = cpu.price + gpu.price + ram.price + disk.price + rest.price;
+          builds.push({ cpu, gpu, ram, disk, ...rest, price, score: score(needs, cpu, gpu, ram, disk) });
+        }
+      }
+    }
+  }
+  return builds;
+}
+
+// Best score within budget, with a small nudge against paying for no benefit.
+function pickBest(builds, budget) {
+  let best = null;
+  let bestValue = -Infinity;
+  for (const b of builds) {
+    if (b.price > budget) continue;
+    const value = b.score - 0.03 * (b.price / budget);
+    if (value > bestValue) { best = b; bestValue = value; }
+  }
+  return best;
+}
+
+function describe(b, needs) {
+  const watts = peakWatts(b.cpu, b.gpu);
+  const parts = [
+    ['Processor', b.cpu, `${b.cpu.socket} platform, relative multi-core score ${b.cpu.multi}/100.`],
+    ['Graphics card', b.gpu, b.gpu.id === 'none'
+      ? 'The processor’s built-in graphics is enough for this use.'
+      : `${b.gpu.vram}GB video memory${needs.cuda ? ', CUDA support for AI frameworks' : ''}.`],
+    ['Motherboard', b.board, `Matches the ${b.cpu.socket} socket and ${b.ram.type} memory.`],
+    ['Memory', b.ram, `${b.ram.gb}GB for a requirement of at least ${needs.min.ramGb}GB.`],
+    ['Storage', b.disk, 'Fast NVMe drive for the system, apps and projects.'],
+    ['CPU cooler', b.cooler, `Rated for ${b.cooler.maxW}W; this CPU peaks around ${b.cpu.peakW}W.`],
+    ['Power supply', b.psu, `Estimated peak draw ${watts}W, leaving safe headroom.`],
+    ['Case', b.box, `Fits the ${b.board.form} board${b.gpu.length ? ` and a ${b.gpu.length}mm graphics card` : ''}.`],
+  ];
+  if (b.wifi) parts.push(['Wireless', b.wifi, 'Added because this motherboard has no built-in WiFi.']);
+  return {
+    parts: parts.map(([category, part, why]) => ({ category, id: part.id, name: part.name, price: part.price, why })),
+    total: b.price,
+    peakWatts: watts,
+    fit: Math.round(b.score * 100),
+  };
+}
+
+// The catalog with any live prices (in USD) swapped in for the sample ones.
+function priced(prices) {
+  const swap = (part) => (prices[part.id] ? { ...part, price: prices[part.id] } : part);
+  const lists = Object.fromEntries(['cpus', 'gpus', 'motherboards', 'rams', 'storage', 'coolers', 'psus', 'cases']
+    .map((key) => [key, c[key].map(swap)]));
+  return { ...lists, wifiCard: swap(c.wifiCard) };
+}
+
+function recommend(req, prices = {}) {
+  const needs = mergeNeeds(req);
+  const budget = req.budgetUsd ?? needs.defaultBudget;
+  const builds = allBuilds(priced(prices), req, needs);
+  if (!builds.length) {
+    return { ok: false, message: 'No combination in the current parts list meets all of these requirements. Try less memory or storage, or drop the small/quiet preference.' };
+  }
+  const warnings = [];
+  let main = pickBest(builds, budget);
+  if (!main) {
+    // Allow a little above the absolute cheapest, so the build isn't badly lopsided.
+    main = pickBest(builds, cheapest(builds).price * 1.15);
+    const lead = req.budgetUsd == null ? 'These needs cost more than the usual budget for this kind of PC.' : 'Your budget is too low for these needs.';
+    warnings.push(`${lead} This is a lean build that meets them, about $${Math.round(main.price - budget)} over.`);
+  }
+  if (req.useCases.includes('ai') && main.gpu.vram < 24) {
+    warnings.push(`With ${main.gpu.vram}GB of video memory, large language models will need to be small or heavily quantized.`);
+  }
+
+  const options = [{ tier: 'Recommended', ...describe(main, needs) }];
+  const saver = pickBest(builds, Math.min(budget, main.price) * 0.8);
+  if (saver) options.unshift({ tier: 'Save money', ...describe(saver, needs) });
+  const upgrade = pickBest(builds, Math.max(budget, main.price) * 1.3);
+  if (upgrade && upgrade.price > main.price && upgrade.score > main.score + 0.02) {
+    options.push({ tier: 'Step up', ...describe(upgrade, needs) });
+  }
+  return { ok: true, budgetUsd: budget, budgetAssumed: req.budgetUsd == null, needs: needs.min, cuda: needs.cuda, warnings, options };
+}
+
+// Information shown about each part. Check against the maker's page before launch.
+
+const cpu = (brand, cores, clock, cache, power, graphics, cooler, about) => ({
+  brand, about,
+  specs: [['Cores / threads', cores], ['Base / boost clock', clock], ['L3 cache', cache], ['Rated power', power], ['Built-in graphics', graphics], ['Cooler in box', cooler]],
+});
+const gpu = (brand, memory, bus, cores, power, about) => ({
+  brand, about,
+  specs: [['Video memory', memory], ['Memory bus', bus], ['Processing units', cores], ['Board power', power], ['Card size', 'Varies by card maker']],
+});
+const board = (brand, socket, chipset, size, memory, slots, wifi, about) => ({
+  brand, about,
+  specs: [['Socket', socket], ['Chipset', chipset], ['Size', size], ['Memory type', memory], ['Memory slots', slots], ['WiFi built in', wifi]],
+});
+const ram = (brand, capacity, kit, type, speed, about) => ({
+  brand, about,
+  specs: [['Capacity', capacity], ['Kit', kit], ['Type', type], ['Rated speed', speed]],
+});
+const ssd = (brand, capacity, link, read, write, about) => ({
+  brand, about,
+  specs: [['Capacity', capacity], ['Interface', link], ['Sequential read', read], ['Sequential write', write], ['Form factor', 'M.2 2280']],
+});
+const psu = (brand, watts, rating, cabling, about) => ({
+  brand, about,
+  specs: [['Output', watts], ['Efficiency rating', rating], ['Cables', cabling]],
+});
+const box = (brand, type, boards, gpuLength, coolerHeight, radiator, about) => ({
+  brand, about,
+  specs: [['Type', type], ['Motherboard sizes', boards], ['Max graphics card length', gpuLength], ['Max CPU cooler height', coolerHeight], ['Largest radiator', radiator]],
+});
+
+const details = {
+  'r5-5600g': cpu('AMD', '6 / 12', '3.9 / 4.4 GHz', '16 MB', '65 W', 'Radeon Vega 7', 'Yes', 'A low-cost chip with usable built-in graphics, on the older AM4 platform.'),
+  'i5-12400': cpu('Intel', '6 / 12', '2.5 / 4.4 GHz', '18 MB', '65 W', 'UHD Graphics 730', 'Yes', 'A dependable budget processor for office work and mid-range gaming.'),
+  'r5-8600g': cpu('AMD', '6 / 12', '4.3 / 5.0 GHz', '16 MB', '65 W', 'Radeon 760M', 'Yes', 'Strong built-in graphics, enough for light gaming without a separate card.'),
+  'r5-7600': cpu('AMD', '6 / 12', '3.8 / 5.1 GHz', '32 MB', '65 W', 'Radeon Graphics (basic)', 'Yes', 'A good-value AM5 processor that leaves room for later upgrades.'),
+  'r7-7700': cpu('AMD', '8 / 16', '3.8 / 5.3 GHz', '32 MB', '65 W', 'Radeon Graphics (basic)', 'Yes', 'Eight efficient cores for development, editing and gaming.'),
+  'u7-265k': cpu('Intel', '20 / 20 (8 fast + 12 efficient)', 'Up to 5.5 GHz boost', '30 MB', '125 W base, 250 W turbo', 'Intel Graphics', 'No', 'Many cores for rendering and editing; needs a strong cooler.'),
+  'r7-7800x3d': cpu('AMD', '8 / 16', '4.2 / 5.0 GHz', '96 MB', '120 W', 'Radeon Graphics (basic)', 'No', 'Large 3D V-Cache makes it excellent for games.'),
+  'r9-9900x': cpu('AMD', '12 / 24', '4.4 / 5.6 GHz', '64 MB', '120 W', 'Radeon Graphics (basic)', 'No', 'Twelve cores for heavy multitasking and content creation.'),
+  'r7-9800x3d': cpu('AMD', '8 / 16', '4.7 / 5.2 GHz', '96 MB', '120 W', 'Radeon Graphics (basic)', 'No', 'A top gaming processor with 3D V-Cache.'),
+  'r9-9950x': cpu('AMD', '16 / 32', '4.3 / 5.7 GHz', '64 MB', '170 W', 'Radeon Graphics (basic)', 'No', 'Sixteen cores for rendering, compiling and workstation loads.'),
+
+  none: { brand: 'Built in', about: 'Uses the graphics inside the processor. You can add a graphics card later.', specs: [['Video memory', 'Shared with system memory'], ['Extra power', 'None']] },
+  'rtx-5050': gpu('NVIDIA', '8 GB GDDR6', '128-bit', '2,560 CUDA cores', '130 W', 'Entry-level card for 1080p gaming.'),
+  'arc-b580': gpu('Intel', '12 GB GDDR6', '192-bit', '20 Xe cores', '190 W', 'Plenty of memory for its price; good for 1080p and 1440p.'),
+  'rtx-5060': gpu('NVIDIA', '8 GB GDDR7', '128-bit', '3,840 CUDA cores', '145 W', 'Mainstream 1080p gaming with DLSS.'),
+  'rx-9060xt': gpu('AMD', '16 GB GDDR6', '128-bit', '2,304 stream processors', '160 W', '16 GB of memory at a moderate price.'),
+  'rtx-5060ti': gpu('NVIDIA', '16 GB GDDR7', '128-bit', '4,608 CUDA cores', '180 W', 'An affordable 16 GB card for local AI and 1440p.'),
+  'rtx-5070': gpu('NVIDIA', '12 GB GDDR7', '192-bit', '6,144 CUDA cores', '250 W', 'Fast 1440p gaming and creative work.'),
+  'rx-9070xt': gpu('AMD', '16 GB GDDR6', '256-bit', '4,096 stream processors', '304 W', 'High frame rates at 1440p and capable at 4K.'),
+  'rtx-5070ti': gpu('NVIDIA', '16 GB GDDR7', '256-bit', '8,960 CUDA cores', '300 W', 'Strong all-rounder for gaming, editing and AI.'),
+  'rtx-5080': gpu('NVIDIA', '16 GB GDDR7', '256-bit', '10,752 CUDA cores', '360 W', 'High-end 4K gaming and fast rendering.'),
+  'rtx-5090': gpu('NVIDIA', '32 GB GDDR7', '512-bit', '21,760 CUDA cores', '575 W', 'The flagship GeForce card, with 32 GB for larger AI models.'),
+  'pro-5000': gpu('NVIDIA', '48 GB GDDR7 ECC', '384-bit', '14,080 CUDA cores', '300 W', 'Professional card with large error-correcting memory.'),
+  'pro-6000': gpu('NVIDIA', '96 GB GDDR7 ECC', '512-bit', '24,064 CUDA cores', '600 W', 'Workstation card for very large models and scenes.'),
+
+  b550m: board('ASUS', 'AM4', 'AMD B550', 'Micro-ATX', 'DDR4', '4', 'No', 'A solid, affordable board for AM4 processors.'),
+  b760m: board('MSI', 'LGA1700', 'Intel B760', 'Micro-ATX', 'DDR4', '4', 'No', 'Budget board for 12th to 14th generation Intel processors.'),
+  a620m: board('Gigabyte', 'AM5', 'AMD A620', 'Micro-ATX', 'DDR5', '4', 'No', 'An entry AM5 board, best with 65 W processors.'),
+  b650m: board('MSI', 'AM5', 'AMD B650', 'Micro-ATX', 'DDR5', '4', 'Yes', 'A well-rounded AM5 board with wireless built in.'),
+  b650i: board('ASUS', 'AM5', 'AMD B650E', 'Mini-ITX', 'DDR5', '2', 'Yes', 'A compact board for small form factor builds.'),
+  b850: board('Gigabyte', 'AM5', 'AMD B850', 'ATX', 'DDR5', '4', 'Yes (WiFi 7)', 'Full-size board with newer connectivity.'),
+  x870e: board('MSI', 'AM5', 'AMD X870E', 'ATX', 'DDR5', '4', 'Yes (WiFi 7)', 'High-end board with strong power delivery and expansion.'),
+  b860: board('MSI', 'LGA1851', 'Intel B860', 'ATX', 'DDR5', '4', 'Yes', 'Mainstream board for Intel Core Ultra processors.'),
+
+  'd4-16': ram('Corsair', '16 GB', '2 x 8 GB', 'DDR4', '3200 MT/s', 'Low-profile memory that clears large coolers.'),
+  'd4-32': ram('Corsair', '32 GB', '2 x 16 GB', 'DDR4', '3200 MT/s', 'Comfortable capacity for multitasking on DDR4 boards.'),
+  'd5-16': ram('Corsair', '16 GB', '2 x 8 GB', 'DDR5', '6000 MT/s', 'Enough for everyday use and most games.'),
+  'd5-32': ram('G.Skill', '32 GB', '2 x 16 GB', 'DDR5', '6000 MT/s', 'The sweet spot for gaming and creative work.'),
+  'd5-64': ram('G.Skill', '64 GB', '2 x 32 GB', 'DDR5', '6000 MT/s', 'For video editing, virtual machines and AI work.'),
+  'd5-96': ram('Corsair', '96 GB', '2 x 48 GB', 'DDR5', '6000 MT/s', 'Large capacity while using only two slots.'),
+  'd5-128': ram('Corsair', '128 GB', '2 x 64 GB', 'DDR5', '5600 MT/s', 'Workstation capacity for big datasets and models.'),
+  'd5-192': ram('Corsair', '192 GB', '4 x 48 GB', 'DDR5', '5200 MT/s', 'Fills all four slots for maximum capacity.'),
+
+  'ssd-500': ssd('Crucial', '500 GB', 'PCIe 4.0 NVMe', 'Up to 4,700 MB/s', 'Up to 1,900 MB/s', 'A basic fast drive for the system and office files.'),
+  'ssd-1t': ssd('Western Digital', '1 TB', 'PCIe 4.0 NVMe', 'Up to 7,250 MB/s', 'Up to 6,900 MB/s', 'Quick, efficient storage for system and games.'),
+  'ssd-2t': ssd('Western Digital', '2 TB', 'PCIe 4.0 NVMe', 'Up to 7,250 MB/s', 'Up to 6,900 MB/s', 'Room for large game libraries and projects.'),
+  'ssd-4t': ssd('Samsung', '4 TB', 'PCIe 4.0 NVMe', 'Up to 7,450 MB/s', 'Up to 6,900 MB/s', 'A high-performance drive for video footage and datasets.'),
+  'ssd-8t': ssd('Samsung', '8 TB (two drives)', 'PCIe 4.0 NVMe', 'Up to 7,450 MB/s each', 'Up to 6,900 MB/s each', 'Two 4 TB drives; needs two free M.2 slots.'),
+
+  stock: { brand: 'Included', about: 'The cooler that comes in the processor box. Fine for 65 W chips.', specs: [['Type', 'Small air cooler'], ['Extra cost', 'None']] },
+  pa120: { brand: 'Thermalright', about: 'Excellent cooling for the money.', specs: [['Type', 'Dual-tower air cooler'], ['Fans', '2 x 120 mm'], ['Height', '155 mm'], ['Sockets', 'AM4, AM5, LGA1700, LGA1851']] },
+  nhd15: { brand: 'Noctua', about: 'A premium, very quiet air cooler.', specs: [['Type', 'Dual-tower air cooler'], ['Fans', '2 x 140 mm'], ['Height', '168 mm']] },
+  aio360: { brand: 'ARCTIC', about: 'Liquid cooling for high-power processors.', specs: [['Type', 'All-in-one liquid cooler'], ['Radiator', '360 mm'], ['Fans', '3 x 120 mm']] },
+
+  p550: psu('MSI', '550 W', '80 PLUS Bronze', 'Fixed', 'Affordable supply for office and light builds.'),
+  p650: psu('Corsair', '650 W', '80 PLUS Gold', 'Fully modular', 'Efficient supply for mid-range builds.'),
+  p750: psu('Corsair', '750 W', '80 PLUS Gold', 'Fully modular', 'Comfortable headroom for gaming builds.'),
+  p850: psu('Corsair', '850 W', '80 PLUS Gold', 'Fully modular', 'For high-end graphics cards.'),
+  p1000: psu('Corsair', '1000 W', '80 PLUS Gold', 'Fully modular', 'For power-hungry workstations.'),
+  p1200: psu('Corsair', '1200 W', '80 PLUS Platinum', 'Fully modular', 'Very high output with monitoring support.'),
+  p1600: psu('be quiet!', '1600 W', '80 PLUS Titanium', 'Fully modular', 'Top-tier supply for extreme workstations.'),
+
+  'budget-m': box('Cooler Master', 'Compact tower', 'Micro-ATX, Mini-ITX', '360 mm', '159 mm', '240 mm', 'A small, inexpensive case with good dust filtering.'),
+  airflow: box('Corsair', 'Mid-tower, mesh front', 'ATX, Micro-ATX, Mini-ITX', '360 mm', '170 mm', '360 mm', 'A popular airflow case that is easy to build in.'),
+  silent: box('Fractal Design', 'Mid-tower, sound-dampened', 'ATX, Micro-ATX, Mini-ITX', '440 mm or more, depending on drive layout', '185 mm', '360 mm', 'A quiet, understated case with lots of room.'),
+  sff: box('Cooler Master', 'Small form factor', 'Mini-ITX', '330 mm', '155 mm', '280 mm', 'Fits a full-size graphics card in a very small box.'),
+
+  'mon-fhd': { brand: 'LG', about: 'A simple, sharp 24-inch screen for everyday use.', specs: [['Screen size', '23.8 inches'], ['Resolution', '1920 x 1080'], ['Panel', 'IPS'], ['Refresh rate', '100 Hz']] },
+  'mon-qhd': { brand: 'LG', about: 'A fast, sharp 27-inch screen well suited to games.', specs: [['Screen size', '27 inches'], ['Resolution', '2560 x 1440'], ['Panel', 'IPS'], ['Refresh rate', '180 Hz (200 Hz overclocked)']] },
+  'mon-4k': { brand: 'Dell', about: 'A detailed 4K screen for editing, design and wide work areas.', specs: [['Screen size', '27 inches'], ['Resolution', '3840 x 2160'], ['Panel', 'IPS Black'], ['Refresh rate', '60 Hz'], ['USB-C', 'Yes, with laptop charging']] },
+  'kb-k120': { brand: 'Logitech', about: 'A basic, dependable full-size keyboard.', specs: [['Size', 'Full size'], ['Keys', 'Membrane'], ['Connection', 'Wired USB']] },
+  'kb-k552': { brand: 'Redragon', about: 'An inexpensive compact mechanical keyboard.', specs: [['Size', 'Tenkeyless'], ['Keys', 'Mechanical'], ['Connection', 'Wired USB'], ['Backlight', 'Yes']] },
+  'kb-k8': { brand: 'Keychron', about: 'A mechanical keyboard that works wired or wireless.', specs: [['Size', 'Tenkeyless'], ['Keys', 'Mechanical'], ['Connection', 'Bluetooth or USB-C'], ['Systems', 'Windows and macOS']] },
+  'kb-mxs': { brand: 'Logitech', about: 'A quiet, low-profile wireless keyboard for long work days.', specs: [['Size', 'Full size'], ['Keys', 'Low profile'], ['Connection', 'Wireless'], ['Battery', 'Rechargeable']] },
+  'ms-b100': { brand: 'Logitech', about: 'A plain wired mouse for everyday tasks.', specs: [['Sensor', 'Optical'], ['Connection', 'Wired USB'], ['Buttons', '3 buttons']] },
+  'ms-g304': { brand: 'Logitech', about: 'A popular, light wireless gaming mouse.', specs: [['Sensor', 'HERO, up to 12,000 DPI'], ['Connection', 'Lightspeed wireless'], ['Battery', 'One AA']] },
+  'ms-mx3s': { brand: 'Logitech', about: 'A comfortable productivity mouse with quiet clicks.', specs: [['Sensor', 'Up to 8,000 DPI'], ['Connection', 'Wireless'], ['Battery', 'Rechargeable']] },
+  'ms-gpx2': { brand: 'Logitech', about: 'A very light wireless mouse for competitive games.', specs: [['Weight', 'About 60 g'], ['Connection', 'Lightspeed wireless'], ['Battery', 'Rechargeable']] },
+  'hs-stinger2': { brand: 'HyperX', about: 'A light, affordable wired headset.', specs: [['Type', 'Headset with microphone'], ['Drivers', '50 mm'], ['Connection', 'Wired 3.5 mm']] },
+  'hs-cloud3': { brand: 'HyperX', about: 'A comfortable wired headset with a detachable microphone.', specs: [['Type', 'Headset with microphone'], ['Drivers', '53 mm'], ['Connection', 'Wired 3.5 mm or USB']] },
+  'hs-m50x': { brand: 'Audio-Technica', about: 'Well-known studio headphones for editing sound.', specs: [['Type', 'Closed-back headphones'], ['Drivers', '45 mm'], ['Microphone', 'None built in'], ['Connection', 'Wired']] },
+
+  wifi: { brand: 'TP-Link', about: 'Adds wireless networking and Bluetooth to a desktop.', specs: [['Standard', 'WiFi 6E (AXE5400)'], ['Bluetooth', 'Yes'], ['Slot', 'PCIe x1']] },
+};
+
+// Part swapping and performance figures. Runs in the browser as well as on the server,
+// so a visitor can change a part instantly and the fit rules are still checked.
+
+const categoryLists = {
+  Processor: 'cpus', 'Graphics card': 'gpus', Motherboard: 'motherboards', Memory: 'rams', Storage: 'storage',
+  'CPU cooler': 'coolers', 'Power supply': 'psus', Case: 'cases',
+  Monitor: 'monitors', Keyboard: 'keyboards', Mouse: 'mice', Headset: 'headsets',
+};
+
+const swappable = (category) => Object.hasOwn(categoryLists, category);
+
+function findPart(category, id) {
+  if (category === 'Wireless') return id === c.wifiCard.id ? c.wifiCard : null;
+  return c[categoryLists[category]]?.find((p) => p.id === id) ?? null;
+}
+
+const buildWatts = (cpu, gpu) => cpu.peakW + gpu.watts + 80;
+
+// parts: category -> catalog part. rules: what the visitor asked for.
+function fits(parts, rules) {
+  const { Processor: cpu, 'Graphics card': gpu, Motherboard: board, Memory: ram, Storage: disk, 'CPU cooler': cooler, 'Power supply': psu, Case: box } = parts;
+  return cpu.socket === board.socket
+    && ram.type === board.ramType && ram.gb <= board.maxRam && cpu.peakW <= board.maxCpuW
+    && cooler.maxW >= cpu.peakW && (cooler.id !== 'stock' || (cpu.stockCooler && !rules.quiet)) && (!rules.quiet || cooler.quiet)
+    && psu.watts >= buildWatts(cpu, gpu) * 1.3
+    && box.forms.includes(board.form) && gpu.length <= box.maxGpu && cooler.height <= box.maxCooler && cooler.radiator <= box.maxRadiator
+    && (!rules.compact || box.compact) && (!rules.quiet || rules.compact || box.quiet)
+    && (gpu.id !== 'none' || cpu.igpu)
+    && gpu.vram >= (rules.minVramGb ?? 0) && (!rules.cuda || gpu.cuda)
+    && ram.gb >= (rules.minRamGb ?? 0) && disk.gb >= (rules.minStorageGb ?? 0);
+}
+
+// Every other part of this kind that keeps the whole build working.
+function swapOptions(parts, category, rules) {
+  const list = c[categoryLists[category]] ?? [];
+  return list.filter((p) => p.id !== parts[category]?.id && fits({ ...parts, [category]: p }, rules));
+}
+
+// How many real parts the list holds (not counting "no card" or the boxed cooler).
+const catalogSize = () => Object.values(c).flat().filter((p) => p?.id && p.id !== 'none' && p.id !== 'stock').length;
+
+// Relative scores out of 100, against the fastest parts in the list.
+// (Not named "performance", which would hide the browser's own performance timer in the demo.)
+function buildPerformance(parts) {
+  const cpu = parts.Processor;
+  const gpu = parts['Graphics card'];
+  const notes = [];
+  if (gpu.id !== 'none' && gpu.game > cpu.game * 1.35) notes.push('The processor may hold this graphics card back in some fast-paced games.');
+  if (gpu.id !== 'none' && cpu.game > gpu.game * 2.2) notes.push('The graphics card is the limit for games; the processor has room to spare.');
+  return {
+    bars: [
+      ['Gaming', Math.round(0.25 * cpu.game + 0.75 * gpu.game)],
+      ['Multi-core work', cpu.multi],
+      ['AI and GPU compute', gpu.ai],
+    ],
+    facts: [
+      ['Video memory', gpu.vram ? `${gpu.vram} GB` : 'Shared'],
+      ['System memory', `${parts.Memory.gb} GB`],
+      ['Storage', parts.Storage.gb >= 1000 ? `${parts.Storage.gb / 1000} TB` : `${parts.Storage.gb} GB`],
+    ],
+    notes,
+  };
+}
+
+const catalog = { cpus, gpus, motherboards, rams, storage, coolers, psus, cases, wifiCard: [wifiCard], monitors, keyboards, mice, headsets };
+// Decides which fetched store prices are good enough to use.
+// Shared by the server and the one-file demo.
+
+const MAX_AGE_DAYS = 30;
+
+const samples = Object.fromEntries(
+  Object.values(catalog).flat().map((part) => [part.id, part.price]),
+);
+
+// A price far from our estimate is more likely a wrong listing than a real deal.
+function plausible(id, usd) {
+  const sample = samples[id];
+  return sample > 0 && usd >= sample * 0.4 && usd <= sample * 2.5;
+}
+
+// feed: { currency, items: { id: { amount, store, url, checkedAt } } }
+// Returns the usable prices for the currency being shown, converted to USD for the builder.
+function usablePrices(feed, currency, inrPerUsd, now = Date.now()) {
+  const usd = {};
+  const live = {};
+  if (!feed || feed.currency !== currency) return { usd, live };
+  const rate = currency === 'INR' ? inrPerUsd : 1;
+  for (const [id, item] of Object.entries(feed.items ?? {})) {
+    const age = now - Date.parse(item.checkedAt);
+    if (!(item.amount > 0) || !(age < MAX_AGE_DAYS * 86_400_000) || !plausible(id, item.amount / rate)) continue;
+    usd[id] = item.amount / rate;
+    live[id] = { amount: item.amount, store: item.store, url: item.url, checkedAt: item.checkedAt };
+  }
+  // The 8TB option is two of the 4TB drive.
+  if (usd['ssd-4t']) {
+    usd['ssd-8t'] = usd['ssd-4t'] * 2;
+    live['ssd-8t'] = { ...live['ssd-4t'], amount: live['ssd-4t'].amount * 2 };
+  }
+  return { usd, live };
+}
+
+// Picks a monitor, keyboard, mouse and headset to go with a build. Fixed rules, no AI.
+
+const peripheralKinds = ['monitor', 'keyboard', 'mouse', 'headset'];
+
+// Each rule lists the model for a small, medium and large budget.
+const picks = {
+  monitor: {
+    list: () => c.monitors, label: 'Monitor',
+    play: ['mon-fhd', 'mon-qhd', 'mon-qhd'],
+    create: ['mon-fhd', 'mon-qhd', 'mon-4k'],
+    work: ['mon-fhd', 'mon-fhd', 'mon-4k'],
+  },
+  keyboard: {
+    list: () => c.keyboards, label: 'Keyboard',
+    play: ['kb-k552', 'kb-k552', 'kb-k8'],
+    create: ['kb-k120', 'kb-k120', 'kb-mxs'],
+    work: ['kb-k120', 'kb-k120', 'kb-mxs'],
+    code: ['kb-k120', 'kb-k552', 'kb-k8'],
+  },
+  mouse: {
+    list: () => c.mice, label: 'Mouse',
+    play: ['ms-g304', 'ms-g304', 'ms-gpx2'],
+    create: ['ms-b100', 'ms-g304', 'ms-mx3s'],
+    work: ['ms-b100', 'ms-g304', 'ms-mx3s'],
+  },
+  headset: {
+    list: () => c.headsets, label: 'Headset',
+    play: ['hs-stinger2', 'hs-cloud3', 'hs-cloud3'],
+    create: ['hs-stinger2', 'hs-cloud3', 'hs-m50x'],
+    work: ['hs-stinger2', 'hs-stinger2', 'hs-cloud3'],
+  },
+};
+
+const reasons = {
+  play: 'Chosen for gaming.',
+  create: 'Chosen for creative work.',
+  work: 'Chosen for everyday work.',
+  code: 'Chosen for long typing sessions.',
+};
+
+function styleFor(useCases) {
+  if (useCases.includes('gaming') || useCases.includes('streaming')) return 'play';
+  if (useCases.includes('video') || useCases.includes('render')) return 'create';
+  if (useCases.includes('programming') || useCases.includes('ai')) return 'code';
+  return 'work';
+}
+
+// Keeps only known kinds, once each, in a steady order.
+const wantedPeripherals = (list) => peripheralKinds.filter((kind) => Array.isArray(list) && list.includes(kind));
+
+// budgetUsd is the whole budget. Peripherals aim to take no more than about a third of it.
+function pickPeripherals(kinds, useCases, budgetUsd, prices = {}) {
+  const style = styleFor(useCases);
+  const at = (level) => kinds.map((kind) => {
+    const rule = picks[kind];
+    const used = rule[style] ? style : 'work';
+    const item = rule.list().find((x) => x.id === rule[used][level]);
+    return { category: rule.label, id: item.id, name: item.name, price: prices[item.id] ?? item.price, why: reasons[used], extra: true };
+  });
+  const cost = (items) => items.reduce((sum, x) => sum + x.price, 0);
+  let level = budgetUsd < 900 ? 0 : budgetUsd < 2200 ? 1 : 2;
+  while (level > 0 && cost(at(level)) > budgetUsd * 0.35) level--;
+  const items = at(level);
+  return { items, cost: cost(items) };
+}
+
+// Turns understood requirements into the reply the page shows.
+// Shared by the server and the one-file demo.
+
+const INR_PER_USD = 90; // rough conversion for display, not a live rate
+
+function buildReply(needs, input, engine, aiFailed, feed = null) {
+  const currency = input.currency === 'INR' ? 'INR' : 'USD';
+  // The budget box wins over a budget written in the description.
+  const budget = Number(input.budget) > 0 ? { amount: Number(input.budget), currency } : needs.budget;
+  const budgetUsd = budget
+    ? Math.round((budget.currency ?? currency) === 'INR' ? budget.amount / INR_PER_USD : budget.amount)
+    : null;
+
+  const prices = usablePrices(feed, currency, INR_PER_USD);
+  // A budget the user gave covers peripherals too; an assumed one is for the PC alone.
+  const kinds = wantedPeripherals(input.peripherals);
+  const typical = Math.max(...needs.useCases.map((id) => profiles[id].budget));
+  const extras = pickPeripherals(kinds, needs.useCases, budgetUsd ?? typical, prices.usd);
+  const pcBudget = budgetUsd == null ? null : Math.max(budgetUsd - extras.cost, 1);
+  const result = recommend({ ...needs, budgetUsd: pcBudget }, prices.usd);
+  if (result.ok && currency === 'INR') {
+    result.warnings = result.warnings.map((w) => w.replace(/\$(\d+) over/, (m, usd) => `₹${(Number(usd) * INR_PER_USD).toLocaleString('en-IN')} over`));
+  }
+  if (result.ok) {
+    result.budgetUsd += extras.cost;
+    for (const option of result.options) {
+      option.parts.push(...extras.items.map((item) => ({ ...item })));
+      option.extrasTotal = extras.cost;
+      option.total += extras.cost;
+    }
+  }
+  for (const option of result.options ?? []) {
+    for (const part of option.parts) {
+      part.info = details[part.id];
+      part.live = prices.live[part.id] ?? null;
+    }
+  }
+
+  return {
+    ...result,
+    engine,
+    aiFailed,
+    liveCount: Object.keys(prices.live).length,
+    priceCurrency: feed?.currency ?? null,
+    currency,
+    rate: currency === 'INR' ? INR_PER_USD : 1,
+    // Lets the page offer swaps that keep the build compatible.
+    rules: {
+      minRamGb: result.needs?.ramGb ?? 0, minVramGb: result.needs?.vramGb ?? 0, minStorageGb: result.needs?.storageGb ?? 0,
+      cuda: Boolean(result.cuda), quiet: Boolean(needs.quiet), compact: Boolean(needs.compact), wifi: Boolean(needs.wifi),
+    },
+    prices: prices.usd,
+    livePrices: prices.live,
+    understood: {
+      summary: needs.summary,
+      useCases: needs.useCases.map((id) => profiles[id].label),
+      preferences: ['quiet', 'compact', 'wifi'].filter((k) => needs[k]),
+    },
+  };
+}
+
+// Drawn illustrations for parts that don't have a photo yet.
+
+const accents = {
+  AMD: '#b9786b', Intel: '#7f9bb0', NVIDIA: '#93a878', ASUS: '#9d93ad', MSI: '#b9786b', Gigabyte: '#c0936a',
+  Corsair: '#8fb0d3', 'G.Skill': '#b9786b', Crucial: '#7f9bb0', 'Western Digital': '#9d93ad', Samsung: '#8495ab',
+  Thermalright: '#9ba8ba', Noctua: '#a98467', ARCTIC: '#86aab0', 'be quiet!': '#c0936a', 'TP-Link': '#86aab0',
+  'Cooler Master': '#a08fa6', 'Fractal Design': '#c8d0dc',
+};
+
+const rect = (x, y, w, h, fill, r = 4, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
+const circle = (x, y, r, fill, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
+const text = (x, y, value, size = 11, fill = '#e6e9ee') => `<text x="${x}" y="${y}" font-family="Segoe UI, sans-serif" font-size="${size}" font-weight="600" text-anchor="middle" fill="${fill}">${value}</text>`;
+const many = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join('');
+
+function fan(x, y, r, accent) {
+  const blades = many(7, (i) => `<path d="M${x} ${y} q ${r * 0.55} ${-r * 0.25} ${r * 0.3} ${-r * 0.82} q ${-r * 0.4} ${r * 0.15} ${-r * 0.3} ${r * 0.82}" fill="#4b5564" transform="rotate(${(i * 360) / 7} ${x} ${y})"/>`);
+  return circle(x, y, r, '#0e1116', `stroke="#3b4452" stroke-width="2"`) + blades + circle(x, y, r * 0.24, accent);
+}
+
+const drawings = {
+  Processor: (p, a) => many(9, (i) => rect(55 + i * 10.5, 14, 4, 8, '#b99d62', 1) + rect(55 + i * 10.5, 128, 4, 8, '#b99d62', 1))
+    + rect(45, 20, 110, 110, '#3d5763', 8) + rect(60, 35, 80, 80, '#b7bfcb', 10) + rect(66, 41, 68, 68, '#d5dbe4', 7)
+    + text(100, 72, p.brand, 14, '#232a36') + rect(78, 83, 44, 4, a, 2),
+  'Graphics card': (p, a) => {
+    if (p.id === 'none') return rect(55, 30, 90, 90, '#272e3a', 10) + text(100, 72, 'Built-in', 14) + text(100, 90, 'graphics', 14);
+    const fans = ['rtx-5050', 'rtx-5060', 'arc-b580', 'rtx-5060ti', 'rx-9060xt', 'pro-5000'].includes(p.id) ? 2 : 3;
+    const r = fans === 2 ? 27 : 21;
+    return rect(14, 40, 174, 70, '#2c3441', 10) + rect(10, 34, 6, 94, '#aab3c1', 2) + rect(36, 110, 90, 9, '#b99d62', 1)
+      + many(fans, (i) => fan(fans === 2 ? 62 + i * 76 : 47 + i * 54, 75, r, a)) + rect(20, 43, 160, 3, a, 1);
+  },
+  Motherboard: (p, a) => {
+    const w = p.id.endsWith('i') ? 100 : 120;
+    const h = p.id.endsWith('i') ? 100 : ['b850', 'x870e', 'b860'].includes(p.id) ? 140 : 118;
+    const x = 100 - w / 2;
+    const y = 75 - h / 2;
+    const slots = p.id === 'b650i' ? 2 : 4;
+    return rect(x, y, w, h, '#1e2430', 6, 'stroke="#3f4959"') + rect(x + 6, y + 6, 12, h * 0.45, '#5d6879', 2)
+      + rect(x + 28, y + 14, 38, 38, '#aab3c1', 3) + rect(x + 35, y + 21, 24, 24, '#2d3542', 2)
+      + many(slots, (i) => rect(x + w - 34 + i * 7, y + 8, 4, h * 0.52, i % 2 ? '#5d6879' : a, 1))
+      + rect(x + 10, y + h - 40, w * 0.65, 6, '#8d97a8', 2) + rect(x + w - 40, y + h - 28, 28, 18, a, 3)
+      + (h > 105 ? rect(x + 10, y + h - 20, w * 0.5, 5, '#5d6879', 2) : '');
+  },
+  Memory: (p, a) => {
+    const sticks = p.id === 'd5-192' ? 4 : 2;
+    return many(sticks, (i) => {
+      const y = 75 - (sticks * 30) / 2 + i * 30;
+      return rect(25, y, 150, 22, '#2c3441', 3) + rect(25, y, 150, 5, a, 2) + rect(32, y + 22, 136, 4, '#b99d62', 0) + rect(96, y + 22, 5, 4, '#181c23', 0);
+    }) + text(100, 142, p.name.match(/\d+GB/)?.[0] ?? '', 11);
+  },
+  Storage: (p, a) => rect(24, 55, 152, 40, '#222c3a', 4) + rect(170, 60, 12, 30, '#b99d62', 1) + circle(30, 75, 4, '#aab3c1')
+    + rect(44, 61, 74, 28, '#d5dbe4', 3) + rect(44, 61, 8, 28, a, 2) + text(86, 80, p.name.match(/\d+(TB|GB)( total)?/)?.[0].replace(' total', '') ?? '', 13, '#232a36')
+    + rect(126, 63, 34, 24, '#0e1116', 2),
+  'CPU cooler': (p, a) => {
+    if (p.id === 'stock') return rect(55, 30, 90, 90, '#5d6879', 14) + fan(100, 75, 38, a);
+    if (p.id === 'aio360') return rect(14, 22, 172, 62, '#272e3a', 6) + many(3, (i) => fan(43 + i * 57, 53, 25, a))
+      + '<path d="M55 84 C55 115 75 118 86 120 M145 84 C145 115 125 118 114 120" stroke="#5d6879" stroke-width="7" fill="none"/>' + circle(100, 120, 20, '#2c3441', `stroke="${a}" stroke-width="3"`);
+    return many(14, (i) => rect(38, 22 + i * 7.5, 124, 4, '#aab3c1', 1)) + fan(100, 74, 40, a) + rect(70, 128, 60, 10, '#a98467', 2);
+  },
+  'Power supply': (p, a) => rect(35, 28, 130, 94, '#242b37', 8, 'stroke="#3f4959"') + fan(84, 75, 36, a)
+    + rect(128, 52, 30, 46, '#0e1116', 3) + text(143, 79, p.name.match(/\d+W/)?.[0] ?? '', 9),
+  Case: (p, a) => {
+    const small = p.id === 'sff';
+    const w = small ? 80 : p.id === 'budget-m' ? 82 : 92;
+    const h = small ? 92 : p.id === 'budget-m' ? 112 : 134;
+    const x = 100 - w / 2;
+    const y = 75 - h / 2;
+    const front = p.id === 'silent' ? rect(x + 8, y + 14, w - 16, h - 28, '#354051', 3)
+      : p.id === 'airflow' ? many(8, (i) => many(Math.floor((h - 24) / 11), (j) => circle(x + 12 + i * ((w - 24) / 7), y + 16 + j * 11, 2.5, '#4b5564')))
+      : fan(100, y + h / 2, w * 0.3, a);
+    return rect(x, y, w, h, '#242b37', 7, 'stroke="#5d6879" stroke-width="2"') + front + rect(x + 10, y + 5, w * 0.3, 4, a, 2)
+      + rect(x + 8, y + h, 12, 5, '#5d6879', 1) + rect(x + w - 20, y + h, 12, 5, '#5d6879', 1);
+  },
+  Monitor: (p, a) => rect(20, 18, 160, 96, '#2c3441', 6, 'stroke="#5d6879" stroke-width="2"') + rect(26, 24, 148, 80, '#1e2430', 3)
+    + `<path d="M26 90 L72 58 L104 80 L132 50 L174 82 V104 H26 Z" fill="${a}" opacity=".55"/>` + circle(54, 44, 8, a)
+    + rect(92, 114, 16, 18, '#5d6879', 1) + rect(66, 130, 68, 7, '#aab3c1', 3),
+  Keyboard: (p, a) => rect(14, 42, 172, 68, '#2c3441', 8, 'stroke="#5d6879" stroke-width="2"')
+    + many(3, (row) => many(11, (i) => rect(22 + i * 14.6, 50 + row * 13, 11, 10, row === 0 && i === 0 ? a : '#8d97a8', 2)))
+    + rect(22, 89, 24, 12, '#8d97a8', 2) + rect(50, 89, 88, 12, '#aab3c1', 2) + rect(142, 89, 36, 12, a, 2),
+  Mouse: (p, a) => rect(66, 18, 68, 114, '#2c3441', 34, 'stroke="#5d6879" stroke-width="2"') + '<path d="M100 19 V68 M67 68 H133" stroke="#5d6879" stroke-width="2" fill="none"/>'
+    + rect(94, 32, 12, 24, a, 6) + rect(84, 104, 32, 5, a, 2),
+  Headset: (p, a) => '<path d="M52 88 V70 a48 48 0 0 1 96 0 V88" stroke="#aab3c1" stroke-width="10" fill="none" stroke-linecap="round"/>'
+    + rect(38, 76, 30, 52, '#2c3441', 13, 'stroke="#5d6879" stroke-width="2"') + rect(132, 76, 30, 52, '#2c3441', 13, 'stroke="#5d6879" stroke-width="2"')
+    + rect(60, 86, 8, 32, a, 4) + rect(132, 86, 8, 32, a, 4)
+    + (p.id === 'hs-m50x' ? '' : '<path d="M52 124 C54 142 76 142 92 136" stroke="#5d6879" stroke-width="5" fill="none"/>' + rect(88, 130, 18, 11, a, 5)),
+  Wireless: (p, a) => rect(45, 62, 110, 56, '#222c3a', 4) + rect(40, 52, 7, 80, '#aab3c1', 2) + rect(65, 118, 55, 8, '#b99d62', 1)
+    + rect(80, 74, 52, 32, '#5d6879', 3) + `<path d="M40 66 L18 22 M40 96 L14 60" stroke="${a}" stroke-width="5" stroke-linecap="round"/>`,
+};
+
+function illustration(part) {
+  const info = { ...part, brand: part.info?.brand ?? '' };
+  const body = drawings[part.category](info, accents[info.brand] ?? '#8fb0d3');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">${body}</svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+const demoPhotos = {};
+const demoFeed = null;
+window.fetch = async (url, options) => {
+  const input = JSON.parse(options.body);
+  const reply = buildReply(parseWithKeywords(input.description.trim()), input, 'keywords', false, demoFeed);
+  return { ok: true, json: async () => ({ ...reply, photos: demoPhotos }) };
+};
+
+const $ = (id) => document.getElementById(id);
+let data;
+let selected;
+let asked; // the answers that produced the current result
+
+function el(tag, content, className) {
+  const node = document.createElement(tag);
+  if (content !== undefined) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function button(label, onClick, className) {
+  const node = el('button', label, className);
+  node.type = 'button';
+  node.onclick = onClick;
+  return node;
+}
+
+// Browser memory can be blocked (private windows, some file previews), so never rely on it.
+const memory = {};
+function recall(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(`rigwise.${key}`)) ?? fallback; } catch { return memory[key] ?? fallback; }
+}
+function remember(key, value) {
+  memory[key] = value;
+  try { localStorage.setItem(`rigwise.${key}`, JSON.stringify(value)); } catch { /* kept for this visit only */ }
+}
+
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const goTo = (node) => node.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' });
+
+function money(usd) {
+  const inr = data.currency === 'INR';
+  // Estimates are rounded to ₹100; real store prices are shown exactly.
+  const step = data.liveCount ? 1 : 100;
+  return new Intl.NumberFormat(inr ? 'en-IN' : 'en-US', {
+    style: 'currency', currency: data.currency, maximumFractionDigits: 0,
+  }).format(inr ? Math.round((usd * data.rate) / step) * step : usd);
+}
+
+const priceLabel = (part) => (part.price ? money(part.price) : 'Included');
+const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const source = (part) => {
+  if (!part.price) return '';
+  return part.live ? `${part.live.store} · ${day(part.live.checkedAt)}` : 'Sample price';
+};
+
+// ---------- Messages ----------
+let toastTimer;
+function toast(message, undo) {
+  $('toast-text').textContent = message;
+  $('toast-undo').hidden = !undo;
+  $('toast-undo').onclick = () => { undo(); $('toast').classList.remove('show'); };
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), undo ? 6000 : 2500);
+}
+
+let redrawSky = () => {};
+
+// ---------- Theme ----------
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+}
+setTheme(recall('theme', matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+$('theme').onclick = () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  setTheme(next);
+  remember('theme', next);
+  redrawSky();
+};
+
+// ---------- Form ----------
+const budgets = { INR: [60000, 100000, 150000, 250000, 400000], USD: [600, 1000, 1500, 2500, 4000] };
+const short = (n, currency) => (currency === 'INR'
+  ? (n >= 100000 ? `₹${n / 100000} lakh` : `₹${n / 1000}k`)
+  : `$${n.toLocaleString('en-US')}`);
+
+function markBudget() {
+  for (const chip of $('budget-chips').children) chip.setAttribute('aria-pressed', String(chip.dataset.value === $('budget').value));
+}
+function showBudgetChips() {
+  const currency = $('currency').value;
+  $('budget-chips').replaceChildren(...budgets[currency].map((n) => {
+    const chip = button(short(n, currency), () => { $('budget').value = n; markBudget(); });
+    chip.dataset.value = String(n);
+    return chip;
+  }));
+  markBudget();
+}
+$('currency').value = recall('currency', 'INR');
+showBudgetChips();
+$('currency').onchange = () => {
+  $('budget').value = '';
+  remember('currency', $('currency').value);
+  showBudgetChips();
+};
+$('budget').oninput = markBudget;
+
+const examples = [...document.querySelectorAll('[data-example]')];
+function markExample() {
+  for (const card of examples) card.setAttribute('aria-pressed', String(card.dataset.example === $('description').value));
+}
+for (const card of examples) {
+  card.onclick = () => {
+    $('description').value = card.dataset.example;
+    markExample();
+  };
+}
+markExample();
+$('description').oninput = markExample;
+// Ctrl+Enter (or Cmd+Enter) builds without leaving the keyboard.
+$('description').onkeydown = (event) => {
+  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) $('form').requestSubmit();
+};
+
+$('form').addEventListener('reset', (event) => {
+  event.preventDefault();
+  $('description').value = '';
+  $('budget').value = '';
+  for (const box of document.querySelectorAll('[name="pref"], [name="extra"]')) box.checked = false;
+  $('result').hidden = true;
+  $('error').hidden = true;
+  updateDock();
+  markExample();
+  markBudget();
+});
+
+const answers = () => ({
+  description: $('description').value.trim(),
+  budget: $('budget').value,
+  currency: $('currency').value,
+  prefs: [...document.querySelectorAll('[name="pref"]:checked')].map((box) => box.value),
+  extras: [...document.querySelectorAll('[name="extra"]:checked')].map((box) => box.value),
+});
+
+function fill(saved) {
+  $('description').value = String(saved.description ?? '').slice(0, 1900);
+  $('currency').value = saved.currency === 'USD' ? 'USD' : 'INR';
+  showBudgetChips();
+  $('budget').value = Number(saved.budget) > 0 ? Number(saved.budget) : '';
+  for (const box of document.querySelectorAll('[name="pref"]')) box.checked = Boolean(saved.prefs?.includes?.(box.value));
+  for (const box of document.querySelectorAll('[name="extra"]')) box.checked = Boolean(saved.extras?.includes?.(box.value));
+  markExample();
+  markBudget();
+}
+
+const wording = { quiet: 'It should be quiet.', compact: 'Small compact case.', wifi: 'Needs WiFi.' };
+
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+
+// A short checklist plays while the build is worked out.
+async function showProgress() {
+  const steps = [...$('progress').children];
+  for (const step of steps) step.className = '';
+  $('progress').hidden = false;
+  if (still()) return;
+  for (const step of steps) {
+    step.className = 'active';
+    await pause(210);
+    step.className = 'done';
+  }
+}
+
+async function build(request, tier = 'Recommended', edits = null) {
+  $('submit').disabled = true;
+  $('submit').textContent = 'Building…';
+  $('error').hidden = true;
+  try {
+    const [response] = await Promise.all([fetch('/api/recommend', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        description: [request.description, ...request.prefs.map((p) => wording[p])].join(' '),
+        budget: request.budget,
+        currency: request.currency,
+        peripherals: request.extras ?? [],
+      }),
+    }), showProgress()]);
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error);
+    data = body;
+    asked = request;
+    render(tier, edits);
+  } catch (error) {
+    $('result').hidden = true;
+    $('error').textContent = error instanceof TypeError || error instanceof SyntaxError
+      ? 'Could not reach the builder. Check your connection and try again.'
+      : error.message;
+    $('error').hidden = false;
+    updateDock();
+  } finally {
+    $('submit').disabled = false;
+    $('submit').textContent = 'Build my PC';
+    $('progress').hidden = true;
+  }
+}
+
+$('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  build(answers());
+});
+
+// ---------- Results ----------
+const pictureOf = (part) => data.photos?.[part.id] ?? illustration(part);
+
+function picture(part, className) {
+  const img = el('img', undefined, className);
+  img.src = pictureOf(part);
+  img.alt = data.photos?.[part.id] ? part.name : `Illustration of ${part.name}`;
+  img.width = 200;
+  img.height = 150;
+  img.onerror = () => { img.onerror = null; img.src = illustration(part); };
+  return img;
+}
+
+// The total counts from the old figure to the new one.
+let shownTotal = 0;
+let countFrame;
+function countUp(usd) {
+  cancelAnimationFrame(countFrame);
+  const from = shownTotal;
+  shownTotal = usd;
+  if (still() || document.hidden) { $('total').textContent = money(usd); return; }
+  const began = performance.now();
+  const tick = (now) => {
+    const t = Math.min(Math.max((now - began) / 600, 0), 1);
+    $('total').textContent = money(t === 1 ? usd : from + (usd - from) * (1 - (1 - t) ** 3));
+    if (t < 1) countFrame = requestAnimationFrame(tick);
+  };
+  countFrame = requestAnimationFrame(tick);
+}
+
+// entrance: animate the rows in. Used for a new result, not for switching options.
+function showBuild(option, entrance = false) {
+  selected = option;
+  for (const tab of $('tabs').children) tab.setAttribute('aria-pressed', String(tab.dataset.tier === option.tier));
+  const tabList = [...$('tabs').children];
+  $('tabs').style.setProperty('--n', tabList.length);
+  $('tabs').style.setProperty('--i', tabList.findIndex((tab) => tab.dataset.tier === option.tier));
+  countUp(option.total);
+  $('watts').textContent = `${option.peakWatts} W`;
+  const bought = option.parts.filter((p) => p.price);
+  $('live').textContent = data.liveCount ? `${bought.filter((p) => p.live).length} of ${bought.length} prices from stores` : '';
+
+  const share = option.total / data.budgetUsd;
+  $('meter').style.transform = `scaleX(${Math.min(share, 1)})`;
+  $('meter').classList.toggle('over', share > 1.001);
+  const gap = Math.abs(data.budgetUsd - option.total);
+  const kind = data.budgetAssumed ? 'a typical budget' : 'your budget';
+  $('meter-label').textContent = share > 1.001 ? `${money(gap)} over ${kind} of ${money(data.budgetUsd)}` : `${money(gap)} under ${kind} of ${money(data.budgetUsd)}`;
+
+  $('dock-tier').textContent = option.tier;
+  $('dock-total').textContent = money(option.total);
+
+  $('split').textContent = option.extrasTotal ? `PC ${money(option.total - option.extrasTotal)} + peripherals ${money(option.extrasTotal)}` : '';
+  $('extras-title').hidden = !option.extrasTotal;
+  const changed = Object.keys(option.edits ?? {}).length;
+  $('edited').hidden = !changed;
+  $('edited-text').textContent = changed === 1 ? 'You changed 1 part.' : `You changed ${changed} parts.`;
+  showPerformance(option);
+  const partRow = (part, i) => {
+    const item = el('li');
+    item.style.setProperty('--delay', `${[0, 50, 90, 125, 155, 180, 200, 215, 225][i] ?? 225}ms`);
+    const row = button(undefined, (event) => openDetails(part, event.detail === 0), 'part');
+    const info = el('span', undefined, 'info');
+    info.append(el('span', part.category, 'cat'), el('strong', part.name),
+      el('span', part.info.specs.slice(0, 3).map(([, value]) => value).join(' · '), 'why'));
+    const end = el('span', undefined, 'end');
+    end.append(el('span', priceLabel(part), 'price'), el('span', source(part), 'source'), el('span', 'Full details', 'more'));
+    row.append(picture(part, 'thumb'), info, end);
+    item.append(row);
+    return item;
+  };
+  for (const [id, extra] of [['parts', false], ['extras', true]]) {
+    $(id).classList.toggle('enter', entrance);
+    $(id).replaceChildren(...option.parts.filter((p) => Boolean(p.extra) === extra).map(partRow));
+  }
+  // Switching options: a quick fade so the change is noticed.
+  if (!entrance && !still()) $('build').animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+}
+
+function showComparison(options) {
+  const table = $('compare-table');
+  const row = (label, values, mark) => {
+    const tr = el('tr');
+    const head = el('th', label);
+    head.scope = 'row';
+    tr.append(head, ...values.map((v) => el('td', v, mark && new Set(values).size > 1 ? 'differs' : '')));
+    return tr;
+  };
+  const header = el('tr');
+  header.append(el('td'), ...options.map((o) => el('th', o.tier)));
+  const categories = [...new Set(options.flatMap((o) => o.parts.map((p) => p.category)))];
+  table.replaceChildren(header,
+    row('Total', options.map((o) => money(o.total))),
+    ...categories.map((c) => row(c, options.map((o) => o.parts.find((p) => p.category === c)?.name ?? '—'), true)));
+}
+
+function render(tier, edits) {
+  const { understood, warnings = [], options = [] } = data;
+  $('summary').textContent = understood.summary || `A PC for: ${understood.useCases.join(', ')}.`;
+  const names = { quiet: 'Quiet', compact: 'Small size', wifi: 'WiFi' };
+  $('tags').replaceChildren(...[...understood.useCases, ...understood.preferences.map((p) => names[p])].map((t) => el('span', t)));
+  $('warnings').replaceChildren(...(data.ok ? warnings : [data.message]).map((w) => el('li', w)));
+
+  $('tabs').hidden = $('build').hidden = !data.ok;
+  $('tabs').replaceChildren(...options.map((option) => {
+    const tab = button(option.tier, () => showBuild(option));
+    tab.dataset.tier = option.tier;
+    tab.append(el('small', money(option.total)));
+    return tab;
+  }));
+  $('compare').hidden = options.length < 2;
+  $('result').hidden = false;
+  if (data.ok) {
+    const option = options.find((o) => o.tier === tier) ?? options.find((o) => o.tier === 'Recommended');
+    if (edits) applyEdits(option, edits);
+    showComparison(options);
+    refreshTabs();
+    showBuild(option, true);
+  }
+
+  const reader = data.engine === 'ai' ? 'Description read by AI.'
+    : data.aiFailed ? 'The AI couldn’t be reached, so basic keyword matching read your description.'
+    : 'Demo mode: basic keyword matching read your description (AI not connected).';
+  const rate = data.currency === 'INR' ? ` Estimated rupee prices are converted at ₹${data.rate} per dollar and exclude local taxes.` : '';
+  const other = data.priceCurrency && data.priceCurrency !== data.currency ? ` Switch to ${data.priceCurrency} to see store prices.` : '';
+  const prices = data.liveCount
+    ? `Store prices were found through Google Shopping on the date shown and can change; the rest are sample estimates.${rate}`
+    : `Prices are sample estimates, not live quotes.${rate}${other}`;
+  $('note').textContent = `${reader} ${prices} Check current prices and compatibility before buying.`;
+
+  updateDock();
+  goTo($('result'));
+}
+
+$('edit').onclick = () => { goTo($('build-form')); $('description').focus({ preventScroll: true }); };
+
+// ---------- Performance ----------
+function showPerformance(option) {
+  const perf = buildPerformance(partsOf(option));
+  const bars = perf.bars.map(([label, value]) => {
+    const row = el('div', undefined, 'perf-bar');
+    const track = el('span', undefined, 'bar-track');
+    const fill = el('span', undefined, 'bar-fill');
+    fill.style.setProperty('--v', Math.max(value, 2) / 100);
+    track.append(fill);
+    row.append(el('span', label, 'label'), track, el('span', String(value), 'value'));
+    return row;
+  });
+  const facts = el('div', undefined, 'facts');
+  facts.append(...perf.facts.map(([label, value]) => el('span', `${label}: ${value}`)));
+  const notes = el('ul');
+  notes.append(...perf.notes.map((note) => el('li', note)));
+  $('perf').replaceChildren(el('h3', 'Performance profile'), ...bars, facts, ...(perf.notes.length ? [notes] : []),
+    el('p', 'Scores out of 100, compared with the fastest parts in this list.', 'hint'));
+}
+
+// ---------- Swapping parts ----------
+const priceOf = (part) => data.prices?.[part.id] ?? part.price;
+const partsOf = (option) => Object.fromEntries(option.parts.map((p) => [p.category, findPart(p.category, p.id)]));
+
+function recount(option) {
+  option.total = option.parts.reduce((sum, p) => sum + p.price, 0);
+  option.extrasTotal = option.parts.filter((p) => p.extra).reduce((sum, p) => sum + p.price, 0);
+  const parts = partsOf(option);
+  option.peakWatts = buildWatts(parts.Processor, parts['Graphics card']);
+}
+
+// A WiFi card is only needed when WiFi was asked for and the board has none.
+function syncWifi(option) {
+  const board = findPart('Motherboard', option.parts.find((p) => p.category === 'Motherboard').id);
+  const at = option.parts.findIndex((p) => p.category === 'Wireless');
+  const need = data.rules.wifi && !board.wifi;
+  if (!need && at >= 0) option.parts.splice(at, 1);
+  if (need && at < 0) {
+    const card = findPart('Wireless', 'wifi');
+    const firstExtra = option.parts.findIndex((p) => p.extra);
+    option.parts.splice(firstExtra < 0 ? option.parts.length : firstExtra, 0, {
+      category: 'Wireless', id: card.id, name: card.name, price: priceOf(card), why: 'Added because this motherboard has no built-in WiFi.',
+      info: details[card.id], live: data.livePrices?.[card.id] ?? null,
+    });
+  }
+}
+
+function restoreOriginal(option) {
+  if (!option.original) return;
+  Object.assign(option, option.original);
+  delete option.original;
+  delete option.edits;
+}
+
+function swapPart(option, category, id) {
+  option.original ??= { parts: option.parts.map((p) => ({ ...p })), total: option.total, extrasTotal: option.extrasTotal, peakWatts: option.peakWatts };
+  const at = option.parts.findIndex((p) => p.category === category);
+  const before = option.original.parts.find((p) => p.category === category);
+  const fresh = findPart(category, id);
+  option.parts[at] = before?.id === id ? { ...before } : {
+    category, id, name: fresh.name, price: priceOf(fresh), why: 'You picked this part, and it still fits the rest of the build.',
+    info: details[id], live: data.livePrices?.[id] ?? null, extra: option.parts[at].extra,
+  };
+  option.edits = { ...option.edits, [category]: id };
+  if (before?.id === id) delete option.edits[category];
+  if (category === 'Motherboard') syncWifi(option);
+  recount(option);
+  if (!Object.keys(option.edits).length) restoreOriginal(option);
+}
+
+// Edits from a saved build or shared link are checked again before use.
+function applyEdits(option, edits) {
+  if (typeof edits !== 'object') return;
+  for (const [category, id] of Object.entries(edits)) {
+    if (!swappable(category) || typeof id !== 'string') continue;
+    if (swapOptions(partsOf(option), category, data.rules).some((p) => p.id === id)) swapPart(option, category, id);
+  }
+}
+
+function refreshTabs() {
+  for (const tab of $('tabs').children) {
+    const option = data.options.find((o) => o.tier === tab.dataset.tier);
+    tab.querySelector('small').textContent = money(option.total) + (option.edits ? ' · edited' : '');
+  }
+}
+
+function afterChange() {
+  showBuild(selected);
+  refreshTabs();
+  showComparison(data.options);
+}
+
+$('undo-edits').onclick = () => {
+  restoreOriginal(selected);
+  afterChange();
+  toast('Original build restored');
+};
+
+function renderSwaps(part) {
+  const choices = data?.ok && selected && swappable(part.category)
+    ? swapOptions(partsOf(selected), part.category, data.rules).sort((a, b) => priceOf(a) - priceOf(b))
+    : [];
+  $('d-swap').hidden = !choices.length;
+  // Explain why bigger upgrades may be missing from the list.
+  $('d-swap-hint').textContent = ['Processor', 'Graphics card'].includes(part.category)
+    ? 'Only parts that still fit the rest of this build are listed. For a bigger upgrade, swap the power supply or cooler first.'
+    : 'Only parts that still fit the rest of this build are listed.';
+  $('d-swap-list').replaceChildren(...choices.map((alt) => {
+    const diff = priceOf(alt) - part.price;
+    const label = Math.abs(diff) < 0.5 ? 'Same price' : `${diff > 0 ? '+' : '−'}${money(Math.abs(diff))}`;
+    const choice = button(undefined, () => {
+      const option = selected;
+      const previous = part.id;
+      swapPart(option, part.category, alt.id);
+      afterChange();
+      openDetails(option.parts.find((p) => p.category === part.category), false);
+      toast(`Swapped to ${alt.name}`, () => {
+        swapPart(option, part.category, previous);
+        afterChange();
+        if (dialog.open) openDetails(option.parts.find((p) => p.category === part.category), false);
+      });
+    }, 'swap');
+    choice.append(el('span', alt.name, 'swap-name'),
+      el('span', details[alt.id]?.specs.slice(0, 2).map(([, value]) => value).join(' · ') ?? '', 'why'),
+      el('span', label, diff > 0.5 ? 'delta up' : 'delta down'));
+    return choice;
+  }));
+}
+
+// ---------- Copy, share, print ----------
+async function copy(content, done) {
+  try {
+    await navigator.clipboard.writeText(content);
+    toast(done);
+  } catch {
+    toast('Copying is blocked in this browser.');
+  }
+}
+const listText = () => [
+  ...selected.parts.map((p) => `${p.category}: ${p.name} — ${priceLabel(p)}`),
+  `Total: ${money(selected.total)}`,
+].join('\n');
+const copyList = () => copy(listText(), 'Parts list copied');
+$('copy').onclick = copyList;
+$('dock-copy').onclick = copyList;
+$('print').onclick = () => print();
+
+// A web address can rebuild the same answers. The one-file demo has no address, so it shares the list.
+$('share').onclick = async () => {
+  const online = location.protocol.startsWith('http');
+  const content = online
+    ? { title: 'My PC build', url: `${location.origin}${location.pathname}#build=${encodeURIComponent(JSON.stringify({ ...asked, tier: selected.tier, edits: selected.edits ?? null }))}` }
+    : { title: 'My PC build', text: listText() };
+  if (navigator.share) {
+    try { await navigator.share(content); return; } catch (error) { if (error.name === 'AbortError') return; }
+  }
+  copy(content.url ?? content.text, online ? 'Link copied' : 'Parts list copied');
+};
+
+// ---------- Saved builds ----------
+let savedBuilds = recall('saved', []);
+if (!Array.isArray(savedBuilds)) savedBuilds = [];
+
+function storeSaved(list) {
+  savedBuilds = list;
+  remember('saved', list);
+  showSaved();
+}
+
+function showSaved() {
+  $('saved-empty').hidden = savedBuilds.length > 0;
+  $('saved-count').hidden = !savedBuilds.length;
+  $('saved-count').textContent = savedBuilds.length;
+  $('saved-list').replaceChildren(...savedBuilds.map((entry) => {
+    const item = el('li');
+    const about = el('div');
+    about.append(el('strong', entry.title), el('small', `${entry.tier}${entry.edits ? ' (edited)' : ''} · ${entry.total} · saved ${day(entry.at)}`));
+    item.append(about,
+      button('Open', () => { fill(entry.request); build(entry.request, entry.tier, entry.edits); }, 'primary'),
+      button('Remove', () => {
+        const before = savedBuilds;
+        storeSaved(savedBuilds.filter((other) => other !== entry));
+        toast('Build removed', () => storeSaved(before));
+      }));
+    return item;
+  }));
+}
+
+function save(event) {
+  const title = data.understood.useCases.join(', ');
+  const entry = { title, tier: selected.tier, total: money(selected.total), at: new Date().toISOString(), request: asked, edits: selected.edits ?? null };
+  const same = (other) => other.tier === entry.tier && JSON.stringify(other.request) === JSON.stringify(entry.request)
+    && JSON.stringify(other.edits ?? null) === JSON.stringify(entry.edits);
+  storeSaved([entry, ...savedBuilds.filter((other) => !same(other))].slice(0, 20));
+  toast('Saved on this device');
+  if (event?.currentTarget) burst(event.currentTarget);
+}
+$('save').onclick = save;
+$('dock-save').onclick = save;
+showSaved();
+
+// ---------- Phone action bar ----------
+let resultOnScreen = false;
+function updateDock() {
+  $('dock').hidden = !(resultOnScreen && data?.ok && !$('result').hidden);
+}
+new IntersectionObserver(([entry]) => {
+  resultOnScreen = entry.isIntersecting;
+  updateDock();
+}).observe($('result'));
+
+// ---------- Part details ----------
+// Only Viper PC's own search address has been checked; the rest go through Google.
+const viaGoogle = (site) => (term) => `https://www.google.com/search?q=site%3A${site}+${term}`;
+const shopSearches = [
+  ['Viper PC', (term) => `https://viperpc.in/search?q=${term}`],
+  ['Vishal Peripherals', viaGoogle('vishalperipherals.com')],
+  ['EliteHubs', viaGoogle('elitehubs.com')],
+  ['MD Computers', viaGoogle('mdcomputers.in')],
+  ['Computer Hut', viaGoogle('computerhut.in')],
+];
+const dialog = $('detail');
+
+function openDetails(part, fromKeyboard) {
+  // Keyboard users get the box immediately.
+  dialog.classList.toggle('instant', fromKeyboard);
+  const pictures = [picture(part, 'd-img')];
+  const boxPhoto = data.photos?.[`${part.id}-box`];
+  if (boxPhoto) {
+    const retail = el('img', undefined, 'd-img');
+    retail.src = boxPhoto;
+    retail.alt = `Retail box of ${part.name}`;
+    retail.onerror = () => retail.remove();
+    pictures.push(retail);
+  }
+  $('d-picture').replaceChildren(...pictures);
+  $('d-caption').textContent = data.photos?.[part.id] ? '' : 'Illustration, not a product photo';
+  $('d-category').textContent = [part.category, part.info.brand].join(' · ');
+  $('d-name').textContent = part.name;
+  $('d-price').textContent = !part.price ? 'Included'
+    : part.live ? `${money(part.price)} at ${part.live.store}, checked ${day(part.live.checkedAt)}`
+    : `${money(part.price)} (sample price)`;
+  const offer = $('d-offer');
+  offer.hidden = !part.live?.url?.startsWith('https://');
+  if (!offer.hidden) offer.href = part.live.url;
+  $('d-about').textContent = part.info.about;
+  $('d-why').textContent = part.why;
+  $('d-specs').replaceChildren(...part.info.specs.map(([key, value]) => {
+    const row = el('tr');
+    const head = el('th', key);
+    head.scope = 'row';
+    row.append(head, el('td', value));
+    return row;
+  }));
+  const search = $('d-search');
+  search.hidden = part.id === 'none' || part.id === 'stock';
+  search.href = `https://www.google.com/search?q=${encodeURIComponent(part.name)}`;
+  $('d-stores').hidden = search.hidden;
+  $('d-store-list').replaceChildren(...shopSearches.map(([label, address]) => {
+    const link = el('a', `${label} ↗`);
+    link.href = address(encodeURIComponent(part.name));
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }));
+  renderSwaps(part);
+  dialog.style.transform = '';
+  if (!dialog.open) dialog.showModal();
+  $('d-scroll').scrollTop = 0;
+}
+
+$('d-close').onclick = () => dialog.close();
+// A click on the dimmed area outside the box closes it.
+dialog.onclick = (event) => { if (event.target === dialog) dialog.close(); };
+dialog.oncancel = () => dialog.classList.add('instant');
+dialog.onclose = () => { dialog.style.transform = ''; dialog.classList.remove('dragging'); };
+
+// Phones: drag the handle down to close the sheet.
+let drag = null;
+$('grab').onpointerdown = (event) => {
+  if (drag) return; // ignore a second finger
+  $('grab').setPointerCapture(event.pointerId);
+  drag = { id: event.pointerId, start: event.clientY, y: event.clientY, time: event.timeStamp, speed: 0 };
+  dialog.classList.remove('instant');
+  dialog.classList.add('dragging');
+};
+$('grab').onpointermove = (event) => {
+  if (event.pointerId !== drag?.id) return;
+  const moved = event.clientY - drag.start;
+  drag.speed = (event.clientY - drag.y) / Math.max(event.timeStamp - drag.time, 1);
+  drag.y = event.clientY;
+  drag.time = event.timeStamp;
+  // Pulling upwards meets resistance.
+  dialog.style.transform = `translateY(${moved > 0 ? moved : moved / 6}px)`;
+};
+function release(event) {
+  if (event.pointerId !== drag?.id) return;
+  const moved = event.clientY - drag.start;
+  // A quick flick closes it too, unless the finger had paused.
+  const flick = drag.speed > 0.5 && event.timeStamp - drag.time < 100 && moved > 20;
+  drag = null;
+  dialog.classList.remove('dragging');
+  dialog.style.transform = '';
+  if (event.type === 'pointerup' && (flick || moved > dialog.offsetHeight * 0.35)) dialog.close();
+}
+$('grab').onpointerup = release;
+$('grab').onpointercancel = release;
+
+// ---------- Shared links ----------
+function openSharedLink() {
+  if (!location.hash.startsWith('#build=')) return;
+  try {
+    const shared = JSON.parse(decodeURIComponent(location.hash.slice(7)));
+    fill(shared);
+    const request = answers();
+    if (request.description.length >= 3) build(request, typeof shared.tier === 'string' ? shared.tier : 'Recommended', shared.edits ?? null);
+  } catch {
+    toast('That shared link is incomplete.');
+  }
+}
+addEventListener('hashchange', openSharedLink);
+openSharedLink();
+
+// ---------- Page effects ----------
+// Sections below the fold fade up when first reached.
+if ('IntersectionObserver' in window && !still()) {
+  const arrivals = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('waiting');
+      arrivals.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  for (const part of document.querySelectorAll('.reveal')) {
+    if (part.getBoundingClientRect().top < innerHeight) continue;
+    part.classList.add('waiting');
+    arrivals.observe(part);
+  }
+}
+// The soft light on cards follows the mouse.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.addEventListener('pointermove', (event) => {
+    const card = event.target.closest?.('.glowable');
+    if (!card) return;
+    const edge = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - edge.left}px`);
+    card.style.setProperty('--my', `${event.clientY - edge.top}px`);
+  }, { passive: true });
+}
+
+// ---------- Showpiece effects ----------
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// A few sparks fly out of the Save button.
+function burst(from) {
+  if (still()) return;
+  const box = from.getBoundingClientRect();
+  for (let i = 0; i < 14; i++) {
+    const spark = el('span', undefined, 'spark');
+    spark.style.left = `${box.left + box.width / 2}px`;
+    spark.style.top = `${box.top + box.height / 2}px`;
+    document.body.append(spark);
+    const angle = (i / 14) * Math.PI * 2 + Math.random() * 0.4;
+    const reach = 36 + Math.random() * 44;
+    spark.animate([
+      { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(angle) * reach}px), calc(-50% + ${Math.sin(angle) * reach}px)) scale(0.2)`, opacity: 0 },
+    ], { duration: 650, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }).onfinish = () => spark.remove();
+  }
+}
+
+// "Your PC." decodes from random symbols on arrival.
+(function scramble(node) {
+  if (!node || still()) return;
+  const final = node.textContent;
+  const symbols = '01<>/{}[]#%&*+=';
+  let began;
+  const tick = (now) => {
+    began ??= now;
+    const t = (now - began) / 900;
+    node.textContent = [...final].map((ch, i) => (ch === ' ' || i < t * final.length ? ch : symbols[Math.floor(Math.random() * symbols.length)])).join('');
+    if (t < 1) requestAnimationFrame(tick);
+    else node.textContent = final;
+  };
+  setTimeout(() => requestAnimationFrame(tick), 300);
+}($('scramble')));
+
+// A slow network of dots drifts behind the headline and moves aside for the pointer.
+(function startSky() {
+  const canvas = $('sky');
+  const context = canvas?.getContext('2d');
+  if (!context) return;
+  const pointer = { x: -1e4, y: -1e4 };
+  let points = [];
+  let width = 0;
+  let height = 0;
+  let running = false;
+  let visible = true;
+  let frame;
+  function size() {
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.round(Math.min(70, (width * height) / 12000));
+    points = Array.from({ length: count }, () => ({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3 }));
+  }
+  function draw() {
+    const tint = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = tint;
+    context.strokeStyle = tint;
+    for (const p of points) {
+      if (!running) break;
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
+      const dx = p.x - pointer.x;
+      const dy = p.y - pointer.y;
+      const d = Math.hypot(dx, dy);
+      if (d < 120 && d > 0) { p.x += (dx / d) * 0.8; p.y += (dy / d) * 0.8; }
+    }
+    for (let i = 0; i < points.length; i++) {
+      for (let j = i + 1; j < points.length; j++) {
+        const d = Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y);
+        if (d > 110) continue;
+        context.globalAlpha = (1 - d / 110) * 0.35;
+        context.beginPath();
+        context.moveTo(points[i].x, points[i].y);
+        context.lineTo(points[j].x, points[j].y);
+        context.stroke();
+      }
+    }
+    context.globalAlpha = 0.7;
+    for (const p of points) {
+      context.beginPath();
+      context.arc(p.x, p.y, 1.7, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.globalAlpha = 1;
+    if (running) frame = requestAnimationFrame(draw);
+  }
+  const update = () => {
+    const on = visible && !document.hidden && !still();
+    if (on === running) return;
+    running = on;
+    cancelAnimationFrame(frame);
+    if (on) frame = requestAnimationFrame(draw);
+  };
+  size();
+  draw();
+  redrawSky = () => { if (!running) draw(); };
+  let resizeTimer;
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { size(); draw(); }, 150); });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(canvas);
+  document.addEventListener('visibilitychange', update);
+  if (finePointer) {
+    const hero = canvas.parentElement;
+    hero.addEventListener('pointermove', (event) => {
+      const box = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - box.left;
+      pointer.y = event.clientY - box.top;
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
+  }
+}());
+
+if (finePointer && !still()) {
+  // The PC drawing tilts towards the pointer.
+  const hero = document.querySelector('.hero');
+  const rig = document.querySelector('.rig-wrap');
+  hero.addEventListener('pointermove', (event) => {
+    const box = hero.getBoundingClientRect();
+    rig.style.setProperty('--ry', `${((event.clientX - box.left) / box.width - 0.5) * 18}deg`);
+    rig.style.setProperty('--rx', `${((event.clientY - box.top) / box.height - 0.5) * -14}deg`);
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { rig.style.setProperty('--rx', '0deg'); rig.style.setProperty('--ry', '0deg'); });
+
+  // Main buttons lean towards the pointer.
+  for (const node of document.querySelectorAll('.magnetic')) {
+    node.addEventListener('pointermove', (event) => {
+      const box = node.getBoundingClientRect();
+      node.style.translate = `${(event.clientX - box.left - box.width / 2) * 0.15}px ${(event.clientY - box.top - box.height / 2) * 0.25}px`;
+    });
+    node.addEventListener('pointerleave', () => { node.style.translate = ''; });
+  }
+}
+
+// Numbers count up when the stats come into view.
+(function countStats() {
+  const goals = { parts: catalogSize() };
+  const numbers = [...document.querySelectorAll('[data-count]')];
+  const goalOf = (node) => Number(goals[node.dataset.count] ?? node.dataset.count);
+  if (still() || !('IntersectionObserver' in window)) {
+    for (const node of numbers) node.textContent = goalOf(node);
+    return;
+  }
+  const watcher = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    watcher.disconnect();
+    let began;
+    const tick = (now) => {
+      began ??= now;
+      const t = Math.min((now - began) / 1100, 1);
+      for (const node of numbers) node.textContent = Math.round(goalOf(node) * (1 - (1 - t) ** 3));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  watcher.observe(document.querySelector('.stats'));
+}());
+</script>
+</body>
+</html>

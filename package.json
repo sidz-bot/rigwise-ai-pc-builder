@@ -1,0 +1,18 @@
+{
+  "name": "ai-pc-builder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "demo": "node build-demo.mjs",
+    "prices": "node --env-file-if-exists=.env refresh-prices.mjs"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

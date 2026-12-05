@@ -1,0 +1,5 @@
+node_modules/
+.env
+data/
+looks/
+photo-permission-request.md
