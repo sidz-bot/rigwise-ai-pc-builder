@@ -10,7 +10,7 @@ Describe what you need a PC for and get a compatible parts list, from office mac
 - **Swap any part.** Only parts that keep the build compatible are offered, and the total updates at once.
 - **Performance profile** for gaming, multi-core work and AI, with notes when parts are unbalanced.
 - **Peripherals:** monitor, keyboard, mouse and headset matched to the use and paid from the same budget.
-- **Live prices** (optional) through SerpApi Google Shopping, in rupees or dollars.
+- **Live store prices** read daily from five Indian PC stores, with stock status and a link to each listing; the cheapest in-stock price is used.
 - **Save, share, copy and print** builds; shared links rebuild the same parts, including swaps.
 - Light and dark themes, phone layout with swipe-down part sheets, reduced-motion support.
 - No framework or build step: plain HTML, CSS and JavaScript on Node.js.
@@ -38,7 +38,22 @@ Part information is in `lib/details.js`.
 Monitor, keyboard, mouse and headset models are in `lib/catalog.js`; the rules that pick them are in `lib/peripherals.js`.
 A budget the user enters covers them too.
 
-## Live prices
+## Store prices
+
+`npm start` reads prices from the websites of Vishal Peripherals, EliteHubs, MD Computers, Viper PC and Computer Hut
+when the server starts and again once a store's prices are a day old. `npm run store-prices` checks them once (it takes several minutes).
+
+- Only addresses allowed by each store's `robots.txt` are read, one request every 3 seconds per store, with the name `RigWise-price-check`.
+- A store that refuses (403 or 429) is left alone until the next day. Nothing tries to get around a refusal.
+- Prices are saved in `data/store-prices.json`; visitors never cause requests to the stores.
+- Each part uses the cheapest in-stock listing that names that exact model. Parts no store lists keep a sample estimate.
+
+Settings in `.env`: `STORE_PRICES=off` turns this off, `STORES=vishal,mdcomputers` limits it to some stores,
+`STORE_PRICE_HOURS` sets how often each store is read again, `STORE_GAP_MS` sets the pause between requests.
+
+Check each store's terms before running this publicly, and ask stores for permission or a price feed where you can.
+
+## Google Shopping prices (optional)
 
 1. Create an account at serpapi.com and put its key in `.env` as `SERPAPI_KEY=`.
 2. `npm run prices` fetches once. `npm start` also refreshes due prices at start and hourly.

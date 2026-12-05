@@ -429,6 +429,24 @@ h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-3), 
 @media print {
   .scrollbar, .sky, .stats, .marquee, .progress, .edited button, #d-swap { display: none !important; }
 }
+
+/* 17. Store prices */
+.store-rows { display: grid; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.store-rows li { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 4px 14px; padding: 10px 14px; background: var(--field); border: 1px solid var(--line); border-radius: 14px; }
+.store-rows li.best { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.store-rows li.missing { grid-template-columns: 1fr auto; opacity: .75; }
+.store-about { min-width: 0; }
+.store-about strong, .store-about small { display: block; }
+.store-about small { font-size: .78rem; line-height: 1.35; }
+.store-price { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stock { padding: 2px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.stock.in { background: var(--tint); color: var(--accent); }
+.stock.out { background: var(--hover); color: var(--muted); }
+.store-rows a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .store-rows li { grid-template-columns: 1fr auto; }
+  .store-rows .store-about { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
@@ -478,7 +496,7 @@ h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-3), 
       <div><strong data-count="parts">0</strong><span>parts in the list</span></div>
       <div><strong data-count="3">0</strong><span>price options per build</span></div>
       <div><strong data-count="4">0</strong><span>peripheral types</span></div>
-      <div><strong data-count="0">0</strong><span>sign-ups needed</span></div>
+      <div><strong data-count="5">0</strong><span>stores compared</span></div>
     </section>
 
     <div class="marquee" role="img" aria-label="Brands in the parts list: AMD, NVIDIA, Intel, ASUS, MSI, Gigabyte, Corsair, G.Skill, Samsung, WD, Noctua, Logitech, LG, Dell and HyperX">
@@ -621,7 +639,7 @@ h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-3), 
 
     <section id="faq" class="reveal">
       <h2>Questions</h2>
-      <details><summary>Are these prices final?</summary><p>No. Each part says whether its price is a sample estimate or came from a store on a given date. Always check the price before buying.</p></details>
+      <details><summary>Where do the prices come from?</summary><p>RigWise reads prices from the websites of Vishal Peripherals, EliteHubs, MD Computers, Viper PC and Computer Hut about once a day, and uses the lowest in-stock price. Each part shows the store and the date checked; parts no store lists keep a sample estimate. Prices change, so check the store before buying.</p></details>
       <details><summary>Will the parts work together?</summary><p>The builder checks the main fit rules. Before ordering, confirm on the makers’ pages too, including motherboard firmware support.</p></details>
       <details><summary>Are the pictures real?</summary><p>Parts without a photo show a drawn illustration, and say so.</p></details>
       <details><summary>Can I change a part?</summary><p>Yes. Open any part and pick another from its swap list. Only parts that keep the build compatible are offered, and the total updates at once.</p></details>
@@ -662,9 +680,9 @@ h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-3), 
         <div id="d-swap-list" class="swap-list"></div>
       </div>
       <div id="d-stores">
-        <h3>Check this part at stores</h3>
-        <div id="d-store-list" class="store-links"></div>
-        <p class="hint">Viper PC opens its own search. The others open a Google search of that store.</p>
+        <h3>Prices at stores</h3>
+        <ul id="d-store-list" class="store-rows"></ul>
+        <p id="d-store-hint" class="hint"></p>
       </div>
       <p><a id="d-offer" target="_blank" rel="noopener noreferrer">View this offer ↗</a></p>
       <a id="d-search" target="_blank" rel="noopener noreferrer">Search for this part online ↗</a>
@@ -754,7 +772,7 @@ const psus = [
 const cases = [
   { id: 'budget-m', name: 'Cooler Master MasterBox Q300L', price: 60, forms: ['mATX', 'ITX'], maxGpu: 360, maxCooler: 159, maxRadiator: 240, quiet: false, compact: false },
   { id: 'airflow', name: 'Corsair 4000D Airflow', price: 100, forms: ['ATX', 'mATX', 'ITX'], maxGpu: 360, maxCooler: 170, maxRadiator: 360, quiet: false, compact: false },
-  { id: 'silent', name: 'Fractal Design Define 7', price: 160, forms: ['ATX', 'mATX', 'ITX'], maxGpu: 440, maxCooler: 185, maxRadiator: 360, quiet: true, compact: false },
+  { id: 'silent', name: 'Fractal Design Define 7', not: ['xl', 'compact', 'mini', 'nano'], price: 160, forms: ['ATX', 'mATX', 'ITX'], maxGpu: 440, maxCooler: 185, maxRadiator: 360, quiet: true, compact: false },
   { id: 'sff', name: 'Cooler Master NR200P', price: 150, forms: ['ITX'], maxGpu: 330, maxCooler: 155, maxRadiator: 280, quiet: false, compact: true },
 ];
 
@@ -1266,9 +1284,32 @@ const samples = Object.fromEntries(
 );
 
 // A price far from our estimate is more likely a wrong listing than a real deal.
-function plausible(id, usd) {
+function plausible(id, usd, low = 0.4, high = 2.5) {
   const sample = samples[id];
-  return sample > 0 && usd >= sample * 0.4 && usd <= sample * 2.5;
+  return sample > 0 && usd >= sample * low && usd <= sample * high;
+}
+
+// Store listings: { items: { id: [{ store, storeName, title, amount, inStock, url, checkedAt }] } }
+// Returns fresh, believable listings per part, in stock and cheapest first.
+// They come from the store itself, so a wider range than search results is accepted.
+function storeOffers(storeFeed, inrPerUsd, now = Date.now()) {
+  const offers = {};
+  for (const [id, list] of Object.entries(storeFeed?.items ?? {})) {
+    const fresh = list.filter((o) => o.amount > 0 && now - Date.parse(o.checkedAt) < MAX_AGE_DAYS * 86_400_000
+      && plausible(id, o.amount / inrPerUsd, 0.35, 4));
+    if (fresh.length) offers[id] = fresh.sort((a, b) => (b.inStock - a.inStock) || a.amount - b.amount);
+  }
+  return offers;
+}
+
+// Folds the cheapest in-stock store listing into a rupee price feed.
+function withStoreOffers(feed, offers) {
+  const items = { ...(feed?.currency === 'INR' ? feed.items : {}) };
+  for (const [id, list] of Object.entries(offers)) {
+    const best = list.find((o) => o.inStock);
+    if (best) items[id] = { amount: best.amount, store: best.storeName, url: best.url, checkedAt: best.checkedAt, fromStore: true };
+  }
+  return { currency: 'INR', items };
 }
 
 // feed: { currency, items: { id: { amount, store, url, checkedAt } } }
@@ -1280,7 +1321,7 @@ function usablePrices(feed, currency, inrPerUsd, now = Date.now()) {
   const rate = currency === 'INR' ? inrPerUsd : 1;
   for (const [id, item] of Object.entries(feed.items ?? {})) {
     const age = now - Date.parse(item.checkedAt);
-    if (!(item.amount > 0) || !(age < MAX_AGE_DAYS * 86_400_000) || !plausible(id, item.amount / rate)) continue;
+    if (!(item.amount > 0) || !(age < MAX_AGE_DAYS * 86_400_000) || !plausible(id, item.amount / rate, item.fromStore ? 0.35 : 0.4, item.fromStore ? 4 : 2.5)) continue;
     usd[id] = item.amount / rate;
     live[id] = { amount: item.amount, store: item.store, url: item.url, checkedAt: item.checkedAt };
   }
@@ -1363,15 +1404,17 @@ function pickPeripherals(kinds, useCases, budgetUsd, prices = {}) {
 
 const INR_PER_USD = 90; // rough conversion for display, not a live rate
 
-function buildReply(needs, input, engine, aiFailed, feed = null) {
+function buildReply(needs, input, engine, aiFailed, feed = null, storeFeed = null) {
   const currency = input.currency === 'INR' ? 'INR' : 'USD';
   // The budget box wins over a budget written in the description.
   const budget = Number(input.budget) > 0 ? { amount: Number(input.budget), currency } : needs.budget;
   const budgetUsd = budget
-    ? Math.round((budget.currency ?? currency) === 'INR' ? budget.amount / INR_PER_USD : budget.amount)
+    ? ((budget.currency ?? currency) === 'INR' ? budget.amount / INR_PER_USD : budget.amount) // not rounded, so ₹2,50,000 stays ₹2,50,000
     : null;
 
-  const prices = usablePrices(feed, currency, INR_PER_USD);
+  // Store listings are in rupees, so they are used when rupees are shown.
+  const offers = currency === 'INR' ? storeOffers(storeFeed, INR_PER_USD) : {};
+  const prices = usablePrices(Object.keys(offers).length ? withStoreOffers(feed, offers) : feed, currency, INR_PER_USD);
   // A budget the user gave covers peripherals too; an assumed one is for the PC alone.
   const kinds = wantedPeripherals(input.peripherals);
   const typical = Math.max(...needs.useCases.map((id) => profiles[id].budget));
@@ -1401,7 +1444,10 @@ function buildReply(needs, input, engine, aiFailed, feed = null) {
     engine,
     aiFailed,
     liveCount: Object.keys(prices.live).length,
-    priceCurrency: feed?.currency ?? null,
+    priceCurrency: Object.keys(storeFeed?.items ?? {}).length ? 'INR' : feed?.currency ?? null,
+    offers,
+    stores: Object.fromEntries(Object.entries(storeFeed?.stores ?? {})
+      .map(([id, s]) => [id, { name: s.name, ok: Boolean(s.ok), checkedAt: s.checkedAt ?? null }])),
     currency,
     rate: currency === 'INR' ? INR_PER_USD : 1,
     // Lets the page offer swaps that keep the build compatible.
@@ -1516,9 +1562,10 @@ function illustration(part) {
 
 const demoPhotos = {};
 const demoFeed = null;
+const demoStoreFeed = {"currency":"INR","stores":{"mdcomputers":{"name":"MD Computers","ok":false,"error":"answered 403","triedAt":"2026-12-05T04:43:24.463Z"},"computerhut":{"name":"Computer Hut","ok":true,"found":5,"checkedAt":"2026-12-05T04:48:54.593Z","triedAt":"2026-12-05T04:48:44.901Z"},"viperpc":{"name":"Viper PC","ok":true,"found":12,"checkedAt":"2026-12-05T04:51:24.313Z","triedAt":"2026-12-05T04:48:44.900Z"},"vishal":{"name":"Vishal Peripherals","ok":true,"found":35,"checkedAt":"2026-12-05T04:52:18.513Z","triedAt":"2026-12-05T04:48:44.857Z"},"elitehubs":{"name":"EliteHubs","ok":true,"found":22,"checkedAt":"2026-12-05T04:52:18.516Z","triedAt":"2026-12-05T04:48:44.898Z"}},"items":{"aio360":[{"store":"computerhut","storeName":"Computer Hut","title":"Arctic Liquid Freezer III Pro 360 AIO CPU Cooler","amount":9900,"inStock":true,"url":"https://computerhut.in/shop/product/arctic-liquid-freezer-iii-pro-360-aio-cpu-cooler","checkedAt":"2026-12-05T04:48:54.593Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"ARCTIC LIQUID FREEZER III PRO 360 - AIO CPU COOLER, 3 X 120 MM WATER COOLING ACFRE00180A","amount":9800,"inStock":true,"url":"https://vishalperipherals.com/products/arctic-liquid-freezer-iii-pro-360-aio-cpu-cooler-3-x-120-mm-water-cooling-acfre00180a","checkedAt":"2026-12-05T04:52:18.513Z"}],"rtx-5070":[{"store":"computerhut","storeName":"Computer Hut","title":"Gigabyte GeForce RTX 5070 Windforce OC SFF 12GB Graphics Card","amount":103500,"inStock":true,"url":"https://computerhut.in/shop/product/gigabyte-geforce-rtx-5070-windforce-oc-sff-12gb-graphics-card","checkedAt":"2026-12-05T04:48:54.593Z"},{"store":"viperpc","storeName":"Viper PC","title":"Gigabyte RTX 5070 Eagle OC SFF 12GB GDDR7 Graphics Card","amount":119999.04,"inStock":true,"url":"https://viperpc.in/product/gigabyte-rtx-5070-eagle-oc-sff-12gb-gddr7-graphics-card","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"PNY GeForce RTX 5070 OC 12GB GDDR7 PCIe 5.0 Graphics Card","amount":102000,"inStock":true,"url":"https://vishalperipherals.com/products/pny-geforce-rtx-5070-oc-12gb-gddr7-pcie-5-0-graphics-card","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"MSI GeForce RTX 5070 Ventus 2X OC 12GB Nvidia Graphic Card","amount":115638,"inStock":true,"url":"https://elitehubs.com/products/msi-geforce-rtx-5070-ventus-2x-oc-12gb-nvidia-graphic-card","checkedAt":"2026-12-05T04:52:18.516Z"}],"rx-9070xt":[{"store":"computerhut","storeName":"Computer Hut","title":"Sapphire Pulse Radeon RX 9070 XT 16GB Graphics Card","amount":119500,"inStock":true,"url":"https://computerhut.in/shop/product/sapphire-pulse-radeon-rx-9070-xt-16gb-graphics-card","checkedAt":"2026-12-05T04:48:54.593Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"Asrock RX 9070 XT Challenger 16GB GDDR6 Graphics Card","amount":107000,"inStock":true,"url":"https://vishalperipherals.com/products/asrock-rx-9070-xt-challenger-16gb-gddr6-graphics-card","checkedAt":"2026-12-05T04:52:18.513Z"}],"rtx-5070ti":[{"store":"computerhut","storeName":"Computer Hut","title":"Gigabyte GeForce RTX 5070 Ti Gaming OC 16GB Graphics Card","amount":158990,"inStock":true,"url":"https://computerhut.in/shop/product/gigabyte-geforce-rtx-5070-ti-gaming-oc-16gb-graphics-card","checkedAt":"2026-12-05T04:48:54.593Z"},{"store":"viperpc","storeName":"Viper PC","title":"Gigabyte RTX 5070 Ti Windforce SFF 16GB GDDR7 Graphics Card","amount":173899,"inStock":true,"url":"https://viperpc.in/product/gigabyte-rtx-5070-ti-windforce-sff-16gb-gddr7-graphics-card","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"PNY GeForce RTX 5070 Ti OC 16GB GDDR7 Graphics Card","amount":154000,"inStock":true,"url":"https://vishalperipherals.com/products/pny-geforce-rtx-5070-ti-oc-16gb-gddr7-graphics-card","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"MSI GeForce RTX 5070 Ti Ventus 3X OC 16GB Nvidia Graphic Card","amount":183040,"inStock":true,"url":"https://elitehubs.com/products/msi-geforce-rtx-5070-ti-ventus-3x-oc-16gb-nvidia-graphic-card","checkedAt":"2026-12-05T04:52:18.516Z"}],"rtx-5080":[{"store":"computerhut","storeName":"Computer Hut","title":"MSI GeForce RTX 5080 Ventus 3X OC 16GB Graphics Card","amount":247650,"inStock":true,"url":"https://computerhut.in/shop/product/msi-geforce-rtx-5080-ventus-3x-oc-16gb-graphics-card","checkedAt":"2026-12-05T04:48:54.593Z"},{"store":"viperpc","storeName":"Viper PC","title":"Zotac Gaming RTX 5080 Solid OC White 16GB GDDR7 Graphics Card","amount":264500,"inStock":true,"url":"https://viperpc.in/product/zotac-gaming-rtx-5080-solid-oc-white-16gb-gddr7-graphics-card","checkedAt":"2026-12-05T04:51:24.313Z"}],"x870e":[{"store":"vishal","storeName":"Vishal Peripherals","title":"MSI MAG X870E TOMAHAWK WIFI DDR5 MOTHERBOARD","amount":36225,"inStock":true,"url":"https://vishalperipherals.com/products/mag-x870e-tomahawk-wifi","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"MSI MAG X870E Tomahawk Wifi DDR5 AMD Motherboard","amount":33000,"inStock":true,"url":"https://elitehubs.com/products/msi-mag-x870e-tomahawk-wifi-ddr5-amd-motherboard","checkedAt":"2026-12-05T04:52:18.516Z"}],"d5-16":[{"store":"vishal","storeName":"Vishal Peripherals","title":"Corsair Vengeance 16GB 6000MHz CL38 DDR5 RAM","amount":26950,"inStock":true,"url":"https://vishalperipherals.com/products/corsair-vengeance-16gb-6000mhz-cl36-ddr5-ram","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"CORSAIR Vengeance 16GB ( 16GB x 1 ) 6000Mhz DDR5 RAM ( Black ) ( CL36 )","amount":32000,"inStock":true,"url":"https://elitehubs.com/products/corsair-vengeance-16gb-16gb-x-1-6000mhz-ddr5-ram-black-cl36","checkedAt":"2026-12-05T04:52:18.516Z"}],"airflow":[{"store":"vishal","storeName":"Vishal Peripherals","title":"CORSAIR 4000D AIRFLOW MID-TOWER ATX CABINET BLACK","amount":7250,"inStock":false,"url":"https://vishalperipherals.com/products/corsair-4000d-airflow-mid-tower-atx-gaming-cabinet-black","checkedAt":"2026-12-05T04:52:18.513Z"}],"r5-8600g":[{"store":"viperpc","storeName":"Viper PC","title":"AMD Ryzen 5 8600G Processor with Radeon Graphics","amount":20950,"inStock":true,"url":"https://viperpc.in/product/amd-ryzen-5-8600g-processor-with-radeon-graphics","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"AMD RYZEN 5 8600G 6 CORES UPTO 5 GHZ AM5 PROCESSOR","amount":19675,"inStock":true,"url":"https://vishalperipherals.com/products/amd-ryzen-5-8600g-6-cores-upto-5-0ghz-am5-processor","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"AMD Ryzen 5 8600G 8th Generation Processor ( 5 GHz / 6 Cores / 12 Threads )","amount":20795,"inStock":true,"url":"https://elitehubs.com/products/amd-ryzen-5-8600g-am5-processor","checkedAt":"2026-12-05T04:52:18.516Z"}],"u7-265k":[{"store":"viperpc","storeName":"Viper PC","title":"Intel Core Ultra 7 265K Processor","amount":32999,"inStock":true,"url":"https://viperpc.in/product/intel-core-ultra-7-265k-processor","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"CyberPowerPC Vista 730, Intel Core Ultra 7 265K, 32GB DDR5 5600MHz, 1TB WD Black SN7100 NVMe M.2 SSD, NVIDIA GeForce RTX 5070 12GB, Windows 11 Home","amount":275376,"inStock":true,"url":"https://vishalperipherals.com/products/cyberpowerpc-vista-730-intel-core-ultra-7-265k-32gb-ddr5-5600mhz-1tb-wd-black-sn7100-nvme-m-2-ssd-nvidia-geforce-rtx-5070-12gb-windows-11-home","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"INTEL Core Ultra 7 265K Processor ( 5.5 GHz / 20 Cores / 20 Threads )","amount":32999,"inStock":true,"url":"https://elitehubs.com/products/intel-core-ultra-265k-7th-generation-processor-5-5-ghz-20-cores-20-threads","checkedAt":"2026-12-05T04:52:18.516Z"}],"r7-7800x3d":[{"store":"viperpc","storeName":"Viper PC","title":"AMD Ryzen 7 7800X3D Processor with Radeon Graphics","amount":40500,"inStock":true,"url":"https://viperpc.in/product/amd-ryzen-7-7800x3d-processor-with-radeon-graphics","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"AMD Ryzen 7 7800X3D OEM Pack Processor","amount":30438,"inStock":true,"url":"https://vishalperipherals.com/products/amd-ryzen-7-7800x3d-oem-pack-processor","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"AMD Ryzen 7 7800X3D 7th Generation Processor ( 5 GHz / 8 Cores / 16 Threads )","amount":39800,"inStock":true,"url":"https://elitehubs.com/products/amd-ryzen-7-7800x3d-processor","checkedAt":"2026-12-05T04:52:18.516Z"}],"r7-9800x3d":[{"store":"viperpc","storeName":"Viper PC","title":"AMD Ryzen 7 9800X3D Processor","amount":48600,"inStock":true,"url":"https://viperpc.in/product/amd-ryzen-7-9800x3d-processor","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"AMD RYZEN 7 9800X 3D 8 CORES UPTO 5.2 GHZ AM5 PROCESSOR","amount":47606,"inStock":true,"url":"https://vishalperipherals.com/products/amd-ryzen-7-9800x3d-4-7-ghz-eight-core-am5-processor","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"AMD Ryzen 7 9800X3D 9th Generation Processor ( 4.7GHz / 8 Cores / 16 Threads )","amount":48495,"inStock":true,"url":"https://elitehubs.com/products/amd-ryzen-7-9800x3d-9th-generation-processor-4-7ghz-8-cores-16-threads","checkedAt":"2026-12-05T04:52:18.516Z"}],"rtx-5060":[{"store":"viperpc","storeName":"Viper PC","title":"MSI RTX 5060 Ventus 2X OC 8GB GDDR7 Graphics Card","amount":63200,"inStock":true,"url":"https://viperpc.in/product/msi-rtx-5060-ventus-2x-oc-8gb-gddr7-graphics-card","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"Manli Nebula GeForce RTX 5060 8GB GDDR7 Graphics Card","amount":52500,"inStock":true,"url":"https://vishalperipherals.com/products/manli-nebula-geforce-rtx-5060-8gb-gddr7-graphics-card","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"ZOTAC Gaming GeForce RTX 5060 Twin Edge OC 8GB Nvidia Graphic Card","amount":64485,"inStock":true,"url":"https://elitehubs.com/products/zotac-gaming-geforce-rtx-5060-twin-edge-oc-8gb-nvidia-graphic-card","checkedAt":"2026-12-05T04:52:18.516Z"}],"rx-9060xt":[{"store":"viperpc","storeName":"Viper PC","title":"Sapphire Pure RX 9060 XT OC 16GB GDDR6 Graphics Card","amount":73999,"inStock":false,"url":"https://viperpc.in/product/sapphire-pure-rx-9060-xt-oc-16gb-gddr6-graphics-card","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"SAPPHIRE RX 9060 XT 16GB GDDR6 PULSE GAMING OC RADEON GRAPHICS CARD","amount":69000,"inStock":true,"url":"https://vishalperipherals.com/products/sapphire-pulse-radeon-rx-9060-xt-16gb-gddr6-graphics-card","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"ASUS Prime Radeon RX 9060 XT OC 16GB AMD Graphic Card","amount":85999,"inStock":true,"url":"https://elitehubs.com/products/asus-prime-radeon-rx-9060-xt-oc-16gb-amd-graphic-card","checkedAt":"2026-12-05T04:52:18.516Z"}],"kb-k120":[{"store":"viperpc","storeName":"Viper PC","title":"Logitech K120 Wired USB Keyboard","amount":700,"inStock":true,"url":"https://viperpc.in/product/logitech-k120-wired-usb-keyboard","checkedAt":"2026-12-05T04:51:24.313Z"}],"ms-mx3s":[{"store":"viperpc","storeName":"Viper PC","title":"Logitech MX Master 3S Wireless Mouse","amount":7999,"inStock":true,"url":"https://viperpc.in/product/logitech-mx-master-3s-wireless-mouse","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"LOGITECH MX MASTER 3S PALE GRAY WIRELESS MOUSE","amount":8486,"inStock":false,"url":"https://vishalperipherals.com/products/mx-master-3s-pale-grey","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"LOGITECH MX Master 3S Wireless Ergonomic Gaming Mouse ( Pale Grey ) ( 8000 DPI / 7 Macro Buttons ) 910-006574","amount":8550,"inStock":true,"url":"https://elitehubs.com/products/logitech-mx-master-3s-wireless-ergonomic-gaming-mouse-white-8000-dpi-7-macro-buttons","checkedAt":"2026-12-05T04:52:18.516Z"}],"b650m":[{"store":"vishal","storeName":"Vishal Peripherals","title":"MSI B650M-A PRO WIFI AMD AM5 MOTHERBOARD","amount":15930,"inStock":true,"url":"https://vishalperipherals.com/products/msi-b650m-a-pro-wifi-amd-am5-motherboard","checkedAt":"2026-12-05T04:52:18.513Z"}],"b850":[{"store":"vishal","storeName":"Vishal Peripherals","title":"GIGABYTE B850 AORUS ELITE WIFI7 AMD B850 ATX Motherboard, AM5 Socket, DDR5 8200MHz, PCIe 5.0, Triple M.2, Wi-Fi 7, Bluetooth, 2.5GbE LAN","amount":23563,"inStock":true,"url":"https://vishalperipherals.com/products/gigabyte-b850-aorus-elite-wifi7-amd-b850-atx-motherboard-am5-socket-ddr5-8200mhz-pcie-5-0-triple-m-2-wi-fi-7-bluetooth-2-5gbe-lan","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"GIGABYTE B850 Aorus Elite Wifi7 ICE DDR5 AMD Motherboard","amount":26899,"inStock":true,"url":"https://elitehubs.com/products/gigabyte-b850-aorus-elite-wifi7-ice-ddr5-amd-motherboard","checkedAt":"2026-12-05T04:52:18.516Z"}],"ssd-1t":[{"store":"viperpc","storeName":"Viper PC","title":"WD BLACK SN7100 NVME 1TB GEN4 SSD","amount":18300,"inStock":true,"url":"https://viperpc.in/product/wd-black-sn7100-nvme-1tb-gen4-ssd","checkedAt":"2026-12-05T04:51:24.313Z"},{"store":"vishal","storeName":"Vishal Peripherals","title":"CyberPowerPC Vista 730, Intel Core Ultra 7 265K, 32GB DDR5 5600MHz, 1TB WD Black SN7100 NVMe M.2 SSD, NVIDIA GeForce RTX 5070 12GB, Windows 11 Home","amount":275376,"inStock":true,"url":"https://vishalperipherals.com/products/cyberpowerpc-vista-730-intel-core-ultra-7-265k-32gb-ddr5-5600mhz-1tb-wd-black-sn7100-nvme-m-2-ssd-nvidia-geforce-rtx-5070-12gb-windows-11-home","checkedAt":"2026-12-05T04:52:18.513Z"}],"nhd15":[{"store":"vishal","storeName":"Vishal Peripherals","title":"NOCTUA NH-D15 G2, DUAL TOWER CPU COOLER","amount":14800,"inStock":true,"url":"https://vishalperipherals.com/products/noctua-nh-d15-g2-dual-tower-cpu-cooler","checkedAt":"2026-12-05T04:52:18.513Z"}],"r5-7600":[{"store":"vishal","storeName":"Vishal Peripherals","title":"Vortex G | Ryzen 5 8500G/16GB 5200Mhz DDR5/RX7600 8GB/500GB M.2 SSD","amount":129506,"inStock":true,"url":"https://vishalperipherals.com/products/powered-by-cooler-master-r5-rx-7600","checkedAt":"2026-12-05T04:52:18.513Z"}],"rtx-5050":[{"store":"vishal","storeName":"Vishal Peripherals","title":"ZOTAC GAMING GeForce RTX 5050 8GB Twin Edge Graphic Card","amount":44000,"inStock":true,"url":"https://vishalperipherals.com/products/zotac-gaming-geforce-rtx-5050-twin-edge","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"GIGABYTE GeForce RTX 5050 Windforce OC V2 8GB Nvidia Graphic Card","amount":50999,"inStock":true,"url":"https://elitehubs.com/products/gigabyte-geforce-rtx-5050-windforce-oc-v2-8gb-nvidia-graphic-card","checkedAt":"2026-12-05T04:52:18.516Z"}],"arc-b580":[{"store":"vishal","storeName":"Vishal Peripherals","title":"ASROCK INTEL ARC B580 CHALLENGER 12GB OC GRAPHIC CARD","amount":43000,"inStock":true,"url":"https://vishalperipherals.com/products/asrock-intel-arc-b580-challenger-12gb-oc","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"ASROCK Challenger Arc B580 OC 12GB Intel Graphic Card","amount":48999,"inStock":true,"url":"https://elitehubs.com/products/asrock-challenger-arc-b580-oc-12gb-intel-graphic-card","checkedAt":"2026-12-05T04:52:18.516Z"}],"rtx-5060ti":[{"store":"vishal","storeName":"Vishal Peripherals","title":"Galax GeForce RTX 5060 Ti 1-Click OC 16GB GDDR7 Graphics Card","amount":101000,"inStock":true,"url":"https://vishalperipherals.com/products/galax-geforce-rtx-5060-ti-1-click-oc-16gb-gddr7-graphics-card","checkedAt":"2026-12-05T04:52:18.513Z"}],"pro-5000":[{"store":"vishal","storeName":"Vishal Peripherals","title":"Nvidia Quadro RTX PRO 5000 Blackwell 48GB Graphics Card","amount":795000,"inStock":true,"url":"https://vishalperipherals.com/products/pny-quadro-rtx-pro-5000-blackwell-48gb-graphics-card","checkedAt":"2026-12-05T04:52:18.513Z"}],"pro-6000":[{"store":"vishal","storeName":"Vishal Peripherals","title":"NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB Workstation Edition","amount":1780000,"inStock":true,"url":"https://vishalperipherals.com/products/nvidia-rtx-pro-6000-blackwell-max-q-96gb-workstation-edition","checkedAt":"2026-12-05T04:52:18.513Z"}],"kb-k552":[{"store":"vishal","storeName":"Vishal Peripherals","title":"REDRAGON K552 RAINBOW KUMARA USB GAMING RED SWITCH KEYBOARD","amount":2099,"inStock":true,"url":"https://vishalperipherals.com/products/redragon-k552-rainbow-kumara-red-switch","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"REDRAGON Kumara K552 Rainbow Tenkeyless Mechanical Gaming Keyboard ( Black ) ( Red Switch )","amount":2099,"inStock":true,"url":"https://elitehubs.com/products/redragon-k552-kumara-tkl-rainbow-red-switches-black","checkedAt":"2026-12-05T04:52:18.516Z"}],"ms-gpx2":[{"store":"vishal","storeName":"Vishal Peripherals","title":"LOGITECH G PRO X SUPERLIGHT 2 WIRELESS GAMING MOUSE (BLACK)","amount":11883,"inStock":true,"url":"https://vishalperipherals.com/products/logitech-g-pro-x-superlight-2-wireless-gaming-mouse-black","checkedAt":"2026-12-05T04:52:18.513Z"}],"mon-qhd":[{"store":"vishal","storeName":"Vishal Peripherals","title":"LG 27GS75Q-B ULTRAGEAR QHD (2560X1440) GAMING MONITOR, 27\", 1MS(GTG), 180HZ","amount":23000,"inStock":false,"url":"https://vishalperipherals.com/products/lg-27gs75q-b-ultragear-qhd-2560x1440-gaming-monitor-27-1msgtg-180hz","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"LG UltraGear 27GS75Q-B 27 Inch 2K QHD 180Hz IPS Panel 99%SRGB 1MS Adaptive Sync Gaming Monitor","amount":23499,"inStock":true,"url":"https://elitehubs.com/products/lg-ultragear-27gs75q-b-27-inch-2k-qhd-180hz-ips-panel-99-srgb-1ms-adaptive-sync-gaming-monitor","checkedAt":"2026-12-05T04:52:18.516Z"}],"mon-4k":[{"store":"vishal","storeName":"Vishal Peripherals","title":"DELL ULTRASHARP 27 INCH U2723QE UHD WITH USB TYPE-C MONITOR","amount":57700,"inStock":false,"url":"https://vishalperipherals.com/products/dell-ultrasharp-27-inch-u2723qe-uhd-with-usb-type-c-monitor","checkedAt":"2026-12-05T04:52:18.513Z"}],"b760m":[{"store":"vishal","storeName":"Vishal Peripherals","title":"MSI B760M-P PRO DDR4 INTEL LGA1700 MOTHERBOARD","amount":12240,"inStock":true,"url":"https://vishalperipherals.com/products/msi-b760m-p-pro-ddr4-intel-lga1700-motherboard","checkedAt":"2026-12-05T04:52:18.513Z"}],"b860":[{"store":"vishal","storeName":"Vishal Peripherals","title":"MSI PRO B860-P WIFI DDR5 MOTHERBOARD","amount":19415,"inStock":true,"url":"https://vishalperipherals.com/products/msi-pro-b860-p-wifi-ddr5-motherboard","checkedAt":"2026-12-05T04:52:18.513Z"}],"p550":[{"store":"vishal","storeName":"Vishal Peripherals","title":"MSI 550W MAG A550BN 80 PLUS BRONZE NON MODULAR SMPS","amount":4498,"inStock":true,"url":"https://vishalperipherals.com/products/msi-550w-mag-a550bn-80-plus-bronze-smps","checkedAt":"2026-12-05T04:52:18.513Z"}],"p1200":[{"store":"vishal","storeName":"Vishal Peripherals","title":"Corsair PSU HX1200i Power Supply","amount":26830,"inStock":true,"url":"https://vishalperipherals.com/products/corsair-psu-hx1200i-power-supply","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"CORSAIR HX1200i 1200W 80 + Platinum ATX 3.1 Fully Modular Power Supply","amount":26995,"inStock":true,"url":"https://elitehubs.com/products/corsair-hx1200i-1200w-80-plus-platinum-atx-3-1-fully-modular-power-supply","checkedAt":"2026-12-05T04:52:18.516Z"}],"d5-32":[{"store":"vishal","storeName":"Vishal Peripherals","title":"GSKILL 32 GB DDR5 (16*2) FLARE X5 6000MHZ (CL30) RAM F5-6000J3038F16GX2-FX5","amount":66200,"inStock":true,"url":"https://vishalperipherals.com/products/ram-32-gb-ddr5-gskill-16-2-flare-x5-6000mhz-cl30","checkedAt":"2026-12-05T04:52:18.513Z"}],"ssd-500":[{"store":"vishal","storeName":"Vishal Peripherals","title":"CRUCIAL P3 PLUS 500GB NVME PCIE M.2 SSD CT500P3PSSD8","amount":4182,"inStock":false,"url":"https://vishalperipherals.com/products/crucial-p3-plus-500gb-3d-nand-nvme-pcie-m-2-ssd-ct500p3pssd8","checkedAt":"2026-12-05T04:52:18.513Z"}],"ssd-2t":[{"store":"vishal","storeName":"Vishal Peripherals","title":"CyberPowerPC Vista 990, Intel Core Ultra 9 285K, 32GB DDR5 6000MHz, 2TB WD Black SN7100 NVMe M.2 SSD, NVIDIA GeForce RTX 5090 32GB, Windows 11 Home","amount":1034971,"inStock":true,"url":"https://vishalperipherals.com/products/cyberpowerpc-vista-990-intel-core-ultra-9-285k-32gb-ddr5-6000mhz-2tb-wd-black-sn7100-nvme-m-2-ssd-nvidia-geforce-rtx-5090-32gb-windows-11-home","checkedAt":"2026-12-05T04:52:18.513Z"},{"store":"elitehubs","storeName":"EliteHubs","title":"WESTERN DIGITAL BLACK SN7100 2TB M.2 Nvme Gen4 Solid State Drive ( SSD )","amount":34999,"inStock":true,"url":"https://elitehubs.com/products/western-digital-black-sn7100-2tb-m-2-nvme-gen4-solid-state-drive-ssd","checkedAt":"2026-12-05T04:52:18.516Z"}],"r5-5600g":[{"store":"elitehubs","storeName":"EliteHubs","title":"AMD Ryzen 5 5600G 5th Generation Processor ( 4.4 GHz / 6 Cores / 12 Threads )","amount":20999,"inStock":true,"url":"https://elitehubs.com/products/amd-ryzen-5-5600g-desktop-processor-6-cores-up-to-4-4ghz-19mb-cache-am4-socket-with-radeon-graphics","checkedAt":"2026-12-05T04:52:18.516Z"}],"i5-12400":[{"store":"elitehubs","storeName":"EliteHubs","title":"INTEL Core i5 12400 12th Generation Processor ( 4.4 GHz / 6 Cores / 12 Threads )","amount":22245,"inStock":true,"url":"https://elitehubs.com/products/intel-core-i5-12400-desktop-processor","checkedAt":"2026-12-05T04:52:18.516Z"}],"kb-mxs":[{"store":"elitehubs","storeName":"EliteHubs","title":"LOGITECH MX Keys S Wireless Full Size Membrane Keyboard ( Black ) ( Membrane Switch ) ( 920-011563 )","amount":10061,"inStock":true,"url":"https://elitehubs.com/products/logitech-mx-keys-s-wireless-full-size-membrane-keyboard-black-membrane-switch","checkedAt":"2026-12-05T04:52:18.516Z"}],"ssd-4t":[{"store":"elitehubs","storeName":"EliteHubs","title":"SAMSUNG 990 Pro 4TB M.2 NVMe Gen4 Internal Solid State Drive (SSD)","amount":92999,"inStock":true,"url":"https://elitehubs.com/products/samsung-990-pro-2tb-m-2-nvme-gen4-internal-solid-state-drive-ssd","checkedAt":"2026-12-05T04:52:18.516Z"}]}};
 window.fetch = async (url, options) => {
   const input = JSON.parse(options.body);
-  const reply = buildReply(parseWithKeywords(input.description.trim()), input, 'keywords', false, demoFeed);
+  const reply = buildReply(parseWithKeywords(input.description.trim()), input, 'keywords', false, demoFeed, demoStoreFeed);
   return { ok: true, json: async () => ({ ...reply, photos: demoPhotos }) };
 };
 
@@ -1567,7 +1614,9 @@ const priceLabel = (part) => (part.price ? money(part.price) : 'Included');
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const source = (part) => {
   if (!part.price) return '';
-  return part.live ? `${part.live.store} · ${day(part.live.checkedAt)}` : 'Sample price';
+  if (!part.live) return 'Sample price';
+  const count = data.offers?.[part.id]?.filter((o) => o.inStock).length ?? 0;
+  return `${part.live.store} · ${day(part.live.checkedAt)}${count > 1 ? ` · ${count} stores` : ''}`;
 };
 
 // ---------- Messages ----------
@@ -1852,7 +1901,7 @@ function render(tier, edits) {
   const rate = data.currency === 'INR' ? ` Estimated rupee prices are converted at ₹${data.rate} per dollar and exclude local taxes.` : '';
   const other = data.priceCurrency && data.priceCurrency !== data.currency ? ` Switch to ${data.priceCurrency} to see store prices.` : '';
   const prices = data.liveCount
-    ? `Store prices were found through Google Shopping on the date shown and can change; the rest are sample estimates.${rate}`
+    ? `Prices with a store name were read from that store’s website on the date shown, using the lowest in-stock price; the rest are sample estimates.${rate}`
     : `Prices are sample estimates, not live quotes.${rate}${other}`;
   $('note').textContent = `${reader} ${prices} Check current prices and compatibility before buying.`;
 
@@ -2077,12 +2126,46 @@ new IntersectionObserver(([entry]) => {
 // Only Viper PC's own search address has been checked; the rest go through Google.
 const viaGoogle = (site) => (term) => `https://www.google.com/search?q=site%3A${site}+${term}`;
 const shopSearches = [
-  ['Viper PC', (term) => `https://viperpc.in/search?q=${term}`],
   ['Vishal Peripherals', viaGoogle('vishalperipherals.com')],
   ['EliteHubs', viaGoogle('elitehubs.com')],
   ['MD Computers', viaGoogle('mdcomputers.in')],
+  ['Viper PC', viaGoogle('viperpc.in')],
   ['Computer Hut', viaGoogle('computerhut.in')],
 ];
+
+function link(text, href) {
+  const node = el('a', text);
+  node.href = href;
+  node.target = '_blank';
+  node.rel = 'noopener noreferrer';
+  return node;
+}
+
+// One row per store: its price and stock for this part, or a search link when it wasn't found.
+function showStorePrices(part) {
+  const offers = data.currency === 'INR' ? data.offers?.[part.id] ?? [] : [];
+  const rows = shopSearches.map(([label, search]) => {
+    const offer = offers.find((o) => o.storeName === label);
+    const row = el('li', undefined, offer ? (offer === offers.find((o) => o.inStock) ? 'best' : '') : 'missing');
+    const about = el('span', undefined, 'store-about');
+    about.append(el('strong', label), el('small', offer ? offer.title : 'Not found in this store’s list'));
+    if (!offer) {
+      row.append(about, link('Search ↗', search(encodeURIComponent(part.name))));
+      return [Infinity, row];
+    }
+    row.append(about,
+      el('span', new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(offer.amount), 'store-price'),
+      el('span', offer.inStock ? 'In stock' : 'Out of stock', offer.inStock ? 'stock in' : 'stock out'),
+      link('View ↗', offer.url));
+    return [offer.inStock ? offer.amount : offer.amount + 1e9, row];
+  });
+  $('d-store-list').replaceChildren(...rows.sort((a, b) => a[0] - b[0]).map(([, row]) => row));
+  const checked = offers.map((o) => o.checkedAt).sort().pop();
+  $('d-store-hint').textContent = data.currency !== 'INR'
+    ? 'Store prices are in rupees. Switch the currency to INR to see them.'
+    : checked ? `Read from each store’s website, last checked ${day(checked)}. The lowest in-stock price is used in your total.`
+    : 'No store listing was found for this exact part yet. Search links open a Google search of that store.';
+}
 const dialog = $('detail');
 
 function openDetails(part, fromKeyboard) {
@@ -2105,7 +2188,8 @@ function openDetails(part, fromKeyboard) {
     : part.live ? `${money(part.price)} at ${part.live.store}, checked ${day(part.live.checkedAt)}`
     : `${money(part.price)} (sample price)`;
   const offer = $('d-offer');
-  offer.hidden = !part.live?.url?.startsWith('https://');
+  // The store list below already links to every store listing.
+  offer.hidden = !part.live?.url?.startsWith('https://') || Boolean(data.offers?.[part.id]?.length);
   if (!offer.hidden) offer.href = part.live.url;
   $('d-about').textContent = part.info.about;
   $('d-why').textContent = part.why;
@@ -2120,13 +2204,7 @@ function openDetails(part, fromKeyboard) {
   search.hidden = part.id === 'none' || part.id === 'stock';
   search.href = `https://www.google.com/search?q=${encodeURIComponent(part.name)}`;
   $('d-stores').hidden = search.hidden;
-  $('d-store-list').replaceChildren(...shopSearches.map(([label, address]) => {
-    const link = el('a', `${label} ↗`);
-    link.href = address(encodeURIComponent(part.name));
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    return link;
-  }));
+  showStorePrices(part);
   renderSwaps(part);
   dialog.style.transform = '';
   if (!dialog.open) dialog.showModal();

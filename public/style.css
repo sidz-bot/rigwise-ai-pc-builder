@@ -421,3 +421,21 @@ h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-3), 
 @media print {
   .scrollbar, .sky, .stats, .marquee, .progress, .edited button, #d-swap { display: none !important; }
 }
+
+/* 17. Store prices */
+.store-rows { display: grid; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.store-rows li { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 4px 14px; padding: 10px 14px; background: var(--field); border: 1px solid var(--line); border-radius: 14px; }
+.store-rows li.best { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.store-rows li.missing { grid-template-columns: 1fr auto; opacity: .75; }
+.store-about { min-width: 0; }
+.store-about strong, .store-about small { display: block; }
+.store-about small { font-size: .78rem; line-height: 1.35; }
+.store-price { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stock { padding: 2px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.stock.in { background: var(--tint); color: var(--accent); }
+.stock.out { background: var(--hover); color: var(--muted); }
+.store-rows a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .store-rows li { grid-template-columns: 1fr auto; }
+  .store-rows .store-about { grid-column: 1 / -1; }
+}

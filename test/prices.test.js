@@ -26,6 +26,30 @@ test('only accepts listings for the exact part', () => {
   for (const p of searchableParts()) assert.ok(matchesPart(p, p.name), p.name);
 });
 
+test('matches real store titles, and rejects look-alikes', () => {
+  const yes = [
+    ['rtx-5070', 'MSI RTX 5070 SHADOW 2X OC 12GB GDDR7 GRAPHICS CARD (G5070-12S2C)'],
+    ['rtx-5060ti', 'Gigabyte RTX 5060Ti 16G'],
+    ['rx-9070xt', 'Sapphire Pulse RX9070XT 16GB'],
+    ['p750', 'CORSAIR RME SERIES RM750E FULLY MODULAR LOW-NOISE ATX POWER SUPPLY'],
+    ['d5-32', 'GSKILL 32 GB DDR5 (16*2) FLARE X5 6000MHZ (CL30) RAM'],
+    ['ssd-2t', 'WESTERN DIGITAL BLACK SN7100 2TB M.2 Nvme Gen4 Solid State Drive'],
+    ['aio360', 'ARCTIC LIQUID FREEZER III PRO 360 - AIO CPU COOLER'],
+  ];
+  const no = [
+    ['rtx-5060ti', 'Gigabyte RTX 5060 Ti 8GB'],
+    ['r7-7700', 'AMD Ryzen 7 7700 | OEM Processor'],
+    ['x870e', 'Gigabyte X870E EAGLE WIFI7 Motherboard'],
+    ['b650m', 'MSI PRO B650M-E DDR5 M-ATX MOTHERBOARD'],
+    ['airflow', 'COCONUT RAMPAGE 4000D GAMING CABINET BLACK'],
+    ['silent', 'Fractal Design Define 7 XL Dark E-ATX Full Tower Cabinet'],
+    ['d4-16', 'Acer DDR4 Memory UD100 16GB 3200MHZ UDIMM CL22'],
+    ['ssd-1t', 'CyberPowerPC Vista 730, Custom PC build 1TB WD Black SN7100'],
+  ];
+  for (const [id, title] of yes) assert.ok(matchesPart(part(id), title), title);
+  for (const [id, title] of no) assert.ok(!matchesPart(part(id), title), title);
+});
+
 test('fetches, saves and uses live prices within the monthly limit', async (t) => {
   const queries = [];
   const fake = createServer((req, res) => {

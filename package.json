@@ -7,7 +7,8 @@
     "start": "node --env-file-if-exists=.env server.js",
     "test": "node --test \"test/*.test.js\"",
     "demo": "node build-demo.mjs",
-    "prices": "node --env-file-if-exists=.env refresh-prices.mjs"
+    "prices": "node --env-file-if-exists=.env refresh-prices.mjs",
+    "store-prices": "node --env-file-if-exists=.env refresh-store-prices.mjs"
   },
   "engines": {
     "node": ">=22.9"

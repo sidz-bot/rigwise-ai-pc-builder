@@ -18,6 +18,8 @@ for (const name of existsSync(photoDir) ? readdirSync(photoDir) : []) {
 // The demo carries a snapshot of the saved prices; it cannot fetch new ones.
 const feedFile = new URL('./data/prices.json', import.meta.url);
 const feed = existsSync(feedFile) ? JSON.parse(readFileSync(feedFile, 'utf8')) : null;
+const storeFile = new URL('./data/store-prices.json', import.meta.url);
+const storeFeed = existsSync(storeFile) ? JSON.parse(readFileSync(storeFile, 'utf8')) : null;
 
 const script = [
   inline('./lib/catalog.js'),
@@ -34,10 +36,11 @@ const script = [
   inline('./public/art.js'),
   `const demoPhotos = ${JSON.stringify(photos)};`,
   `const demoFeed = ${JSON.stringify(feed).replace(/</g, '\\u003c')};`,
+  `const demoStoreFeed = ${JSON.stringify(storeFeed).replace(/</g, '\\u003c')};`,
   // Stands in for the server.
   `window.fetch = async (url, options) => {
   const input = JSON.parse(options.body);
-  const reply = buildReply(parseWithKeywords(input.description.trim()), input, 'keywords', false, demoFeed);
+  const reply = buildReply(parseWithKeywords(input.description.trim()), input, 'keywords', false, demoFeed, demoStoreFeed);
   return { ok: true, json: async () => ({ ...reply, photos: demoPhotos }) };
 };`,
   inline('./public/app.js'),

@@ -4,6 +4,7 @@ import { parseWithAi } from './lib/ai.js';
 import { parseWithKeywords } from './lib/keywords.js';
 import { buildReply } from './lib/respond.js';
 import { loadFeed, refreshPrices, settings } from './lib/price-feed.js';
+import { loadStoreFeed, refreshStorePrices, storeSettings } from './lib/store-prices.js';
 
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -73,7 +74,7 @@ async function handleRecommend(req, res) {
   needs ??= parseWithKeywords(description);
 
   const photos = Object.fromEntries(Object.entries(await listPhotos()).map(([id, n]) => [id, `/parts/${encodeURIComponent(n)}`]));
-  send(res, 200, { ...buildReply(needs, input, engine, aiFailed, await loadFeed()), photos });
+  send(res, 200, { ...buildReply(needs, input, engine, aiFailed, await loadFeed(), await loadStoreFeed()), photos });
 }
 
 // Refresh due prices at start and then hourly, when a price key is set.
@@ -93,6 +94,25 @@ async function keepPricesFresh() {
 if (settings().key) {
   keepPricesFresh();
   setInterval(keepPricesFresh, 3_600_000).unref();
+}
+
+// Store prices: each store is read again once its prices are a day old (STORE_PRICE_HOURS).
+let readingStores = false;
+async function keepStorePricesFresh() {
+  if (readingStores) return;
+  readingStores = true;
+  try {
+    const result = await refreshStorePrices({ log: (line) => console.log('Store prices:', line) });
+    if (result.skipped) console.log('Store prices:', result.skipped);
+  } catch (error) {
+    console.error('Store price check failed:', error.message);
+  } finally {
+    readingStores = false;
+  }
+}
+if (storeSettings().enabled) {
+  keepStorePricesFresh();
+  setInterval(keepStorePricesFresh, 3_600_000).unref();
 }
 
 createServer(async (req, res) => {

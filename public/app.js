@@ -47,7 +47,9 @@ const priceLabel = (part) => (part.price ? money(part.price) : 'Included');
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const source = (part) => {
   if (!part.price) return '';
-  return part.live ? `${part.live.store} · ${day(part.live.checkedAt)}` : 'Sample price';
+  if (!part.live) return 'Sample price';
+  const count = data.offers?.[part.id]?.filter((o) => o.inStock).length ?? 0;
+  return `${part.live.store} · ${day(part.live.checkedAt)}${count > 1 ? ` · ${count} stores` : ''}`;
 };
 
 // ---------- Messages ----------
@@ -332,7 +334,7 @@ function render(tier, edits) {
   const rate = data.currency === 'INR' ? ` Estimated rupee prices are converted at ₹${data.rate} per dollar and exclude local taxes.` : '';
   const other = data.priceCurrency && data.priceCurrency !== data.currency ? ` Switch to ${data.priceCurrency} to see store prices.` : '';
   const prices = data.liveCount
-    ? `Store prices were found through Google Shopping on the date shown and can change; the rest are sample estimates.${rate}`
+    ? `Prices with a store name were read from that store’s website on the date shown, using the lowest in-stock price; the rest are sample estimates.${rate}`
     : `Prices are sample estimates, not live quotes.${rate}${other}`;
   $('note').textContent = `${reader} ${prices} Check current prices and compatibility before buying.`;
 
@@ -557,12 +559,46 @@ new IntersectionObserver(([entry]) => {
 // Only Viper PC's own search address has been checked; the rest go through Google.
 const viaGoogle = (site) => (term) => `https://www.google.com/search?q=site%3A${site}+${term}`;
 const shopSearches = [
-  ['Viper PC', (term) => `https://viperpc.in/search?q=${term}`],
   ['Vishal Peripherals', viaGoogle('vishalperipherals.com')],
   ['EliteHubs', viaGoogle('elitehubs.com')],
   ['MD Computers', viaGoogle('mdcomputers.in')],
+  ['Viper PC', viaGoogle('viperpc.in')],
   ['Computer Hut', viaGoogle('computerhut.in')],
 ];
+
+function link(text, href) {
+  const node = el('a', text);
+  node.href = href;
+  node.target = '_blank';
+  node.rel = 'noopener noreferrer';
+  return node;
+}
+
+// One row per store: its price and stock for this part, or a search link when it wasn't found.
+function showStorePrices(part) {
+  const offers = data.currency === 'INR' ? data.offers?.[part.id] ?? [] : [];
+  const rows = shopSearches.map(([label, search]) => {
+    const offer = offers.find((o) => o.storeName === label);
+    const row = el('li', undefined, offer ? (offer === offers.find((o) => o.inStock) ? 'best' : '') : 'missing');
+    const about = el('span', undefined, 'store-about');
+    about.append(el('strong', label), el('small', offer ? offer.title : 'Not found in this store’s list'));
+    if (!offer) {
+      row.append(about, link('Search ↗', search(encodeURIComponent(part.name))));
+      return [Infinity, row];
+    }
+    row.append(about,
+      el('span', new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(offer.amount), 'store-price'),
+      el('span', offer.inStock ? 'In stock' : 'Out of stock', offer.inStock ? 'stock in' : 'stock out'),
+      link('View ↗', offer.url));
+    return [offer.inStock ? offer.amount : offer.amount + 1e9, row];
+  });
+  $('d-store-list').replaceChildren(...rows.sort((a, b) => a[0] - b[0]).map(([, row]) => row));
+  const checked = offers.map((o) => o.checkedAt).sort().pop();
+  $('d-store-hint').textContent = data.currency !== 'INR'
+    ? 'Store prices are in rupees. Switch the currency to INR to see them.'
+    : checked ? `Read from each store’s website, last checked ${day(checked)}. The lowest in-stock price is used in your total.`
+    : 'No store listing was found for this exact part yet. Search links open a Google search of that store.';
+}
 const dialog = $('detail');
 
 function openDetails(part, fromKeyboard) {
@@ -585,7 +621,8 @@ function openDetails(part, fromKeyboard) {
     : part.live ? `${money(part.price)} at ${part.live.store}, checked ${day(part.live.checkedAt)}`
     : `${money(part.price)} (sample price)`;
   const offer = $('d-offer');
-  offer.hidden = !part.live?.url?.startsWith('https://');
+  // The store list below already links to every store listing.
+  offer.hidden = !part.live?.url?.startsWith('https://') || Boolean(data.offers?.[part.id]?.length);
   if (!offer.hidden) offer.href = part.live.url;
   $('d-about').textContent = part.info.about;
   $('d-why').textContent = part.why;
@@ -600,13 +637,7 @@ function openDetails(part, fromKeyboard) {
   search.hidden = part.id === 'none' || part.id === 'stock';
   search.href = `https://www.google.com/search?q=${encodeURIComponent(part.name)}`;
   $('d-stores').hidden = search.hidden;
-  $('d-store-list').replaceChildren(...shopSearches.map(([label, address]) => {
-    const link = el('a', `${label} ↗`);
-    link.href = address(encodeURIComponent(part.name));
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    return link;
-  }));
+  showStorePrices(part);
   renderSwaps(part);
   dialog.style.transform = '';
   if (!dialog.open) dialog.showModal();
