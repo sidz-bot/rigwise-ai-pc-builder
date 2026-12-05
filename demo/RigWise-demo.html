@@ -496,7 +496,7 @@ h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-3), 
       <div><strong data-count="parts">0</strong><span>parts in the list</span></div>
       <div><strong data-count="3">0</strong><span>price options per build</span></div>
       <div><strong data-count="4">0</strong><span>peripheral types</span></div>
-      <div><strong data-count="5">0</strong><span>stores compared</span></div>
+      <div><strong data-count="4">0</strong><span>stores priced daily</span></div>
     </section>
 
     <div class="marquee" role="img" aria-label="Brands in the parts list: AMD, NVIDIA, Intel, ASUS, MSI, Gigabyte, Corsair, G.Skill, Samsung, WD, Noctua, Logitech, LG, Dell and HyperX">
@@ -639,7 +639,7 @@ h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-3), 
 
     <section id="faq" class="reveal">
       <h2>Questions</h2>
-      <details><summary>Where do the prices come from?</summary><p>RigWise reads prices from the websites of Vishal Peripherals, EliteHubs, MD Computers, Viper PC and Computer Hut about once a day, and uses the lowest in-stock price. Each part shows the store and the date checked. A part none of them has in stock shows an “Estimate”, scaled from what those stores currently charge for that kind of part. Prices change, so check the store before buying.</p></details>
+      <details><summary>Where do the prices come from?</summary><p>RigWise reads prices from the websites of Vishal Peripherals, EliteHubs, Viper PC and Computer Hut about once a day, and uses the lowest in-stock price. MD Computers does not allow automated reading, so it has a search link only. Each part shows the store and the date checked. A part none of the four has in stock shows an “Estimate”, scaled from what those stores currently charge for that kind of part. Prices change, so check the store before buying.</p></details>
       <details><summary>Will the parts work together?</summary><p>The builder checks the main fit rules. Before ordering, confirm on the makers’ pages too, including motherboard firmware support.</p></details>
       <details><summary>Are the pictures real?</summary><p>Parts without a photo show a drawn illustration, and say so.</p></details>
       <details><summary>Can I change a part?</summary><p>Yes. Open any part and pick another from its swap list. Only parts that keep the build compatible are offered, and the total updates at once.</p></details>
@@ -1066,7 +1066,11 @@ function priced(prices) {
 function recommend(req, prices = {}) {
   const needs = mergeNeeds(req);
   const budget = req.budgetUsd ?? needs.defaultBudget;
-  const builds = allBuilds(priced(prices), req, needs);
+  const all = allBuilds(priced(prices), req, needs);
+  // Where game speed matters, never suggest a processor that holds the graphics card back,
+  // unless the requirements leave nothing else.
+  const matched = needs.weight.cpuGame ? all.filter((b) => !holdsBack(b.cpu, b.gpu)) : all;
+  const builds = matched.length ? matched : all;
   if (!builds.length) {
     return { ok: false, message: 'No combination in the current parts list meets all of these requirements. Try less memory or storage, or drop the small/quiet preference.' };
   }
@@ -1250,13 +1254,18 @@ function swapOptions(parts, category, rules) {
 // How many real parts the list holds (not counting "no card" or the boxed cooler).
 const catalogSize = () => Object.values(c).flat().filter((p) => p?.id && p.id !== 'none' && p.id !== 'stock').length;
 
+// A processor this far behind the graphics card holds it back in fast-paced games.
+function holdsBack(cpu, gpu) {
+  return gpu.id !== 'none' && gpu.game > cpu.game * 1.35;
+}
+
 // Relative scores out of 100, against the fastest parts in the list.
 // (Not named "performance", which would hide the browser's own performance timer in the demo.)
 function buildPerformance(parts) {
   const cpu = parts.Processor;
   const gpu = parts['Graphics card'];
   const notes = [];
-  if (gpu.id !== 'none' && gpu.game > cpu.game * 1.35) notes.push('The processor may hold this graphics card back in some fast-paced games.');
+  if (holdsBack(cpu, gpu)) notes.push('The processor may hold this graphics card back in some fast-paced games.');
   if (gpu.id !== 'none' && cpu.game > gpu.game * 2.2) notes.push('The graphics card is the limit for games; the processor has room to spare.');
   return {
     bars: [

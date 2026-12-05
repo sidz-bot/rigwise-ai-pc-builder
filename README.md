@@ -12,7 +12,7 @@ Describe what you need a PC for and get a compatible parts list, from office mac
 - **Swap any part.** Only parts that keep the build compatible are offered, and the total updates at once.
 - **Performance profile** for gaming, multi-core work and AI, with notes when parts are unbalanced.
 - **Peripherals:** monitor, keyboard, mouse and headset matched to the use and paid from the same budget.
-- **Live store prices** read daily from five Indian PC stores, with stock status and a link to each listing; the cheapest in-stock price is used.
+- **Live store prices** read daily from four Indian PC stores, with stock status and a link to each listing; the cheapest in-stock price is used.
 - **Save, share, copy and print** builds; shared links rebuild the same parts, including swaps.
 - Light and dark themes, phone layout with swipe-down part sheets, reduced-motion support.
 - No framework or build step: plain HTML, CSS and JavaScript on Node.js.

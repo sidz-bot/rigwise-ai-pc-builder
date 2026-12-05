@@ -6,7 +6,7 @@ import { recommend, peakWatts } from '../lib/builder.js';
 import { useCaseIds } from '../lib/profiles.js';
 import { parseWithKeywords, parseBudget } from '../lib/keywords.js';
 import { buildReply } from '../lib/respond.js';
-import { fits, findPart, swapOptions } from '../lib/swap.js';
+import { fits, findPart, swapOptions, holdsBack } from '../lib/swap.js';
 
 const find = (list, option, category) => list.find((x) => x.id === option.parts.find((p) => p.category === category).id);
 
@@ -52,6 +52,23 @@ test('stays within an achievable budget', () => {
   for (const budgetUsd of [1500, 3000, 8000]) {
     const result = recommend({ useCases: ['gaming'], budgetUsd });
     assert.ok(result.options.find((o) => o.tier === 'Recommended').total <= budgetUsd);
+  }
+});
+
+test('game builds never pair a card with a processor that holds it back', () => {
+  // Prices that would otherwise make a slow processor with a fast card the best deal.
+  const prices = { 'r5-5600g': 20, 'i5-12400': 400, 'r5-8600g': 450, 'r5-7600': 500 };
+  for (const useCases of [['gaming'], ['streaming'], ['gaming', 'ai']]) {
+    for (const budgetUsd of [800, 1200, 1700, 2200, 3000, 6000]) {
+      for (const list of [{}, prices]) {
+        const result = recommend({ useCases, budgetUsd }, list);
+        for (const o of result.options) {
+          const cpu = find(c.cpus, o, 'Processor');
+          const gpu = find(c.gpus, o, 'Graphics card');
+          assert.ok(!holdsBack(cpu, gpu), `${useCases} ${budgetUsd}: ${cpu.id} with ${gpu.id}`);
+        }
+      }
+    }
   }
 });
 
