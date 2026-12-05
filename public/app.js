@@ -331,7 +331,8 @@ function render(tier, edits) {
   const reader = data.engine === 'ai' ? 'Description read by AI.'
     : data.aiFailed ? 'The AI couldn’t be reached, so basic keyword matching read your description.'
     : 'Demo mode: basic keyword matching read your description (AI not connected).';
-  const rate = data.currency === 'INR' ? ` Estimated rupee prices are converted at ₹${data.rate} per dollar and exclude local taxes.` : '';
+  const rate = data.currency === 'INR' ? ` Sample prices are converted at ₹${data.rate} per dollar.`
+    : data.liveCount ? ` Store prices are in rupees and are converted at ₹${INR_RATE} per dollar.` : '';
   const other = data.priceCurrency && data.priceCurrency !== data.currency ? ` Switch to ${data.priceCurrency} to see store prices.` : '';
   const prices = data.liveCount
     ? `Prices with a store name were read from that store’s website on the date shown, using the lowest in-stock price. Parts marked “Estimate” aren’t in stock at these stores, so their price is scaled from current store prices for that kind of part.${rate}`
@@ -555,6 +556,8 @@ new IntersectionObserver(([entry]) => {
   updateDock();
 }).observe($('result'));
 
+const INR_RATE = 90; // matches INR_PER_USD on the server
+
 // ---------- Part details ----------
 // Only Viper PC's own search address has been checked; the rest go through Google.
 const viaGoogle = (site) => (term) => `https://www.google.com/search?q=site%3A${site}+${term}`;
@@ -576,7 +579,7 @@ function link(text, href) {
 
 // One row per store: its price and stock for this part, or a search link when it wasn't found.
 function showStorePrices(part) {
-  const offers = data.currency === 'INR' ? data.offers?.[part.id] ?? [] : [];
+  const offers = data.offers?.[part.id] ?? [];
   const rows = shopSearches.map(([label, search]) => {
     const offer = offers.find((o) => o.storeName === label);
     const row = el('li', undefined, offer ? (offer === offers.find((o) => o.inStock) ? 'best' : '') : 'missing');
@@ -594,8 +597,8 @@ function showStorePrices(part) {
   });
   $('d-store-list').replaceChildren(...rows.sort((a, b) => a[0] - b[0]).map(([, row]) => row));
   const checked = offers.map((o) => o.checkedAt).sort().pop();
-  $('d-store-hint').textContent = data.currency !== 'INR'
-    ? 'Store prices are in rupees. Switch the currency to INR to see them.'
+  $('d-store-hint').textContent = checked && data.currency !== 'INR'
+    ? `Read from each store’s website, last checked ${day(checked)}. Stores charge in rupees; your total converts them at ₹${INR_RATE} per dollar.`
     : checked ? `Read from each store’s website, last checked ${day(checked)}. The lowest in-stock price is used in your total.`
     : 'No store listing was found for this exact part yet. Search links open a Google search of that store.';
 }

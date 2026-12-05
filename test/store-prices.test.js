@@ -77,7 +77,8 @@ test('reads stores, skips refusals, and the cheapest in-stock price wins', async
   assert.equal(best.store, 'mdcomputers'); // ₹21,000 in stock beats ₹20,500 out of stock
   assert.equal(reply.prices['r5-8600g'], 21000 / 90);
   const usd = buildReply(parseWithKeywords('programming with docker'), { currency: 'USD' }, 'keywords', false, null, feed);
-  assert.equal(usd.liveCount, 0); // rupee prices are not shown as dollars
+  assert.ok(usd.liveCount > 0); // rupee store prices are converted for dollar view
+  assert.equal(usd.prices['r5-8600g'], 21000 / 90);
 
   // Parts no store has get an estimate scaled from real store prices (here 21000 / 90 / 180 = 1.3 times).
   const scale = 21000 / 90 / part('r5-8600g').price;

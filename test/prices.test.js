@@ -95,8 +95,8 @@ test('fetches, saves and uses live prices within the monthly limit', async (t) =
     assert.equal(Math.round(p.price * 90), p.live.amount);
   }
   assert.ok(live.liveCount > 0);
-  // Rupee prices are not converted into dollars.
-  assert.equal(buildReply(needs, { currency: 'USD' }, 'keywords', false, feed).liveCount, 0);
+  // Rupee prices are converted when dollars are shown.
+  assert.ok(buildReply(needs, { currency: 'USD' }, 'keywords', false, feed).liveCount > 0);
 });
 
 test('does nothing without a key', async () => {
