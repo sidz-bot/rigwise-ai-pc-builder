@@ -11,29 +11,29 @@
       "name": "Computer Hut",
       "ok": true,
       "found": 5,
-      "checkedAt": "2026-12-13T13:47:37.397Z",
-      "triedAt": "2026-12-13T13:47:28.079Z"
+      "checkedAt": "2026-12-14T14:48:56.675Z",
+      "triedAt": "2026-12-14T14:48:47.328Z"
     },
     "viperpc": {
       "name": "Viper PC",
       "ok": true,
       "found": 16,
-      "checkedAt": "2026-12-13T13:50:19.500Z",
-      "triedAt": "2026-12-13T13:47:28.078Z"
+      "checkedAt": "2026-12-14T14:51:38.830Z",
+      "triedAt": "2026-12-14T14:48:47.327Z"
     },
     "vishal": {
       "name": "Vishal Peripherals",
       "ok": true,
-      "found": 49,
-      "checkedAt": "2026-12-13T13:50:58.201Z",
-      "triedAt": "2026-12-13T13:47:28.039Z"
+      "found": 52,
+      "checkedAt": "2026-12-14T14:52:17.554Z",
+      "triedAt": "2026-12-14T14:48:47.294Z"
     },
     "elitehubs": {
       "name": "EliteHubs",
       "ok": true,
-      "found": 35,
-      "checkedAt": "2026-12-13T13:50:58.185Z",
-      "triedAt": "2026-12-13T13:47:28.076Z"
+      "found": 34,
+      "checkedAt": "2026-12-14T14:52:17.526Z",
+      "triedAt": "2026-12-14T14:48:47.325Z"
     }
   },
   "items": {
@@ -45,7 +45,7 @@
         "amount": 9900,
         "inStock": true,
         "url": "https://computerhut.in/shop/product/arctic-liquid-freezer-iii-pro-360-aio-cpu-cooler",
-        "checkedAt": "2026-12-13T13:47:37.397Z"
+        "checkedAt": "2026-12-14T14:48:56.675Z"
       },
       {
         "store": "vishal",
@@ -54,7 +54,7 @@
         "amount": 9800,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/arctic-liquid-freezer-iii-pro-360-aio-cpu-cooler-3-x-120-mm-water-cooling-acfre00180a",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "rtx-5070": [
@@ -65,7 +65,7 @@
         "amount": 103500,
         "inStock": true,
         "url": "https://computerhut.in/shop/product/gigabyte-geforce-rtx-5070-windforce-oc-sff-12gb-graphics-card",
-        "checkedAt": "2026-12-13T13:47:37.397Z"
+        "checkedAt": "2026-12-14T14:48:56.675Z"
       },
       {
         "store": "viperpc",
@@ -74,7 +74,7 @@
         "amount": 119999.04,
         "inStock": false,
         "url": "https://viperpc.in/product/gigabyte-rtx-5070-eagle-oc-sff-12gb-gddr7-graphics-card",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -83,7 +83,7 @@
         "amount": 115638,
         "inStock": true,
         "url": "https://elitehubs.com/products/msi-geforce-rtx-5070-ventus-2x-oc-12gb-nvidia-graphic-card",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -92,7 +92,7 @@
         "amount": 102000,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/pny-geforce-rtx-5070-oc-12gb-gddr7-pcie-5-0-graphics-card",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "rx-9070xt": [
@@ -103,16 +103,16 @@
         "amount": 119500,
         "inStock": true,
         "url": "https://computerhut.in/shop/product/sapphire-pulse-radeon-rx-9070-xt-16gb-graphics-card",
-        "checkedAt": "2026-12-13T13:47:37.397Z"
+        "checkedAt": "2026-12-14T14:48:56.675Z"
       },
       {
         "store": "vishal",
         "storeName": "Vishal Peripherals",
-        "title": "Asrock RX 9070 XT Challenger 16GB GDDR6 Graphics Card",
-        "amount": 107000,
+        "title": "SAPPHIRE PULSE AMD RADEON RX 9070 XT GAMING 16GB",
+        "amount": 108000,
         "inStock": true,
-        "url": "https://vishalperipherals.com/products/asrock-rx-9070-xt-challenger-16gb-gddr6-graphics-card",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "url": "https://vishalperipherals.com/products/sapphire-pulse-amd-radeon-rx-9070-xt-gaming-16gb",
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "rtx-5070ti": [
@@ -123,7 +123,7 @@
         "amount": 158990,
         "inStock": true,
         "url": "https://computerhut.in/shop/product/gigabyte-geforce-rtx-5070-ti-gaming-oc-16gb-graphics-card",
-        "checkedAt": "2026-12-13T13:47:37.397Z"
+        "checkedAt": "2026-12-14T14:48:56.675Z"
       },
       {
         "store": "viperpc",
@@ -132,16 +132,16 @@
         "amount": 173899,
         "inStock": true,
         "url": "https://viperpc.in/product/gigabyte-rtx-5070-ti-windforce-sff-16gb-gddr7-graphics-card",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "vishal",
         "storeName": "Vishal Peripherals",
-        "title": "PNY GeForce RTX 5070 Ti OC 16GB GDDR7 Graphics Card",
-        "amount": 154000,
+        "title": "PNY GeForce RTX 5070 Ti OC ARGB 16GB GDDR7 ARGB Graphics Card",
+        "amount": 155000,
         "inStock": true,
-        "url": "https://vishalperipherals.com/products/pny-geforce-rtx-5070-ti-oc-16gb-gddr7-graphics-card",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "url": "https://vishalperipherals.com/products/pny-geforce-rtx-5070-ti-oc-16gb-gddr7-graphics-card-1",
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "rtx-5080": [
@@ -152,7 +152,7 @@
         "amount": 247650,
         "inStock": true,
         "url": "https://computerhut.in/shop/product/msi-geforce-rtx-5080-ventus-3x-oc-16gb-graphics-card",
-        "checkedAt": "2026-12-13T13:47:37.397Z"
+        "checkedAt": "2026-12-14T14:48:56.675Z"
       },
       {
         "store": "viperpc",
@@ -161,7 +161,7 @@
         "amount": 264500,
         "inStock": true,
         "url": "https://viperpc.in/product/zotac-gaming-rtx-5080-solid-oc-white-16gb-gddr7-graphics-card",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "vishal",
@@ -170,7 +170,7 @@
         "amount": 245000,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/pny-rtx-5080-oc-16gb-gddr7-triple-fan-argb-oc-graphics-card",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "x870e": [
@@ -181,7 +181,7 @@
         "amount": 33000,
         "inStock": true,
         "url": "https://elitehubs.com/products/msi-mag-x870e-tomahawk-wifi-ddr5-amd-motherboard",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -190,7 +190,7 @@
         "amount": 36225,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/mag-x870e-tomahawk-wifi",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "airflow": [
@@ -201,7 +201,7 @@
         "amount": 9800,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/lian-li-lancool-216-rx-mid-tower-e-atx-gaming-cabinet-black",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "r5-8600g": [
@@ -212,7 +212,7 @@
         "amount": 20950,
         "inStock": true,
         "url": "https://viperpc.in/product/amd-ryzen-5-8600g-processor-with-radeon-graphics",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -221,7 +221,7 @@
         "amount": 20795,
         "inStock": true,
         "url": "https://elitehubs.com/products/amd-ryzen-5-8600g-am5-processor",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -230,7 +230,7 @@
         "amount": 19675,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/amd-ryzen-5-8600g-6-cores-upto-5-0ghz-am5-processor",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "u7-265k": [
@@ -241,7 +241,7 @@
         "amount": 32999,
         "inStock": true,
         "url": "https://viperpc.in/product/intel-core-ultra-7-265k-processor",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -250,7 +250,16 @@
         "amount": 32999,
         "inStock": true,
         "url": "https://elitehubs.com/products/intel-core-ultra-265k-7th-generation-processor-5-5-ghz-20-cores-20-threads",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
+      },
+      {
+        "store": "vishal",
+        "storeName": "Vishal Peripherals",
+        "title": "MSI PRIME Shadow | Intel Ultra 7 265K/ 32GB 6000Mhz DDR5/RTX 5080 16GB/1TB M.2 SSD",
+        "amount": 460260,
+        "inStock": true,
+        "url": "https://vishalperipherals.com/products/msi-vanguard-x-carbon-powered-by-ultra-7-rtx-5080",
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "r7-7800x3d": [
@@ -261,7 +270,7 @@
         "amount": 40500,
         "inStock": true,
         "url": "https://viperpc.in/product/amd-ryzen-7-7800x3d-processor-with-radeon-graphics",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -270,7 +279,7 @@
         "amount": 39800,
         "inStock": true,
         "url": "https://elitehubs.com/products/amd-ryzen-7-7800x3d-processor",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -279,7 +288,7 @@
         "amount": 30181,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/amd-ryzen-7-7800x3d-oem-pack-processor",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "r7-9800x3d": [
@@ -290,7 +299,7 @@
         "amount": 48600,
         "inStock": true,
         "url": "https://viperpc.in/product/amd-ryzen-7-9800x3d-processor",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -299,7 +308,16 @@
         "amount": 48495,
         "inStock": true,
         "url": "https://elitehubs.com/products/amd-ryzen-7-9800x3d-9th-generation-processor-4-7ghz-8-cores-16-threads",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
+      },
+      {
+        "store": "vishal",
+        "storeName": "Vishal Peripherals",
+        "title": "CFV MASTER |RYZEN 7 9800X3D /32GB 6000MHZ DDR5/RTX 5080 16GB/1 TB M.2 SSD",
+        "amount": 540062,
+        "inStock": true,
+        "url": "https://vishalperipherals.com/products/msi-velox-x-vanguard-ryzen-7-9800x3d-rtx-5080",
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "rtx-5060": [
@@ -310,7 +328,7 @@
         "amount": 63200,
         "inStock": true,
         "url": "https://viperpc.in/product/msi-rtx-5060-ventus-2x-oc-8gb-gddr7-graphics-card",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -319,7 +337,7 @@
         "amount": 64485,
         "inStock": true,
         "url": "https://elitehubs.com/products/zotac-gaming-geforce-rtx-5060-twin-edge-oc-8gb-nvidia-graphic-card",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -328,7 +346,7 @@
         "amount": 52500,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/manli-nebula-geforce-rtx-5060-8gb-gddr7-graphics-card",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "rx-9060xt": [
@@ -339,16 +357,7 @@
         "amount": 73999,
         "inStock": false,
         "url": "https://viperpc.in/product/sapphire-pure-rx-9060-xt-oc-16gb-gddr6-graphics-card",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
-      },
-      {
-        "store": "elitehubs",
-        "storeName": "EliteHubs",
-        "title": "ASUS Prime Radeon RX 9060 XT OC 16GB AMD Graphic Card",
-        "amount": 85999,
-        "inStock": true,
-        "url": "https://elitehubs.com/products/asus-prime-radeon-rx-9060-xt-oc-16gb-amd-graphic-card",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "vishal",
@@ -357,7 +366,7 @@
         "amount": 71000,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/asrock-amd-radeon-rx-9060-xt-challenger-16gb-oc",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "kb-k120": [
@@ -368,7 +377,7 @@
         "amount": 700,
         "inStock": true,
         "url": "https://viperpc.in/product/logitech-k120-wired-usb-keyboard",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -377,7 +386,7 @@
         "amount": 749,
         "inStock": true,
         "url": "https://elitehubs.com/products/logitech-k120-keyboard",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -386,7 +395,7 @@
         "amount": 673,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/logitech-plug-and-play-usb-keyboard-k120",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "ms-mx3s": [
@@ -397,7 +406,7 @@
         "amount": 7999,
         "inStock": true,
         "url": "https://viperpc.in/product/logitech-mx-master-3s-wireless-mouse",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -406,7 +415,7 @@
         "amount": 8919,
         "inStock": true,
         "url": "https://elitehubs.com/products/logitech-mx-master-3s-wireless-ergonomic-gaming-mouse-white-8000-dpi-7-macro-buttons",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       }
     ],
     "b850": [
@@ -417,7 +426,7 @@
         "amount": 26899,
         "inStock": true,
         "url": "https://elitehubs.com/products/gigabyte-b850-aorus-elite-wifi7-ice-ddr5-amd-motherboard",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -426,7 +435,7 @@
         "amount": 23563,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/gigabyte-b850-aorus-elite-wifi7-amd-b850-atx-motherboard-am5-socket-ddr5-8200mhz-pcie-5-0-triple-m-2-wi-fi-7-bluetooth-2-5gbe-lan",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "ssd-1t": [
@@ -437,7 +446,7 @@
         "amount": 18300,
         "inStock": true,
         "url": "https://viperpc.in/product/wd-black-sn7100-nvme-1tb-gen4-ssd",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "vishal",
@@ -446,7 +455,7 @@
         "amount": 18855,
         "inStock": false,
         "url": "https://vishalperipherals.com/products/wd-black-sn7100-nvme-1tb-upto-7250-mb-s-pcie-gen-4-nvme-m-2",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "nhd15": [
@@ -457,7 +466,7 @@
         "amount": 14800,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/noctua-nh-d15-g2-dual-tower-cpu-cooler",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "r5-7600": [
@@ -468,7 +477,7 @@
         "amount": 21500,
         "inStock": true,
         "url": "https://viperpc.in/product/amd-ryzen-5-7600x-processor-with-radeon-graphics",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -477,7 +486,7 @@
         "amount": 18243,
         "inStock": true,
         "url": "https://elitehubs.com/products/amd-ryzen-5-7600x-processor",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -486,18 +495,18 @@
         "amount": 17933,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/amd-ryzen-5-7600x-6-core-upto-5-3ghz-am5-processor",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "rtx-5050": [
       {
         "store": "elitehubs",
         "storeName": "EliteHubs",
-        "title": "GIGABYTE GeForce RTX 5050 Windforce OC V2 8GB Nvidia Graphic Card",
+        "title": "GIGABYTE GeForce RTX 5050 Windforce OC 8GB NVIDIA Graphic Card",
         "amount": 50999,
         "inStock": true,
-        "url": "https://elitehubs.com/products/gigabyte-geforce-rtx-5050-windforce-oc-v2-8gb-nvidia-graphic-card",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "url": "https://elitehubs.com/products/gigabyte-geforce-rtx-5050-windforce-oc-8gb-nvidia-graphic-card",
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -506,7 +515,7 @@
         "amount": 44000,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/zotac-gaming-geforce-rtx-5050-twin-edge",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "arc-b580": [
@@ -517,7 +526,7 @@
         "amount": 48999,
         "inStock": true,
         "url": "https://elitehubs.com/products/asrock-challenger-arc-b580-oc-12gb-intel-graphic-card",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -526,7 +535,7 @@
         "amount": 43000,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/asrock-intel-arc-b580-challenger-12gb-oc",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "rtx-5060ti": [
@@ -537,7 +546,7 @@
         "amount": 101000,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/colorful-rtx-5060-ti-battle-ax-duo-16gb-v-graphics-card",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "pro-5000": [
@@ -548,7 +557,7 @@
         "amount": 795000,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/pny-quadro-rtx-pro-5000-blackwell-48gb-graphics-card",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "pro-6000": [
@@ -556,10 +565,10 @@
         "store": "vishal",
         "storeName": "Vishal Peripherals",
         "title": "NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB Workstation Edition",
-        "amount": 1720000,
+        "amount": 1499990,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/nvidia-rtx-pro-6000-blackwell-max-q-96gb-workstation-edition",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "kb-k552": [
@@ -570,7 +579,7 @@
         "amount": 2099,
         "inStock": true,
         "url": "https://elitehubs.com/products/redragon-k552-kumara-tkl-rainbow-red-switches-black",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -579,7 +588,7 @@
         "amount": 2099,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/redragon-k552-rainbow-kumara-red-switch",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "ms-gpx2": [
@@ -590,7 +599,7 @@
         "amount": 12299,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/logitech-g-pro-x-superlight-2-wireless-gaming-mouse-black",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "mon-qhd": [
@@ -601,7 +610,7 @@
         "amount": 23499,
         "inStock": true,
         "url": "https://elitehubs.com/products/lg-ultragear-27gs75q-b-27-inch-2k-qhd-180hz-ips-panel-99-srgb-1ms-adaptive-sync-gaming-monitor",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -610,7 +619,7 @@
         "amount": 23000,
         "inStock": false,
         "url": "https://vishalperipherals.com/products/lg-27gs75q-b-ultragear-qhd-2560x1440-gaming-monitor-27-1msgtg-180hz",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "mon-4k": [
@@ -621,7 +630,7 @@
         "amount": 27700,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/lg-27u730b-b-27-inch-4k-uhd-led-monitor-ips-usb-c-hdr10-60hz",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "b760m": [
@@ -632,7 +641,7 @@
         "amount": 12240,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/msi-b760m-p-pro-ddr4-intel-lga1700-motherboard",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "p550": [
@@ -643,7 +652,7 @@
         "amount": 4498,
         "inStock": false,
         "url": "https://vishalperipherals.com/products/msi-550w-mag-a550bn-80-plus-bronze-smps",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "p1200": [
@@ -654,7 +663,7 @@
         "amount": 26995,
         "inStock": true,
         "url": "https://elitehubs.com/products/corsair-hx1200i-1200w-80-plus-platinum-atx-3-1-fully-modular-power-supply",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -663,7 +672,7 @@
         "amount": 26830,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/corsair-psu-hx1200i-power-supply",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "d5-32": [
@@ -674,7 +683,7 @@
         "amount": 66200,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/ram-32-gb-ddr5-gskill-16-2-flare-x5-6000mhz-cl30",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "ssd-500": [
@@ -685,7 +694,7 @@
         "amount": 9118,
         "inStock": false,
         "url": "https://vishalperipherals.com/products/kingston-500g-nv3-m-2-2280-nvme-ssd-snv3s-500g",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "ssd-2t": [
@@ -696,7 +705,7 @@
         "amount": 34999,
         "inStock": true,
         "url": "https://elitehubs.com/products/western-digital-black-sn7100-2tb-m-2-nvme-gen4-solid-state-drive-ssd",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -705,7 +714,7 @@
         "amount": 35767,
         "inStock": false,
         "url": "https://vishalperipherals.com/products/wd-black-sn7100-nvme-2tb-upto-7250-mb-s-pcie-gen-4-nvme-m-2-ssd",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "i5-12400": [
@@ -716,7 +725,7 @@
         "amount": 22245,
         "inStock": true,
         "url": "https://elitehubs.com/products/intel-core-i5-12400-desktop-processor",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       }
     ],
     "kb-mxs": [
@@ -727,7 +736,7 @@
         "amount": 10061,
         "inStock": true,
         "url": "https://elitehubs.com/products/logitech-mx-keys-s-wireless-full-size-membrane-keyboard-black-membrane-switch",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       }
     ],
     "ssd-4t": [
@@ -738,7 +747,7 @@
         "amount": 92999,
         "inStock": true,
         "url": "https://elitehubs.com/products/samsung-990-pro-2tb-m-2-nvme-gen4-internal-solid-state-drive-ssd",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       }
     ],
     "pa120": [
@@ -749,7 +758,7 @@
         "amount": 3699,
         "inStock": true,
         "url": "https://viperpc.in/product/arctic-freezer-36-co-cpu-air-cooler",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -758,7 +767,7 @@
         "amount": 2750,
         "inStock": true,
         "url": "https://elitehubs.com/products/arctic-freezer-36-co-single-tower-cpu-air-cooler",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -767,7 +776,7 @@
         "amount": 3700,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/arctic-freezer-36-black-tower-cpu-cooler",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "r7-7700": [
@@ -778,7 +787,7 @@
         "amount": 30200,
         "inStock": true,
         "url": "https://viperpc.in/product/amd-ryzen-7-9700x-processor-with-radeon-graphics",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "elitehubs",
@@ -787,7 +796,16 @@
         "amount": 29395,
         "inStock": true,
         "url": "https://elitehubs.com/products/amd-ryzen-7-9700x-9th-generation-processor-5-5-ghz-8-cores-16-threads",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
+      },
+      {
+        "store": "vishal",
+        "storeName": "Vishal Peripherals",
+        "title": "AMD RYZEN 7 9700X 8 CORES UPTO 5.5GHZ AM5 PROCESSOR",
+        "amount": 27567,
+        "inStock": true,
+        "url": "https://vishalperipherals.com/products/amd-ryzen-7-9700x-desktop-8-cores-16-am5-processor-100-100001404wof",
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "p750": [
@@ -798,7 +816,7 @@
         "amount": 8600,
         "inStock": false,
         "url": "https://viperpc.in/product/msi-mag-a750gl-pcie5-atx-3-1-fully-modular-smps",
-        "checkedAt": "2026-12-13T13:50:19.500Z"
+        "checkedAt": "2026-12-14T14:51:38.830Z"
       },
       {
         "store": "vishal",
@@ -807,7 +825,7 @@
         "amount": 8905,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/msi-mag-a750gl-pcie5-750w-80-plus-gold-fully-modular-power-supply",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "budget-m": [
@@ -818,7 +836,7 @@
         "amount": 9098,
         "inStock": true,
         "url": "https://elitehubs.com/products/lian-li-lancool-207-argb-atx-mid-tower-cabinet-white",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -827,7 +845,7 @@
         "amount": 9100,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/lian-li-lancool-207-compact-atx-rgb-gaming-computer-case",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "silent": [
@@ -838,7 +856,7 @@
         "amount": 29598,
         "inStock": true,
         "url": "https://elitehubs.com/products/fractal-design-define-7-xl-tg-light-tint-full-tower-cabinet-black-fd-c-def7x-02",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -847,7 +865,7 @@
         "amount": 31690,
         "inStock": false,
         "url": "https://vishalperipherals.com/products/fractal-design-define-7-xl-dark-e-atx-full-tower-cabinet",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "r9-9900x": [
@@ -858,7 +876,7 @@
         "amount": 40499,
         "inStock": true,
         "url": "https://elitehubs.com/products/amd-ryzen-9-9900x-5th-generation-processor-4-4-ghz-12-cores-24-threads",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -867,7 +885,7 @@
         "amount": 37868,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/amd-ryzen-9-9900x-12-core-upto-5-6ghz-am5-processor",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "r9-9950x": [
@@ -878,7 +896,7 @@
         "amount": 59845,
         "inStock": true,
         "url": "https://elitehubs.com/products/amd-ryzen-9-9950x-9th-generation-processor-5-7-ghz-16-cores-24-threads",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -887,7 +905,7 @@
         "amount": 46325,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/amd-ryzen-9-9950x-upto-5-7-ghz-processor",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "hs-stinger2": [
@@ -898,7 +916,7 @@
         "amount": 3199,
         "inStock": true,
         "url": "https://elitehubs.com/products/logitech-h390-wired-headphone",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       }
     ],
     "ms-b100": [
@@ -909,7 +927,7 @@
         "amount": 759,
         "inStock": true,
         "url": "https://elitehubs.com/products/logitech-m171-grey-wireless-mouse",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       }
     ],
     "b550m": [
@@ -920,7 +938,7 @@
         "amount": 10648,
         "inStock": true,
         "url": "https://elitehubs.com/products/gigabyte-b550m-ds3h-am4-motherboard",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -929,7 +947,7 @@
         "amount": 10446,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/gigabyte-ga-b550m-ds3h-r2-amd-motherboard-am4-ddr4-micro-atx",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "a620m": [
@@ -940,7 +958,7 @@
         "amount": 12500,
         "inStock": true,
         "url": "https://elitehubs.com/products/asus-tuf-gaming-a620m-plus-wifi-motherboard",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       }
     ],
     "b650i": [
@@ -951,7 +969,7 @@
         "amount": 24195,
         "inStock": true,
         "url": "https://elitehubs.com/products/msi-mpg-b650i-edge-wifi-motherboard",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -960,7 +978,7 @@
         "amount": 23720,
         "inStock": false,
         "url": "https://vishalperipherals.com/products/msi-mpg-b650i-edge-wifi-motherboard",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "p1600": [
@@ -971,7 +989,7 @@
         "amount": 38995,
         "inStock": true,
         "url": "https://elitehubs.com/products/cooler-master-v-1600w-v2-80-platinum-fully-modular-atx-3-1-powe-supply",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -980,7 +998,7 @@
         "amount": 37088,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/cooler-master-v-platinum-1600-watt-v2-atx-3-1-fully-modular-smps",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "rtx-5090": [
@@ -991,7 +1009,7 @@
         "amount": 765000,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/inno3d-rtx-5090-x3-oc-32gb-gddr7-graphics-card",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "hs-cloud3": [
@@ -1002,7 +1020,7 @@
         "amount": 4030,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/razer-kraken-v3-x-wired-usb-gaming-headset",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "kb-k8": [
@@ -1013,7 +1031,7 @@
         "amount": 9261,
         "inStock": false,
         "url": "https://vishalperipherals.com/products/keychron-k2-a3-wireless-mechanical-keyboard",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "ms-g304": [
@@ -1024,7 +1042,7 @@
         "amount": 6199,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/razer-viper-v3-hyperspeed-wireless-gaming-mouse",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "mon-fhd": [
@@ -1035,7 +1053,7 @@
         "amount": 8900,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/dell-24-inch-full-hd-ips-panel-monitor-se2426h",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "p850": [
@@ -1046,7 +1064,7 @@
         "amount": 12500,
         "inStock": true,
         "url": "https://elitehubs.com/products/corsair-rm850x-850w-80-gold-atx-3-1-fully-modular-power-supply",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       },
       {
         "store": "vishal",
@@ -1055,7 +1073,7 @@
         "amount": 11775,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/corsair-rmx-series-rm850x-atx-power-supply",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "p1000": [
@@ -1066,7 +1084,7 @@
         "amount": 15465,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/corsair-1000w-rm1000x-80-plus-gold-fully-modular-smps",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "d4-16": [
@@ -1077,7 +1095,7 @@
         "amount": 12200,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/gskill-memory-f4-3200c16s-16gvk-16gb-3200-mhz-ripjaws-v",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ],
     "p650": [
@@ -1088,7 +1106,7 @@
         "amount": 9599,
         "inStock": true,
         "url": "https://elitehubs.com/products/corsair-rm650e-650w-80-gold-atx-3-1-fully-modular-power-supply",
-        "checkedAt": "2026-12-13T13:50:58.185Z"
+        "checkedAt": "2026-12-14T14:52:17.526Z"
       }
     ],
     "d5-64": [
@@ -1099,7 +1117,7 @@
         "amount": 95200,
         "inStock": true,
         "url": "https://vishalperipherals.com/products/corsair-vengeance-ddr5-64gb-2x32gb-ddr5-5200mhz-cl40",
-        "checkedAt": "2026-12-13T13:50:58.201Z"
+        "checkedAt": "2026-12-14T14:52:17.554Z"
       }
     ]
   }
